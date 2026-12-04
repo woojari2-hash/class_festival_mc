@@ -2,7 +2,11 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="학급단합대회" />
   <title>학급 단합대회 올인원 MC 진행판</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -10,6 +14,62 @@
   <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
   <!-- Canvas Confetti -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    // 홈 화면 추가 시 트로피 전용 앱 아이콘 동적 생성
+    (function setupAppIcon() {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+        const grad = ctx.createLinearGradient(0, 0, 512, 512);
+        grad.addColorStop(0, '#1e293b');
+        grad.addColorStop(1, '#0f172a');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.roundRect(0, 0, 512, 512, 110);
+        ctx.fill();
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 14;
+        ctx.beginPath();
+        ctx.roundRect(14, 14, 484, 484, 98);
+        ctx.stroke();
+        ctx.font = '240px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('🏆', 256, 225);
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '900 54px "Noto Sans KR", sans-serif';
+        ctx.fillText('단합대회 MC', 256, 415);
+
+        const iconUrl = canvas.toDataURL('image/png');
+        const appleIcon = document.createElement('link');
+        appleIcon.rel = 'apple-touch-icon';
+        appleIcon.href = iconUrl;
+        document.head.appendChild(appleIcon);
+
+        const favicon = document.createElement('link');
+        favicon.rel = 'icon';
+        favicon.type = 'image/png';
+        favicon.href = iconUrl;
+        document.head.appendChild(favicon);
+
+        const manifest = {
+          name: "학급 단합대회 올인원 MC 진행판",
+          short_name: "단합대회",
+          start_url: ".",
+          display: "standalone",
+          background_color: "#0f172a",
+          theme_color: "#0f172a",
+          icons: [{ src: iconUrl, sizes: "512x512", type: "image/png" }]
+        };
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+        document.head.appendChild(manifestLink);
+      } catch (e) {}
+    })();
+  </script>
 
   <style>
     body {
@@ -63,6 +123,9 @@
     .scoreboard-mode .sb-img {
       max-height: 44vh !important;
     }
+    .scoreboard-mode .sb-hint {
+      font-size: clamp(1.25rem, 2.5vw, 2rem) !important;
+    }
     @keyframes pulseFast {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.04); }
@@ -110,9 +173,9 @@
     <nav class="max-w-7xl mx-auto px-4 flex overflow-x-auto gap-1 pt-1 border-t border-slate-800">
       <button onclick="switchTab('schedule')" id="tab-schedule" class="tab-btn px-4 py-2.5 font-bold text-sm rounded-t-lg transition whitespace-nowrap bg-amber-500 text-slate-950">📅 일정 및 규칙</button>
       <button onclick="switchTab('teams')" id="tab-teams" class="tab-btn px-4 py-2.5 font-bold text-sm rounded-t-lg transition whitespace-nowrap text-slate-300 hover:bg-slate-800">👥 랜덤 팀 뽑기</button>
-      <button onclick="switchTab('body')" id="tab-body" class="tab-btn px-4 py-2.5 font-bold text-sm rounded-t-lg transition whitespace-nowrap text-slate-300 hover:bg-slate-800">🕺 1. 일심동체 몸으로</button>
+      <button onclick="switchTab('body')" id="tab-body" class="tab-btn px-4 py-2.5 font-bold text-sm rounded-t-lg transition whitespace-nowrap text-slate-300 hover:bg-slate-800">🕺 1. 일심동체 몸으로 말해요</button>
       <button onclick="switchTab('chosung')" id="tab-chosung" class="tab-btn px-4 py-2.5 font-bold text-sm rounded-t-lg transition whitespace-nowrap text-slate-300 hover:bg-slate-800">🔤 2. 릴레이 초성게임</button>
-      <button onclick="switchTab('picture')" id="tab-picture" class="tab-btn px-4 py-2.5 font-bold text-sm rounded-t-lg transition whitespace-nowrap text-slate-300 hover:bg-slate-800">🖼️ 3. 스피드 그림·속담 퀴즈</button>
+      <button onclick="switchTab('picture')" id="tab-picture" class="tab-btn px-4 py-2.5 font-bold text-sm rounded-t-lg transition whitespace-nowrap text-slate-300 hover:bg-slate-800">🖼️ 3. 스피드 퀴즈</button>
       <button onclick="switchTab('mini')" id="tab-mini" class="tab-btn px-4 py-2.5 font-bold text-sm rounded-t-lg transition whitespace-nowrap text-slate-300 hover:bg-slate-800">⚡ 4. 단합 미니게임</button>
       <button onclick="switchTab('podium')" id="tab-podium" class="tab-btn px-4 py-2.5 font-bold text-sm rounded-t-lg transition whitespace-nowrap text-slate-300 hover:bg-slate-800">🏆 최종 순위 시상대</button>
     </nav>
@@ -123,30 +186,38 @@
 
     <!-- ==================== TAB 1: 일정 및 규칙 ==================== -->
     <section id="sec-schedule" class="tab-section space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- 타임테이블 -->
-        <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5 shadow-lg">
-          <div class="flex items-center justify-between mb-4">
-            <h2 class="font-display text-2xl text-amber-400">📋 단합대회 진행 타임테이블</h2>
-            <button onclick="addScheduleRow()" class="btn-pop px-3 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-lg text-sm">+ 일정 추가</button>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 방과후 15:40 타임테이블 (7컬럼) -->
+        <div class="lg:col-span-7 bg-slate-800/80 border border-slate-700 rounded-2xl p-5 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="font-display text-2xl text-amber-400">📋 방과후 단합대회 타임테이블 (15:40~)</h2>
+              <p class="text-xs text-slate-400 mt-0.5">순서 행을 클릭하면 <span class="text-amber-300 font-bold">진행 중 하이라이트</span>가 표시됩니다.</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="restoreDefaultSchedule()" class="btn-pop px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold rounded-lg text-xs">🔄 15:40 기본시간표 복원</button>
+              <button onclick="addScheduleRow()" class="btn-pop px-3 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-lg text-xs">+ 일정 추가</button>
+            </div>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-sm text-left">
-              <thead class="bg-slate-900 text-slate-300">
+              <thead class="bg-slate-900 text-slate-300 text-xs">
                 <tr>
-                  <th class="p-2.5 rounded-tl-lg w-28">시간</th>
+                  <th class="p-2.5 rounded-tl-lg w-14 text-center">상태</th>
+                  <th class="p-2.5 w-32">진행 시간</th>
+                  <th class="p-2.5 w-16 text-center">소요</th>
                   <th class="p-2.5">프로그램명</th>
                   <th class="p-2.5">비고 / 점수 배점</th>
-                  <th class="p-2.5 rounded-tr-lg w-12 text-center">삭제</th>
+                  <th class="p-2.5 rounded-tr-lg w-10 text-center">삭제</th>
                 </tr>
               </thead>
-              <tbody id="scheduleTableBody" class="divide-y divide-slate-700"></tbody>
+              <tbody id="scheduleTableBody" class="divide-y divide-slate-700/80"></tbody>
             </table>
           </div>
         </div>
 
-        <!-- 종목별 규칙 안내 -->
-        <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5 shadow-lg space-y-3">
+        <!-- 종목별 규칙 안내 (5컬럼) -->
+        <div class="lg:col-span-5 bg-slate-800/80 border border-slate-700 rounded-2xl p-5 shadow-lg space-y-3">
           <h2 class="font-display text-2xl text-sky-400 mb-3">📖 종목별 핵심 진행 규칙</h2>
           <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-700">
             <h3 class="font-bold text-amber-300">1. 일심동체 몸으로 말해요</h3>
@@ -157,8 +228,8 @@
             <p class="text-sm text-slate-300 mt-1 leading-relaxed">제시된 초성(기본 두 글자)을 보고 팀원 1번부터 끝번까지 <strong>중복되지 않는 단어</strong>를 순서대로 외칩니다. 성공 또는 실패 판정 시 즉시 다음 초성으로 넘어가며, 제한시간 내 최다 통과 단어 수로 순위를 정합니다.</p>
           </div>
           <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-700">
-            <h3 class="font-bold text-purple-300">3. 스피드 그림·속담 퀴즈</h3>
-            <p class="text-sm text-slate-300 mt-1 leading-relaxed">속담·사자성어 그림 30종과 난이도 있는 사물·과학 퀴즈 30종(업로드 사진 포함)에서 <strong>도전 팀마다 순서만 무작위로 섞어</strong> 출제합니다. 제한시간 동안 최다 정답 조 순서대로 순위 점수를 받습니다.</p>
+            <h3 class="font-bold text-purple-300">3. 스피드 퀴즈</h3>
+            <p class="text-sm text-slate-300 mt-1 leading-relaxed">글자가 지워진 브랜드·자동차·앱 심볼 로고 32종과 이모지 속담·영화·상식 퀴즈 40종(업로드 사진 포함)이 팀마다 무작위 순서로 출제됩니다. MC가 상황에 맞게 <strong>힌트 표시/숨기기</strong>를 조절할 수 있습니다.</p>
           </div>
           <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-700">
             <h3 class="font-bold text-rose-300">4. 단합 미니게임 (협동 미션 & 타이머 10.00초 맞추기)</h3>
@@ -213,7 +284,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: 1. 일심동체 몸으로 말해요 ==================== -->
+    <!-- ==================== TAB 3: 1. 일심동체 몸으로 말해요 (힌트 없음) ==================== -->
     <section id="sec-body" class="tab-section hidden space-y-5">
       <!-- 상단 설정 바 -->
       <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
@@ -223,10 +294,9 @@
 
           <label class="text-sm font-bold text-slate-300 ml-2">제한시간:</label>
           <div class="flex gap-1 bg-slate-900 p-1 rounded-lg border border-slate-700">
-            <button onclick="setGameDuration('body', 30)" class="dur-btn-body px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white">30초</button>
-            <button onclick="setGameDuration('body', 60)" class="dur-btn-body px-2.5 py-1 rounded text-xs font-bold bg-amber-500 text-slate-950">60초</button>
-            <button onclick="setGameDuration('body', 90)" class="dur-btn-body px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white">90초</button>
-            <button onclick="setGameDuration('body', 120)" class="dur-btn-body px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white">120초</button>
+            <button onclick="setGameDuration('body', 60)" class="dur-btn-body px-2.5 py-1 rounded text-xs font-bold bg-amber-500 text-slate-950">1분</button>
+            <button onclick="setGameDuration('body', 120)" class="dur-btn-body px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white">2분</button>
+            <button onclick="setGameDuration('body', 180)" class="dur-btn-body px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white">3분</button>
           </div>
         </div>
 
@@ -246,8 +316,8 @@
           </div>
 
           <div class="flex items-center gap-3">
-            <div class="flex items-center gap-2 bg-slate-950 px-4 py-1.5 rounded-xl border border-slate-700">
-              <span class="text-xs text-slate-400">남은 시간</span>
+            <div onclick="cycleGameDuration('body')" title="클릭하여 1분 / 2분 / 3분 전환" class="cursor-pointer hover:border-amber-400 active:scale-95 transition flex items-center gap-2 bg-slate-950 px-4 py-1.5 rounded-xl border border-slate-700">
+              <span class="text-xs text-slate-400">남은 시간 🔄</span>
               <span id="bodyTimerDisplay" class="sb-timer-text text-2xl font-black text-amber-400 font-mono-led">01:00</span>
             </div>
             <button onclick="toggleTimer('body')" id="bodyTimerBtn" class="btn-pop px-4 py-2 bg-emerald-600 hover:bg-emerald-500 font-black rounded-xl text-sm">▶️ 타이머 시작</button>
@@ -260,11 +330,10 @@
           <div id="bodyProgressBar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 transition-all duration-300" style="width: 100%"></div>
         </div>
 
-        <!-- 메인 제시어 카드 -->
-        <div class="my-4 py-10 px-6 bg-slate-900/90 border-2 border-amber-500/40 rounded-3xl text-center flex flex-col items-center justify-center min-h-[240px]">
-          <span class="text-sm font-bold text-amber-400 tracking-widest mb-2">하나, 둘, 셋 하면 동시에 포즈!</span>
-          <div id="bodyPromptWord" class="sb-prompt font-display text-5xl md:text-7xl text-white tracking-tight">핸드폰</div>
-          <p id="bodyPromptHint" class="text-slate-400 text-sm mt-3">예시: 전화 받기 vs 화면 터치하기 vs 셀카 찍기</p>
+        <!-- 메인 제시어 카드 (힌트 완전 제거, 제시어만 깔끔하게 표시) -->
+        <div class="my-4 py-12 px-6 bg-slate-900/90 border-2 border-amber-500/40 rounded-3xl text-center flex flex-col items-center justify-center min-h-[250px]">
+          <span class="text-sm font-bold text-amber-400 tracking-widest mb-4">하나, 둘, 셋 하면 동시에 포즈!</span>
+          <div id="bodyPromptWord" class="sb-prompt font-display text-6xl md:text-8xl text-white tracking-tight">핸드폰</div>
         </div>
 
         <!-- 조작 버튼 영역 -->
@@ -301,10 +370,9 @@
 
           <label class="text-sm font-bold text-slate-300 ml-2">제한시간:</label>
           <div class="flex gap-1 bg-slate-900 p-1 rounded-lg border border-slate-700">
-            <button onclick="setGameDuration('chosung', 30)" class="dur-btn-chosung px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white">30초</button>
-            <button onclick="setGameDuration('chosung', 60)" class="dur-btn-chosung px-2.5 py-1 rounded text-xs font-bold bg-emerald-500 text-slate-950">60초</button>
-            <button onclick="setGameDuration('chosung', 90)" class="dur-btn-chosung px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white">90초</button>
-            <button onclick="setGameDuration('chosung', 120)" class="dur-btn-chosung px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white">120초</button>
+            <button onclick="setGameDuration('chosung', 60)" class="dur-btn-chosung px-2.5 py-1 rounded text-xs font-bold bg-amber-500 text-slate-950">1분</button>
+            <button onclick="setGameDuration('chosung', 120)" class="dur-btn-chosung px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white">2분</button>
+            <button onclick="setGameDuration('chosung', 180)" class="dur-btn-chosung px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white">3분</button>
           </div>
 
           <label class="flex items-center gap-1.5 text-xs font-bold text-slate-300 ml-2 cursor-pointer">
@@ -329,8 +397,8 @@
           </div>
 
           <div class="flex items-center gap-3">
-            <div class="flex items-center gap-2 bg-slate-950 px-4 py-1.5 rounded-xl border border-slate-700">
-              <span class="text-xs text-slate-400">남은 시간</span>
+            <div onclick="cycleGameDuration('chosung')" title="클릭하여 1분 / 2분 / 3분 전환" class="cursor-pointer hover:border-emerald-400 active:scale-95 transition flex items-center gap-2 bg-slate-950 px-4 py-1.5 rounded-xl border border-slate-700">
+              <span class="text-xs text-slate-400">남은 시간 🔄</span>
               <span id="chosungTimerDisplay" class="sb-timer-text text-2xl font-black text-emerald-400 font-mono-led">01:00</span>
             </div>
             <button onclick="toggleTimer('chosung')" id="chosungTimerBtn" class="btn-pop px-4 py-2 bg-emerald-600 hover:bg-emerald-500 font-black rounded-xl text-sm">▶️ 타이머 시작</button>
@@ -378,7 +446,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 5: 3. 스피드 그림·속담 퀴즈 ==================== -->
+    <!-- ==================== TAB 5: 3. 스피드 퀴즈 (로고 + 힌트 시스템) ==================== -->
     <section id="sec-picture" class="tab-section hidden space-y-5">
       <!-- 상단 설정 바 -->
       <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
@@ -388,16 +456,15 @@
 
           <label class="text-sm font-bold text-slate-300 ml-2">제한시간:</label>
           <div class="flex gap-1 bg-slate-900 p-1 rounded-lg border border-slate-700">
-            <button onclick="setGameDuration('picture', 30)" class="dur-btn-picture px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white">30초</button>
-            <button onclick="setGameDuration('picture', 60)" class="dur-btn-picture px-2.5 py-1 rounded text-xs font-bold bg-purple-500 text-white">60초</button>
-            <button onclick="setGameDuration('picture', 90)" class="dur-btn-picture px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white">90초</button>
-            <button onclick="setGameDuration('picture', 120)" class="dur-btn-picture px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white">120초</button>
+            <button onclick="setGameDuration('picture', 60)" class="dur-btn-picture px-2.5 py-1 rounded text-xs font-bold bg-amber-500 text-slate-950">1분</button>
+            <button onclick="setGameDuration('picture', 120)" class="dur-btn-picture px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white">2분</button>
+            <button onclick="setGameDuration('picture', 180)" class="dur-btn-picture px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white">3분</button>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
           <label class="cursor-pointer px-3 py-2 bg-purple-600 hover:bg-purple-500 rounded-lg text-xs font-bold text-white shadow">
-            📁 내 인물/상표 사진 다중 업로드 (<span id="uploadedPhotoCount">0</span>장)
+            📁 내 사진·로고 다중 업로드 (<span id="uploadedPhotoCount">0</span>장)
             <input type="file" accept="image/*" multiple onchange="handlePhotoUpload(event)" class="hidden" />
           </label>
           <button onclick="reshufflePictureDeck()" class="px-3 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg text-xs font-bold">🔀 문제 순서 다시 섞기</button>
@@ -410,12 +477,12 @@
           <div class="flex items-center gap-3">
             <span id="pictureTeamBadge" class="px-4 py-1.5 bg-purple-500 text-white font-black rounded-full text-lg">1조 도전 중</span>
             <span class="text-lg font-bold text-amber-300">정답: <strong id="pictureScore" class="text-2xl">0</strong>개</span>
-            <span class="text-xs text-slate-400">(<span id="pictureIndexDisplay">1 / 60</span>번 문제)</span>
+            <span class="text-xs text-slate-400">(<span id="pictureIndexDisplay">1 / 72</span>번 문제)</span>
           </div>
 
           <div class="flex items-center gap-3">
-            <div class="flex items-center gap-2 bg-slate-950 px-4 py-1.5 rounded-xl border border-slate-700">
-              <span class="text-xs text-slate-400">남은 시간</span>
+            <div onclick="cycleGameDuration('picture')" title="클릭하여 1분 / 2분 / 3분 전환" class="cursor-pointer hover:border-purple-400 active:scale-95 transition flex items-center gap-2 bg-slate-950 px-4 py-1.5 rounded-xl border border-slate-700">
+              <span class="text-xs text-slate-400">남은 시간 🔄</span>
               <span id="pictureTimerDisplay" class="sb-timer-text text-2xl font-black text-purple-400 font-mono-led">01:00</span>
             </div>
             <button onclick="toggleTimer('picture')" id="pictureTimerBtn" class="btn-pop px-4 py-2 bg-emerald-600 hover:bg-emerald-500 font-black rounded-xl text-sm">▶️ 타이머 시작</button>
@@ -427,21 +494,27 @@
           <div id="pictureProgressBar" class="h-full bg-gradient-to-r from-purple-400 to-pink-500 transition-all duration-300" style="width: 100%"></div>
         </div>
 
-        <!-- 그림 / 속담 / 사진 카드 영역 -->
-        <div class="py-8 px-6 bg-slate-900/95 border-2 border-purple-500/40 rounded-3xl text-center flex flex-col items-center justify-center min-h-[290px]">
-          <span id="pictureCategoryBadge" class="px-3.5 py-1 bg-purple-500/20 text-purple-300 border border-purple-500/40 rounded-full text-xs font-bold mb-3">카테고리: 속담·사자성어</span>
+        <!-- 로고 / 그림 / 사진 카드 영역 -->
+        <div class="py-8 px-6 bg-slate-900/95 border-2 border-purple-500/40 rounded-3xl text-center flex flex-col items-center justify-center min-h-[310px]">
+          <span id="pictureCategoryBadge" class="px-3.5 py-1 bg-purple-500/20 text-purple-300 border border-purple-500/40 rounded-full text-xs font-bold mb-4">분야: 스포츠 브랜드 로고</span>
 
-          <!-- 이모지 조합 또는 업로드 이미지 표시 -->
-          <div id="pictureVisualBox" class="my-2 flex items-center justify-center">
-            <span class="sb-emoji text-7xl md:text-9xl">🙈🙉🙊</span>
+          <!-- 커스텀 SVG 로고 / 이모지 / 업로드 이미지 표시 -->
+          <div id="pictureVisualBox" class="my-2 flex items-center justify-center"></div>
+
+          <!-- 핵심 힌트 박스 (MC가 토글로 켜고 끌 수 있음) -->
+          <div id="pictureHintBox" class="mt-4 px-5 py-2 bg-sky-950/70 border border-sky-500/40 rounded-2xl max-w-2xl">
+            <span id="pictureHintText" class="sb-hint text-sky-300 font-bold text-base md:text-lg">💡 힌트: 승리의 여신 날개에서 유래한 'Just Do It' 브랜드</span>
           </div>
 
-          <p id="pictureHintText" class="text-slate-300 text-sm md:text-base font-medium mt-2">힌트: 얕은 수로 남을 속이려 한다는 뜻의 속담</p>
-
-          <!-- MC용 정답 미리보기 -->
-          <div class="mt-4 flex items-center gap-2">
-            <span id="pictureAnswerText" class="text-lg font-black text-amber-300 bg-slate-800 px-4 py-1 rounded-lg">정답: 눈 가리고 아웅</span>
-            <button onclick="togglePictureAnswerVisibility()" id="togglePicAnsBtn" class="text-xs px-2.5 py-1 bg-slate-700 hover:bg-slate-600 rounded text-slate-300">🙈 정답 숨기기</button>
+          <!-- MC용 힌트 토글 & 정답 확인 컨트롤 -->
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+            <button onclick="togglePictureHintVisibility()" id="togglePicHintBtn" class="btn-pop text-xs px-3.5 py-2 bg-sky-700/80 hover:bg-sky-600 rounded-lg font-bold text-white border border-sky-500/40">
+              💡 힌트 숨기기
+            </button>
+            <span id="pictureAnswerText" class="text-base md:text-lg font-black text-slate-400 bg-slate-800 px-4 py-1.5 rounded-lg tracking-wider">정답: ●●●● (숨김 중)</span>
+            <button onclick="togglePictureAnswerVisibility()" id="togglePicAnsBtn" class="btn-pop text-xs px-3.5 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg font-bold text-amber-300">
+              👁️ MC 정답 확인
+            </button>
           </div>
         </div>
 
@@ -484,15 +557,22 @@
             <label class="text-sm font-bold text-slate-300">도전 조:</label>
             <select id="missionTeamSelect" onchange="resetMissionRound()" class="bg-slate-900 border border-amber-500/60 rounded-lg px-3 py-2 font-bold text-amber-300"></select>
 
-            <label class="text-sm font-bold text-slate-300 ml-2">목표 미션 개수 (개당 15초):</label>
+            <label class="text-sm font-bold text-slate-300 ml-2">목표 미션:</label>
             <select id="missionTargetCount" onchange="resetMissionRound()" class="bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 font-bold text-white">
-              <option value="3">3개 연속 (총 45초)</option>
-              <option value="4" selected>4개 연속 (총 60초)</option>
-              <option value="5">5개 연속 (총 75초)</option>
-              <option value="6">6개 연속 (총 90초)</option>
+              <option value="3">3개 연속</option>
+              <option value="4" selected>4개 연속</option>
+              <option value="5">5개 연속</option>
+              <option value="6">6개 연속</option>
             </select>
+
+            <label class="text-sm font-bold text-slate-300 ml-2">제한시간:</label>
+            <div class="flex gap-1 bg-slate-900 p-1 rounded-lg border border-slate-700">
+              <button onclick="setGameDuration('mission', 60)" class="dur-btn-mission px-2.5 py-1 rounded text-xs font-bold bg-amber-500 text-slate-950">1분</button>
+              <button onclick="setGameDuration('mission', 120)" class="dur-btn-mission px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white">2분</button>
+              <button onclick="setGameDuration('mission', 180)" class="dur-btn-mission px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white">3분</button>
+            </div>
           </div>
-          <span class="text-xs text-slate-400">※ 물건 준비 없이 제자리에서 몸과 목소리로 즉시 수행하는 미션만 출제됩니다</span>
+          <span class="text-xs text-slate-400">※ 제자리에서 몸과 목소리로 즉시 수행하는 미션만 출제됩니다</span>
         </div>
 
         <div id="stage-mission" class="bg-slate-800 border-2 border-slate-700 rounded-3xl p-6 shadow-2xl transition-all">
@@ -502,8 +582,8 @@
               <span class="text-lg font-bold text-emerald-400">달성: <strong id="missionClearedText" class="text-2xl">0 / 4</strong>개</span>
             </div>
             <div class="flex items-center gap-3">
-              <div class="flex items-center gap-2 bg-slate-950 px-4 py-1.5 rounded-xl border border-slate-700">
-                <span class="text-xs text-slate-400">남은 시간</span>
+              <div onclick="cycleGameDuration('mission')" title="클릭하여 1분 / 2분 / 3분 전환" class="cursor-pointer hover:border-amber-400 active:scale-95 transition flex items-center gap-2 bg-slate-950 px-4 py-1.5 rounded-xl border border-slate-700">
+                <span class="text-xs text-slate-400">남은 시간 🔄</span>
                 <span id="missionTimerDisplay" class="sb-timer-text text-2xl font-black text-amber-400 font-mono-led">01:00</span>
               </div>
               <button onclick="toggleTimer('mission')" id="missionTimerBtn" class="btn-pop px-4 py-2 bg-emerald-600 hover:bg-emerald-500 font-black rounded-xl text-sm">▶️ 미션 시작</button>
@@ -633,48 +713,18 @@
 
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
-    // 1. 기본 데이터셋
+    // 1. 기본 데이터셋 (일심동체는 힌트 없이 제시어만 수록)
     const DEFAULT_BODY_WORDS = [
-      { word: "핸드폰", hint: "전화 받기 vs 터치하기 vs 셀카 찍기" },
-      { word: "야구", hint: "타자 스윙 vs 투수 투구 vs 포수" },
-      { word: "고양이", hint: "세수하기 vs 야옹 발톱 vs 기지개" },
-      { word: "사진 찍기", hint: "브이 포즈 vs 카메라 셔터 누르기" },
-      { word: "라면 먹기", hint: "젓가락 면치기 vs 냄비 뚜껑 받치기" },
-      { word: "수영", hint: "자유형 vs 평영 vs 코 막고 잠수" },
-      { word: "피아노", hint: "건반 치기 vs 지휘하기" },
-      { word: "축구", hint: "슈팅 차기 vs 골키퍼 선방 vs 헤딩" },
-      { word: "치킨", hint: "닭다리 뜯기 vs 날개 파닥파닥" },
-      { word: "선생님", hint: "칠판 판서 vs 출석부 부르기 vs 잔소리" },
-      { word: "아이돌", hint: "엔딩 포즈 vs 마이크 노래 vs 댄스" },
-      { word: "태권도", hint: "주먹 지르기 vs 옆차기 vs 기합" },
-      { word: "운전", hint: "핸들 돌리기 vs 안전벨트 매기" },
-      { word: "양치질", hint: "치카치카 닦기 vs 물 헹구기" },
-      { word: "좀비", hint: "팔 뻗고 걷기 vs 목 꺾기" },
-      { word: "역도", hint: "바벨 들어올리기 vs 만세" },
-      { word: "활쏘기", hint: "양궁 조준 vs 화살 당기기" },
-      { word: "서핑", hint: "파도 위 균형잡기 vs 노 젓기" },
-      { word: "잠자기", hint: "베개 베고 눕기 vs 책상 엎드려 자기" },
-      { word: "마술사", hint: "모자에서 비둘기 vs 카드 펼치기" },
-      { word: "강아지", hint: "꼬리 흔들기 vs 두 발 들기 vs 멍멍" },
-      { word: "거울 보기", hint: "머리 만지기 vs 손거울 보기" },
-      { word: "줄다리기", hint: "밧줄 당기기 vs 뒤로 눕기" },
-      { word: "스키", hint: "스틱 짚고 내려오기 vs S자 턴" },
-      { word: "요리사", hint: "프라이팬 뒤집기 vs 칼질하기" },
-      { word: "복싱", hint: "원투 펀치 vs 가드 올리기" },
-      { word: "비행기", hint: "양팔 벌리기 vs 기장 조종간" },
-      { word: "원숭이", hint: "머리 긁기 vs 바나나 까먹기" },
-      { word: "농구", hint: "드리블 vs 점프슛 vs 덩크" },
-      { word: "우산", hint: "우산 펴기 vs 쓰고 걷기" },
-      { word: "하트", hint: "손가락 하트 vs 머리 위 큰 하트 vs 볼하트" },
-      { word: "화장하기", hint: "립스틱 바르기 vs 팩트 두드리기" },
-      { word: "낚시", hint: "낚싯대 던지기 vs 월척 낚아채기" },
-      { word: "발레", hint: "머리 위 동그라미 vs 한 발 들기" },
-      { word: "보디빌더", hint: "알통 자랑 vs 등 근육 뽐내기" },
-      { word: "코끼리", hint: "코끼리 코 vs 큰 귀 펄럭이기" },
-      { word: "에어컨", hint: "바람 쐬기 vs 리모컨 켜기" },
-      { word: "김장", hint: "배추 속 넣기 vs 고무장갑 끼기" },
-      { word: "청소", hint: "빗자루질 vs 청소기 밀기 vs 걸레질" },
-      { word: "배드민턴", hint: "스매싱 vs 서브 넣기" }
+      { word: "핸드폰" }, { word: "야구" }, { word: "고양이" }, { word: "사진 찍기" },
+      { word: "라면 먹기" }, { word: "수영" }, { word: "피아노" }, { word: "축구" },
+      { word: "치킨" }, { word: "선생님" }, { word: "아이돌" }, { word: "태권도" },
+      { word: "운전" }, { word: "양치질" }, { word: "좀비" }, { word: "역도" },
+      { word: "활쏘기" }, { word: "서핑" }, { word: "잠자기" }, { word: "마술사" },
+      { word: "강아지" }, { word: "거울 보기" }, { word: "줄다리기" }, { word: "스키" },
+      { word: "요리사" }, { word: "복싱" }, { word: "비행기" }, { word: "원숭이" },
+      { word: "농구" }, { word: "우산" }, { word: "하트" }, { word: "화장하기" },
+      { word: "낚시" }, { word: "발레" }, { word: "보디빌더" }, { word: "코끼리" },
+      { word: "에어컨" }, { word: "김장" }, { word: "청소" }, { word: "배드민턴" }
     ];
 
     const CHOSUNG_2 = [
@@ -693,72 +743,247 @@
       "ㅎㅂㄱ","ㅇㅈㅂ","ㅈㅅㄱ","ㅁㄹㅈ","ㅂㅈㄱ","ㄱㅁㅅ","ㅅㅈㄱ","ㄷㄱㅈ","ㅇㅅㄱ","ㅊㅁㅈ"
     ];
 
-    // 국기 제거 + 속담·사자성어 30종 & 난이도 있는 사물·과학·문화 30종
-    const DEFAULT_PICTURES = [
-      // 속담 · 사자성어 30종
-      { cat: "속담·사자성어", emoji: "🙈🙉🙊", ans: "눈 가리고 아웅", hint: "얕은 수로 남을 속이려 한다는 뜻의 속담" },
-      { cat: "속담·사자성어", emoji: "🐸🕳️🌊", ans: "우물 안 개구리", hint: "넓은 세상을 알지 못하고 자기만 잘난 줄 아는 사람" },
-      { cat: "속담·사자성어", emoji: "🐯🕳️🏃‍♂️", ans: "호랑이 굴에 들어가야 호랑이를 잡는다", hint: "뜻하는 바를 이루려면 위험을 무릅써야 한다는 속담" },
-      { cat: "속담·사자성어", emoji: "☀️🐦🌙🐭", ans: "낮말은 새가 듣고 밤말은 쥐가 듣는다", hint: "아무도 안 듣는 것 같아도 말조심해야 한다는 속담" },
-      { cat: "속담·사자성어", emoji: "🥚💥🪨", ans: "계란으로 바위 치기", hint: "약한 힘으로 강한 상대에게 덤벼드는 무모한 짓" },
-      { cat: "속담·사자성어", emoji: "🐄👂📖", ans: "소 귀에 경 읽기", hint: "아무리 가르치고 일러주어도 알아듣지 못함" },
-      { cat: "속담·사자성어", emoji: "🖼️🍰🤤", ans: "그림의 떡", hint: "아무리 마음에 들어도 이용할 수 없거나 차지할 수 없는 것" },
-      { cat: "속담·사자성어", emoji: "🐕💩💊❌", ans: "개똥도 약에 쓰려면 없다", hint: "평소에 흔하던 것도 막상 필요할 때는 구하기 어렵다" },
-      { cat: "속담·사자성어", emoji: "🐒🌳⬇️", ans: "원숭이도 나무에서 떨어진다", hint: "아무리 익숙하고 잘하는 사람도 실수할 때가 있다" },
-      { cat: "속담·사자성어", emoji: "🐋⚔️🦐", ans: "고래 싸움에 새우 등 터진다", hint: "강한 자들끼리 싸우는 통에 아무 상관없는 약한 자가 피해를 입음" },
-      { cat: "속담·사자성어", emoji: "🤏🪙⛰️", ans: "티끌 모아 태산", hint: "아무리 작은 것이라도 모이고 모이면 큰 덩어리가 된다" },
-      { cat: "속담·사자성어", emoji: "🚶‍♂️👣千里", ans: "천 리 길도 한 걸음부터", hint: "무슨 일이든 시작이 중요하며 작은 일부터 차근차근 해야 한다" },
-      { cat: "속담·사자성어", emoji: "🔥💨💨", ans: "아니 땐 굴뚝에 연기 날까", hint: "원인이 없으면 결과가 있을 수 없다는 속담" },
-      { cat: "속담·사자성어", emoji: "🐄🏠🔨", ans: "소 잃고 외양간 고친다", hint: "일이 이미 잘못된 뒤에는 손을 써도 소용없다" },
-      { cat: "속담·사자성어", emoji: "🌾⬇️🙇‍♂️", ans: "벼는 익을수록 고개를 숙인다", hint: "교양과 학식이 있는 사람일수록 겸손하다" },
-      { cat: "속담·사자성어", emoji: "🐰🐢🏁", ans: "토끼와 거북이 (우공이산/성실)", hint: "방심하는 빠른 자보다 꾸준히 노력하는 자가 이긴다" },
-      { cat: "속담·사자성어", emoji: "🍎🍐⬇️", ans: "까마귀 날자 배 떨어진다 (오비이락)", hint: "아무 관계없이 한 일이 공교롭게 때가 같아 의심을 받음" },
-      { cat: "속담·사자성어", emoji: "1️⃣🪨2️⃣🐦", ans: "일석이조 (꿩 먹고 알 먹고)", hint: "돌 한 개를 던져 새 두 마리를 잡는다는 사자성어" },
-      { cat: "속담·사자성어", emoji: "🐎👂🌬️", ans: "마이동풍", hint: "남의 말을 귀담아듣지 않고 지나쳐 흘려버림" },
-      { cat: "속담·사자성어", emoji: "🦊🐯👑", ans: "호가호위", hint: "남의 권세를 빌려 위세를 부린다는 사자성어" },
-      { cat: "속담·사자성어", emoji: "⛰️ 넘어 ⛰️", ans: "산 넘어 산", hint: "어려운 일을 겪고 나니 또 다른 어려운 일이 닥침" },
-      { cat: "속담·사자성어", emoji: "🍯🐝🗣️", ans: "꿀 먹은 벙어리", hint: "속마음이 있거나 할 말이 있어도 아무 말도 못 하는 사람" },
-      { cat: "속담·사자성어", emoji: "💡⬇️🌑", ans: "등잔 밑이 어둡다", hint: "가까이 있는 것을 오히려 잘 알지 못한다" },
-      { cat: "속담·사자성어", emoji: "🐈🐟🏪", ans: "고양이에게 생선을 맡기다", hint: "믿지 못할 사람에게 중요한 일을 맡김" },
-      { cat: "속담·사자성어", emoji: "🌧️☀️🌍", ans: "비 온 뒤에 땅이 굳어진다", hint: "시련을 겪은 뒤에 더욱 강해지고 단단해진다" },
-      { cat: "속담·사자성어", emoji: "🍞🥖😢", ans: "울며 겨자 먹기", hint: "싫은 일을 억지로 마지못해 하는 것" },
-      { cat: "속담·사자성어", emoji: "3️⃣🗓️👀", ans: "괄목상대", hint: "눈을 비비고 다시 볼 정도로 상대의 학식이나 재주가 크게 발전함" },
-      { cat: "속담·사자성어", emoji: "4️⃣面楚🎵", ans: "사면초가", hint: "사방이 적에게 둘러싸여 고립된 상태" },
-      { cat: "속담·사자성어", emoji: "7️⃣⬇️8️⃣⬆️", ans: "칠전팔기", hint: "일곱 번 넘어져도 여덟 번 일어난다는 불굴의 의지" },
-      { cat: "속담·사자성어", emoji: "💧➡️🪨", ans: "수적천석", hint: "작은 물방울이 모여 바위를 뚫는다는 사자성어" },
-
-      // 약간 난이도 있는 사물 · 과학 · 문화 · 자연 퀴즈 30종
-      { cat: "과학·도구", emoji: "🧭", ans: "나침반", hint: "자석 바늘로 동서남북 방위를 알려주는 기구" },
-      { cat: "안전·도구", emoji: "🧯", ans: "소화기", hint: "안전핀을 뽑고 손잡이를 눌러 불을 끄는 기구" },
-      { cat: "스포츠·도구", emoji: "🪃", ans: "부메랑", hint: "던지면 곡선을 그리며 다시 돌아오는 사냥 도구" },
-      { cat: "동계 스포츠", emoji: "🥌", ans: "컬링", hint: "빙판 위에서 스톤을 미끄러뜨려 하우스 안에 넣는 경기" },
-      { cat: "스포츠", emoji: "🤺", ans: "펜싱", hint: "하얀 보호복과 마스크를 쓰고 검으로 찌르는 종목" },
-      { cat: "과학 기구", emoji: "🔬", ans: "현미경", hint: "눈에 보이지 않는 세포나 미생물을 확대해 보는 기구" },
-      { cat: "천문 기구", emoji: "🔭", ans: "망원경", hint: "밤하늘의 별과 행성을 크게 관찰하는 기구" },
-      { cat: "세계 유산", emoji: "🗿", ans: "모아이 석상", hint: "칠레 이스터섬에 줄지어 서 있는 거대한 얼굴 돌조각" },
-      { cat: "악기", emoji: "🪕", ans: "밴조", hint: "둥근 울림통에 긴 목이 달린 미국 민속 현악기" },
-      { cat: "악기", emoji: "🪗", ans: "아코디언", hint: "주름상자를 양손으로 늘였다 줄였다 하며 연주하는 악기" },
-      { cat: "화학 기구", emoji: "⚗️", ans: "증류기 (알렘빅)", hint: "액체를 가열해 증기로 만든 뒤 다시 냉각시켜 분리하는 실험 기구" },
-      { cat: "생명 과학", emoji: "🧬", ans: "DNA (이중나선)", hint: "생물의 유전 정보를 담고 있는 이중나선 구조 물질" },
-      { cat: "우주·행성", emoji: "🪐", ans: "토성", hint: "아름다운 얼음과 암석 고리를 가진 태양계 여섯 번째 행성" },
-      { cat: "과학 원리", emoji: "🧲", ans: "자석", hint: "N극과 S극을 가지고 철을 끌어당기는 물체" },
-      { cat: "생활 도구", emoji: "🪚", ans: "톱", hint: "날카로운 톱니로 나무나 금속을 자르는 연장" },
-      { cat: "생활 도구", emoji: "🪜", ans: "사다리", hint: "높은 곳에 올라갈 때 발을 딛고 오르는 기구" },
-      { cat: "문화·역사", emoji: "🪔", ans: "디야 (오일 램프)", hint: "인도 디왈리 축제 등에서 불을 밝히는 전통 기름 등잔" },
-      { cat: "고대 유물", emoji: "🏺", ans: "암포라 (고대 항아리)", hint: "고대 그리스·로마에서 포도주나 올리브유를 담던 양손잡이 항아리" },
-      { cat: "의료 도구", emoji: "🩺", ans: "청진기", hint: "의사가 환자의 심장 소리와 호흡음을 듣는 기구" },
-      { cat: "자연 현상", emoji: "🌋", ans: "화산 폭발", hint: "땅속 마그마가 지표면을 뚫고 용암과 화산재를 분출하는 현상" },
-      { cat: "동물", emoji: "🦔", ans: "고슴도치", hint: "위협을 느끼면 가시를 세우고 몸을 공처럼 마는 동물" },
-      { cat: "동물", emoji: "🦩", ans: "플라밍고 (홍학)", hint: "한 다리로 서서 잠을 자는 분홍빛 긴 다리 새" },
-      { cat: "동물", emoji: "🦦", ans: "수달 (해달)", hint: "물 위에 누워 배 위에 돌을 올리고 조개를 까먹는 동물" },
-      { cat: "동물", emoji: "🦥", ans: "나무늘보", hint: "세상에서 가장 느리게 움직이는 중남미 열대우림 동물" },
-      { cat: "스포츠", emoji: "🏹", ans: "양궁", hint: "활을 쏘아 과녁의 10점 정중앙을 맞히는 올림픽 효자 종목" },
-      { cat: "스포츠", emoji: "🏸", ans: "배드민턴", hint: "깃털 달린 셔틀콕을 라켓으로 쳐서 네트를 넘기는 경기" },
-      { cat: "건축·랜드마크", emoji: "🗽", ans: "자유의 여신상", hint: "미국 뉴욕 항구에서 오른손에 횃불을 들고 있는 거대 동상" },
-      { cat: "시간·사물", emoji: "⏳", ans: "모래시계", hint: "위쪽 유리병의 모래가 아래로 떨어지는 양으로 시간을 재는 시계" },
-      { cat: "전통 문화", emoji: "🎐", ans: "풍경 (바람종)", hint: "처마 끝에 매달아 바람이 불 때마다 맑은 소리를 내는 종" },
-      { cat: "탐험·항공", emoji: "🪂", ans: "낙하산", hint: "공기 저항을 이용해 높은 하늘에서 안전하게 천천히 내려오는 장비" }
+    // 텍스트 제거된 커스텀 SVG 로고 32종 + 센스 있는 핵심 힌트 수록
+    const BRAND_LOGOS_SVG = [
+      {
+        cat: "스포츠 브랜드 로고",
+        ans: "나이키 (Nike)",
+        hint: "그리스 신화 승리의 여신 날개에서 유래한 'Just Do It' 브랜드",
+        svg: `<svg viewBox="0 0 200 120" class="w-56 h-36 md:w-72 md:h-44 bg-white rounded-2xl p-4 shadow-xl"><path d="M52 84c-11 0-19-6-19-16 0-11 9-25 22-37-5 11-6 21-1 26 5 5 15 4 31 0l84-23-95 41c-9 4-16 9-22 9z" fill="#111"/></svg>`
+      },
+      {
+        cat: "스포츠 브랜드 로고",
+        ans: "아디다스 (Adidas)",
+        hint: "정상을 향해 올라가는 산 모양을 형상화한 독일 스포츠 브랜드",
+        svg: `<svg viewBox="0 0 200 130" class="w-56 h-36 md:w-72 md:h-44 bg-white rounded-2xl p-4 shadow-xl"><g fill="#111"><polygon points="42,105 64,105 51,82 29,82"/><polygon points="76,105 98,105 74,63 52,63"/><polygon points="110,105 132,105 96,42 74,42"/></g></svg>`
+      },
+      {
+        cat: "IT·테크 로고",
+        ans: "애플 (Apple)",
+        hint: "아이폰·아이패드·맥북을 만든 미국의 글로벌 IT 기업",
+        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-white rounded-2xl p-5 shadow-xl"><path d="M106 84c0-15 12-22 13-23-7-10-18-12-22-12-9-1-18 5-23 5-5 0-12-5-20-5-10 0-20 6-25 15-11 19-3 46 8 61 5 7 11 16 19 15 8 0 11-5 20-5s12 5 20 5c8 0 14-8 19-15 6-9 8-17 9-18-1 0-18-7-18-23zM91 39c4-5 7-12 6-19-6 0-14 4-18 9-4 4-7 12-6 19 7 1 14-3 18-9z" fill="#111"/></svg>`
+      },
+      {
+        cat: "패스트푸드 로고",
+        ans: "맥도날드 (McDonald's)",
+        hint: "노란색 황금 아치와 빅맥·해피밀로 유명한 글로벌 버거 브랜드",
+        svg: `<svg viewBox="0 0 200 150" class="w-56 h-40 md:w-72 md:h-48 bg-[#DA291C] rounded-2xl p-5 shadow-xl"><path d="M35 125 C35 45, 78 45, 78 125 M78 125 C78 45, 122 45, 122 125" transform="translate(22,0)" fill="none" stroke="#FFC72C" stroke-width="18" stroke-linecap="round"/></svg>`
+      },
+      {
+        cat: "카페·음료 로고",
+        ans: "스타벅스 (Starbucks)",
+        hint: "그리스 신화 속 인어 '세이렌'이 그려진 세계 최대 커피 전문점",
+        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-white rounded-2xl p-4 shadow-xl"><circle cx="80" cy="80" r="64" fill="#00704A"/><circle cx="80" cy="80" r="56" fill="none" stroke="#fff" stroke-width="3"/><polygon points="80,32 85,46 100,46 88,54 92,68 80,60 68,68 72,54 60,46 75,46" fill="#fff"/><path d="M52 108 Q80 72 108 108 Q80 96 52 108 Z" fill="#fff"/><circle cx="80" cy="82" r="12" fill="#fff"/></svg>`
+      },
+      {
+        cat: "SNS·영상 로고",
+        ans: "유튜브 (YouTube)",
+        hint: "전 세계에서 가장 많이 이용하는 동영상 공유 플랫폼",
+        svg: `<svg viewBox="0 0 200 140" class="w-56 h-40 md:w-72 md:h-48 bg-white rounded-2xl p-5 shadow-xl"><rect x="20" y="25" width="160" height="90" rx="24" fill="#FF0000"/><polygon points="84,48 84,92 124,70" fill="#fff"/></svg>`
+      },
+      {
+        cat: "OTT·스트리밍 로고",
+        ans: "넷플릭스 (Netflix)",
+        hint: "오징어 게임·더 글로리 등을 공개한 글로벌 OTT 스트리밍 서비스",
+        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-[#141414] rounded-2xl p-5 shadow-xl"><rect x="44" y="24" width="22" height="112" fill="#B1060F"/><rect x="94" y="24" width="22" height="112" fill="#B1060F"/><polygon points="44,24 66,24 116,136 94,136" fill="#E50914"/></svg>`
+      },
+      {
+        cat: "SNS·앱 로고",
+        ans: "인스타그램 (Instagram)",
+        hint: "폴라로이드 카메라 모양에서 유래한 사진·릴스 중심 SNS",
+        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 rounded-2xl p-4 shadow-xl" style="background:radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%)"><rect x="26" y="26" width="108" height="108" rx="28" fill="none" stroke="#fff" stroke-width="11"/><circle cx="80" cy="80" r="26" fill="none" stroke="#fff" stroke-width="11"/><circle cx="113" cy="47" r="7" fill="#fff"/></svg>`
+      },
+      {
+        cat: "메신저·앱 로고",
+        ans: "카카오톡 (KakaoTalk)",
+        hint: "노란색 말풍선 심볼을 사용하는 대한민국 대표 모바일 메신저",
+        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-[#FEE500] rounded-2xl p-4 shadow-xl"><ellipse cx="80" cy="74" rx="54" ry="42" fill="#3C1E1E"/><polygon points="52,106 44,132 72,114" fill="#3C1E1E"/></svg>`
+      },
+      {
+        cat: "포털·IT 로고",
+        ans: "네이버 (NAVER)",
+        hint: "초록색 검색창과 웹툰·블로그로 유명한 국내 대표 포털 사이트",
+        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-[#03C75A] rounded-2xl p-5 shadow-xl"><polygon points="36,34 64,34 96,82 96,34 124,34 124,126 96,126 64,78 64,126 36,126" fill="#fff"/></svg>`
+      },
+      {
+        cat: "IT·검색 로고",
+        ans: "구글 (Google)",
+        hint: "빨강·파랑·노랑·초록 4가지 색상을 사용하는 세계 최대 검색 엔진",
+        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-white rounded-2xl p-5 shadow-xl"><path d="M132 82c0-4-.4-8-1-12H80v23h29c-1.3 7-5.2 13-11 17v14h18c10.5-9.7 16-24 16-42z" fill="#4285F4"/><path d="M80 135c14.6 0 26.8-4.8 35.8-13l-18-14c-4.8 3.2-11 5.2-17.8 5.2-13.7 0-25.3-9.2-29.5-21.6H32v14.4C41 123.8 59.2 135 80 135z" fill="#34A853"/><path d="M50.5 91.6c-1.1-3.2-1.7-6.6-1.7-10.1s.6-6.9 1.7-10.1V57H32c-3.8 7.5-6 16-6 24.5s2.2 17 6 24.5l18.5-14.4z" fill="#FBBC05"/><path d="M80 48.8c7.9 0 15 2.7 20.6 8l15.4-15.4C106.8 32.7 94.6 28 80 28 59.2 28 41 39.2 32 57l18.5 14.4C54.7 58 66.3 48.8 80 48.8z" fill="#EA4335"/></svg>`
+      },
+      {
+        cat: "자동차 브랜드 로고",
+        ans: "테슬라 (Tesla)",
+        hint: "일론 머스크가 이끄는 미국의 대표 전기차 브랜드",
+        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-[#CC0000] rounded-2xl p-5 shadow-xl"><path d="M30 42 Q80 28 130 42 L124 54 Q80 42 36 54 Z" fill="#fff"/><path d="M44 60 Q80 50 116 60 L92 70 L80 132 L68 70 Z" fill="#fff"/></svg>`
+      },
+      {
+        cat: "자동차 브랜드 로고",
+        ans: "현대자동차 (Hyundai)",
+        hint: "두 사람이 악수하는 모습을 형상화한 대한민국 대표 자동차 기업",
+        svg: `<svg viewBox="0 0 200 130" class="w-56 h-36 md:w-72 md:h-44 bg-[#002C5F] rounded-2xl p-4 shadow-xl"><ellipse cx="100" cy="65" rx="76" ry="40" fill="none" stroke="#fff" stroke-width="9"/><path d="M62 94 L78 36 L94 36 L86 63 L114 63 L122 36 L138 36 L122 94 L106 94 L112 73 L84 73 L78 94 Z" fill="#fff"/></svg>`
+      },
+      {
+        cat: "자동차 브랜드 로고",
+        ans: "메르세데스-벤츠 (Benz)",
+        hint: "육지·바다·하늘을 제패한다는 의미의 '삼각별' 독일 명차 브랜드",
+        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-slate-950 rounded-2xl p-4 shadow-xl"><circle cx="80" cy="80" r="60" fill="none" stroke="#e2e8f0" stroke-width="8"/><polygon points="80,22 88,75 132,108 80,86 28,108 72,75" fill="#e2e8f0"/></svg>`
+      },
+      {
+        cat: "자동차 브랜드 로고",
+        ans: "BMW",
+        hint: "독일 바이에른 주의 깃발 색상(파랑·하양)을 담은 자동차 브랜드",
+        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-white rounded-2xl p-4 shadow-xl"><circle cx="80" cy="80" r="62" fill="#111"/><circle cx="80" cy="80" r="40" fill="#fff"/><path d="M80 40 A40 40 0 0 1 120 80 L80 80 Z" fill="#0066B1"/><path d="M80 120 A40 40 0 0 1 40 80 L80 80 Z" fill="#0066B1"/><circle cx="80" cy="80" r="40" fill="none" stroke="#cbd5e1" stroke-width="3"/></svg>`
+      },
+      {
+        cat: "자동차 브랜드 로고",
+        ans: "아우디 (Audi)",
+        hint: "4개의 자동차 회사가 합병하며 만들어진 '네 개의 링' 독일 브랜드",
+        svg: `<svg viewBox="0 0 220 120" class="w-60 h-32 md:w-80 md:h-40 bg-white rounded-2xl p-4 shadow-xl"><g fill="none" stroke="#111" stroke-width="7"><circle cx="52" cy="60" r="26"/><circle cx="84" cy="60" r="26"/><circle cx="116" cy="60" r="26"/><circle cx="148" cy="60" r="26"/></g></svg>`
+      },
+      {
+        cat: "자동차 브랜드 로고",
+        ans: "폭스바겐 (Volkswagen)",
+        hint: "독일어로 '국민차'라는 뜻을 가진 V와 W 결합 로고 브랜드",
+        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-[#001E50] rounded-2xl p-4 shadow-xl"><circle cx="80" cy="80" r="58" fill="none" stroke="#fff" stroke-width="8"/><path d="M52 34 L80 94 L108 34 M42 54 L68 118 L80 92 L92 118 L118 54" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></svg>`
+      },
+      {
+        cat: "피자·외식 로고",
+        ans: "도미노피자 (Domino's)",
+        hint: "파란색과 빨간색 주사위(도미노 블록) 모양을 한 세계적 피자 배달 전문점",
+        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-white rounded-2xl p-4 shadow-xl"><g transform="rotate(-45 80 80)"><rect x="28" y="48" width="50" height="64" rx="8" fill="#006491"/><rect x="82" y="48" width="50" height="64" rx="8" fill="#E31837"/><circle cx="45" cy="68" r="6" fill="#fff"/><circle cx="62" cy="92" r="6" fill="#fff"/><circle cx="107" cy="80" r="7" fill="#fff"/></g></svg>`
+      },
+      {
+        cat: "패션·명품 로고",
+        ans: "샤넬 (Chanel)",
+        hint: "알파벳 C 두 개가 서로 등을 맞대고 겹쳐진 프랑스 명품 패션 브랜드",
+        svg: `<svg viewBox="0 0 180 140" class="w-52 h-40 md:w-64 md:h-48 bg-white rounded-2xl p-4 shadow-xl"><path d="M88 42 A32 32 0 1 0 88 98" fill="none" stroke="#111" stroke-width="11" stroke-linecap="round"/><path d="M92 42 A32 32 0 1 1 92 98" fill="none" stroke="#111" stroke-width="11" stroke-linecap="round"/></svg>`
+      },
+      {
+        cat: "음악·스트리밍 로고",
+        ans: "스포티파이 (Spotify)",
+        hint: "초록색 원 안에 음파 모양이 그려진 글로벌 음원 스트리밍 앱",
+        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-white rounded-2xl p-4 shadow-xl"><circle cx="80" cy="80" r="62" fill="#1DB954"/><path d="M46 64 Q82 52 116 68 M52 84 Q80 74 108 88 M58 102 Q80 94 100 105" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg>`
+      },
+      {
+        cat: "게임·콘솔 로고",
+        ans: "플레이스테이션 (PlayStation)",
+        hint: "소니(Sony)에서 만든 콘솔 게임기 시리즈 (P와 S 입체 로고)",
+        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-[#003791] rounded-2xl p-5 shadow-xl"><rect x="66" y="26" width="16" height="106" fill="#fff"/><path d="M82 26 C112 26, 122 44, 122 62 C122 80, 108 90, 82 90 Z" fill="#fff"/><path d="M32 114 L66 102 L66 116 L44 124 C32 128, 24 120, 32 114 Z M92 104 L126 94 C138 90, 142 100, 130 106 L92 120 Z" fill="#fff"/></svg>`
+      },
+      {
+        cat: "게임·콘솔 로고",
+        ans: "닌텐도 스위치 (Nintendo Switch)",
+        hint: "양옆에 조이콘 컨트롤러를 탈부착하는 휴대용·거치형 게임기",
+        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-[#E60012] rounded-2xl p-5 shadow-xl"><path d="M72 28 H54 C40 28, 30 38, 30 52 V108 C30 122, 40 132, 54 132 H72 Z" fill="none" stroke="#fff" stroke-width="10"/><circle cx="52" cy="60" r="8" fill="#fff"/><path d="M90 28 H106 C120 28, 130 38, 130 52 V108 C130 122, 120 132, 106 132 H90 Z" fill="#fff"/><circle cx="110" cy="96" r="8" fill="#E60012"/></svg>`
+      },
+      {
+        cat: "SNS·메신저 로고",
+        ans: "디스코드 (Discord)",
+        hint: "게임할 때 음성 채팅·화면 공유로 가장 많이 쓰는 보라색 게임패드 모양 앱",
+        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-[#5865F2] rounded-2xl p-4 shadow-xl"><path d="M44 46 Q80 36 116 46 L128 104 Q104 118 88 114 L82 104 Q80 105 78 104 L72 114 Q56 118 32 104 Z" fill="#fff"/><circle cx="62" cy="80" r="10" fill="#5865F2"/><circle cx="98" cy="80" r="10" fill="#5865F2"/></svg>`
+      },
+      {
+        cat: "IT·소프트웨어 로고",
+        ans: "마이크로소프트 (Microsoft)",
+        hint: "윈도우(Windows) 운영체제와 오피스를 만든 빌 게이츠 설립 IT 기업",
+        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-white rounded-2xl p-5 shadow-xl"><rect x="28" y="28" width="48" height="48" fill="#F25022"/><rect x="84" y="28" width="48" height="48" fill="#7FBA00"/><rect x="28" y="84" width="48" height="48" fill="#00A4EF"/><rect x="84" y="84" width="48" height="48" fill="#FFB900"/></svg>`
+      },
+      {
+        cat: "카드·금융 로고",
+        ans: "마스터카드 (Mastercard)",
+        hint: "빨간 원과 노란 원이 겹쳐진 전 세계 공통 신용카드 결제 브랜드",
+        svg: `<svg viewBox="0 0 200 130" class="w-56 h-36 md:w-72 md:h-44 bg-slate-900 rounded-2xl p-4 shadow-xl"><circle cx="78" cy="65" r="40" fill="#EB001B"/><circle cx="122" cy="65" r="40" fill="#F79E1B" fill-opacity="0.88"/></svg>`
+      },
+      {
+        cat: "스포츠 브랜드 로고",
+        ans: "언더아머 (Under Armour)",
+        hint: "알파벳 U와 A가 위아래로 맞물린 미국의 기능성 스포츠웨어 브랜드",
+        svg: `<svg viewBox="0 0 180 130" class="w-52 h-36 md:w-64 md:h-44 bg-white rounded-2xl p-4 shadow-xl"><path d="M46 34 V56 C46 74, 134 74, 134 56 V34" fill="none" stroke="#111" stroke-width="12" stroke-linecap="round"/><path d="M46 96 V74 C46 56, 134 56, 134 74 V96" fill="none" stroke="#111" stroke-width="12" stroke-linecap="round"/></svg>`
+      },
+      {
+        cat: "모빌리티·앱 로고",
+        ans: "에어비앤비 (Airbnb)",
+        hint: "전 세계 여행지의 집이나 방을 빌려주는 글로벌 숙박 공유 플랫폼",
+        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-white rounded-2xl p-4 shadow-xl"><path d="M80 30 C64 56, 38 94, 46 114 C52 128, 70 126, 80 112 C90 126, 108 128, 114 114 C122 94, 96 56, 80 30 Z M80 94 C72 84, 72 74, 80 74 C88 74, 88 84, 80 94 Z" fill="none" stroke="#FF5A5F" stroke-width="9" stroke-linejoin="round"/></svg>`
+      },
+      {
+        cat: "SNS·숏폼 로고",
+        ans: "틱톡 (TikTok)",
+        hint: "민트색과 분홍색이 겹쳐진 음표 모양의 글로벌 숏폼 동영상 앱",
+        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-black rounded-2xl p-4 shadow-xl"><path d="M94 32 V102 A24 24 0 1 1 70 78" fill="none" stroke="#25F4EE" stroke-width="12" stroke-linecap="round" transform="translate(-4,-3)"/><path d="M94 32 C98 52, 112 62, 128 64" fill="none" stroke="#FE2C55" stroke-width="12" stroke-linecap="round" transform="translate(4,3)"/><path d="M94 32 V102 A24 24 0 1 1 70 78 M94 32 C98 52, 112 62, 128 64" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/></svg>`
+      },
+      {
+        cat: "IT·기기 로고",
+        ans: "안드로이드 (Android)",
+        hint: "더듬이가 달린 연두색 로봇 캐릭터가 상징인 스마트폰 운영체제",
+        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-white rounded-2xl p-4 shadow-xl"><path d="M36 104 A44 44 0 0 1 124 104 Z" fill="#3DDC84"/><line x1="54" y1="68" x2="42" y2="48" stroke="#3DDC84" stroke-width="6" stroke-linecap="round"/><line x1="106" y1="68" x2="118" y2="48" stroke="#3DDC84" stroke-width="6" stroke-linecap="round"/><circle cx="62" cy="86" r="4.5" fill="#fff"/><circle cx="98" cy="86" r="4.5" fill="#fff"/></svg>`
+      },
+      {
+        cat: "자동차 브랜드 로고",
+        ans: "토요타 (Toyota)",
+        hint: "세 개의 타원이 겹쳐져 알파벳 T와 바늘귀를 형상화한 일본 자동차 브랜드",
+        svg: `<svg viewBox="0 0 200 130" class="w-56 h-36 md:w-72 md:h-44 bg-white rounded-2xl p-4 shadow-xl"><g fill="none" stroke="#EB0A1E" stroke-width="7"><ellipse cx="100" cy="65" rx="68" ry="42"/><ellipse cx="100" cy="65" rx="22" ry="41"/><ellipse cx="100" cy="45" rx="46" ry="18"/></g></svg>`
+      },
+      {
+        cat: "브라우저·IT 로고",
+        ans: "크롬 (Google Chrome)",
+        hint: "구글이 개발한 전 세계 점유율 1위 인터넷 웹 브라우저",
+        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-white rounded-2xl p-4 shadow-xl"><circle cx="80" cy="80" r="60" fill="#34A853"/><path d="M80 20 A60 60 0 0 1 132 50 L80 50 L54 95 L28 50 A60 60 0 0 1 80 20 Z" fill="#EA4335"/><path d="M132 50 A60 60 0 0 1 80 140 L106 95 L80 50 Z" fill="#FBBC05"/><circle cx="80" cy="80" r="24" fill="#4285F4" stroke="#fff" stroke-width="6"/></svg>`
+      },
+      {
+        cat: "음료·탄산 로고",
+        ans: "펩시 (Pepsi)",
+        hint: "빨강·하양·파랑 물결 무늬 원형 로고를 가진 코카콜라의 영원한 라이벌",
+        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-white rounded-2xl p-4 shadow-xl"><defs><clipPath id="pepsiClip"><circle cx="80" cy="80" r="58"/></clipPath></defs><g clip-path="url(#pepsiClip)"><rect x="20" y="20" width="120" height="120" fill="#004B93"/><path d="M20 20 H140 V62 Q95 102 20 82 Z" fill="#E32934"/><path d="M20 82 Q95 102 140 62 V80 Q95 122 20 96 Z" fill="#fff"/></g></svg>`
+      }
     ];
+
+    // 고난도 이모지 속담·사자성어·영화·상식 40종 + 센스 있는 힌트 수록
+    const HARD_EMOJI_QUIZ = [
+      { cat: "속담·사자성어", emoji: "🐸🕳️", ans: "우물 안 개구리", hint: "넓은 세상을 모르고 자기만 잘난 줄 아는 사람을 비유한 속담" },
+      { cat: "속담·사자성어", emoji: "🥚🪨", ans: "계란으로 바위 치기", hint: "약한 힘으로 강한 상대에게 무모하게 덤빈다는 속담" },
+      { cat: "속담·사자성어", emoji: "🐄📖", ans: "소 귀에 경 읽기", hint: "아무리 가르치고 일러주어도 전혀 알아듣지 못한다는 속담" },
+      { cat: "속담·사자성어", emoji: "🖼️🍰", ans: "그림의 떡", hint: "아무리 마음에 들어도 차지하거나 이용할 수 없는 것" },
+      { cat: "속담·사자성어", emoji: "🐋🦐", ans: "고래 싸움에 새우 등 터진다", hint: "강한 자들끼리 싸우는 통에 중간의 약한 자가 피해를 입음" },
+      { cat: "속담·사자성어", emoji: "🕯️🌑", ans: "등잔 밑이 어둡다", hint: "멀리 있는 것은 잘 알면서 오히려 가까이 있는 것을 모른다는 속담" },
+      { cat: "속담·사자성어", emoji: "🐈🐟", ans: "고양이에게 생선을 맡기다", hint: "믿지 못할 사람에게 중요한 물건이나 일을 맡긴다는 속담" },
+      { cat: "속담·사자성어", emoji: "🍯🗣️", ans: "꿀 먹은 벙어리", hint: "속마음이 있거나 할 말이 있어도 아무 말도 못 하는 사람" },
+      { cat: "속담·사자성어", emoji: "🐎🌬️", ans: "마이동풍", hint: "남의 말을 귀담아듣지 않고 지나쳐 흘려버린다는 4글자 사자성어" },
+      { cat: "속담·사자성어", emoji: "🦊🐯", ans: "호가호위", hint: "남의 권세를 빌려 위세를 부린다는 4글자 사자성어" },
+      { cat: "속담·사자성어", emoji: "🪨🐦", ans: "일석이조", hint: "한 가지 일을 해서 두 가지 이익을 얻는다는 4글자 사자성어" },
+      { cat: "속담·사자성어", emoji: "💧🪨", ans: "수적천석", hint: "작은 물방울이 모여 바위를 뚫는다는 4글자 사자성어" },
+      { cat: "속담·사자성어", emoji: "🙈🙊", ans: "눈 가리고 아웅", hint: "얕은 수로 남을 속이려 한다는 뜻의 6글자 속담" },
+      { cat: "속담·사자성어", emoji: "🌾🙇", ans: "벼는 익을수록 고개를 숙인다", hint: "교양과 학식이 깊을수록 남 앞에서 겸손해진다는 속담" },
+      { cat: "속담·사자성어", emoji: "🍞😢", ans: "울며 겨자 먹기", hint: "싫은 일을 억지로 마지못해 한다는 6글자 속담" },
+      { cat: "영화·애니", emoji: "🕷️🕸️", ans: "스파이더맨", hint: "거미에 물린 뒤 초능력을 얻은 마블의 대표 히어로" },
+      { cat: "영화·애니", emoji: "❄️👸", ans: "겨울왕국", hint: "엘사와 안나 자매, 'Let It Go'로 유명한 디즈니 애니메이션" },
+      { cat: "영화·애니", emoji: "🚢🧊", ans: "타이타닉", hint: "빙산과 충돌해 침몰한 초호화 유람선을 배경으로 한 명작 영화" },
+      { cat: "영화·애니", emoji: "🦖🏞️", ans: "쥬라기 공원", hint: "복원된 공룡들이 살아 숨 쉬는 테마파크에서 벌어지는 블록버스터 영화" },
+      { cat: "영화·애니", emoji: "⚡👓", ans: "해리 포터", hint: "이마에 번개 모양 흉터가 있는 호그와트 마법학교 소년" },
+      { cat: "영화·애니", emoji: "🎈🏠", ans: "업 (UP)", hint: "수천 개의 풍선을 집에 매달아 남아메리카로 모험을 떠나는 픽사 애니" },
+      { cat: "영화·애니", emoji: "🐀👨‍🍳", ans: "라따뚜이", hint: "파리 최고 요리사를 꿈꾸는 생쥐 '레미'가 주인공인 픽사 애니메이션" },
+      { cat: "영화·애니", emoji: "🦁👑", ans: "라이온 킹", hint: "아프리카 초원의 어린 사자 '심바'가 왕으로 성장하는 디즈니 명작" },
+      { cat: "영화·애니", emoji: "👻🚫", ans: "고스트버스터즈", hint: "특수 장비로 뉴욕의 유령들을 사냥하는 4인조 유령 퇴치단 영화" },
+      { cat: "영화·애니", emoji: "🦇🃏", ans: "다크 나이트 (배트맨)", hint: "고담시를 지키는 박쥐 히어로와 악당 조커가 맞붙는 영화" },
+      { cat: "상식·사물", emoji: "🧭", ans: "나침반", hint: "자석 바늘이 항상 북쪽을 가리켜 방위를 알려주는 항해 필수품" },
+      { cat: "상식·사물", emoji: "🧯", ans: "소화기", hint: "안전핀을 뽑고 호스를 불 쪽으로 향하게 한 뒤 손잡이를 눌러 쓰는 기구" },
+      { cat: "상식·사물", emoji: "🪃", ans: "부메랑", hint: "던지면 곡선을 그리며 날아가다가 던진 사람에게 다시 돌아오는 도구" },
+      { cat: "상식·사물", emoji: "🥌", ans: "컬링", hint: "빙판 위에서 둥근 돌을 미끄러뜨려 표적(하우스) 안에 넣는 동계 스포츠" },
+      { cat: "상식·사물", emoji: "🤺", ans: "펜싱", hint: "하얀 보호복과 철망 마스크를 쓰고 검으로 상대를 찌르는 스포츠" },
+      { cat: "상식·사물", emoji: "🔬", ans: "현미경", hint: "눈에 보이지 않는 작은 세포나 미생물을 크게 확대해 관찰하는 과학 기구" },
+      { cat: "상식·사물", emoji: "🔭", ans: "천체망원경", hint: "멀리 떨어진 밤하늘의 별, 달, 행성을 크게 확대해 보는 관측 기구" },
+      { cat: "상식·사물", emoji: "🗿", ans: "모아이 석상", hint: "남태평양 칠레 이스터섬에 줄지어 서 있는 거대한 사람 얼굴 돌조각" },
+      { cat: "상식·사물", emoji: "🪗", ans: "아코디언", hint: "가운데 주름상자를 양손으로 늘였다 줄였다 하면서 건반을 누르는 악기" },
+      { cat: "상식·사물", emoji: "🧬", ans: "DNA (이중나선)", hint: "생명체의 유전 정보를 담고 있는 이중나선 구조의 고분자 물질" },
+      { cat: "상식·사물", emoji: "🪐", ans: "토성", hint: "얼음과 암석 조각으로 이루어진 거대하고 아름다운 고리를 가진 태양계 행성" },
+      { cat: "상식·사물", emoji: "🩺", ans: "청진기", hint: "의사가 환자의 가슴이나 등에 대고 심장 박동과 호흡 소리를 듣는 기구" },
+      { cat: "상식·사물", emoji: "🦔", ans: "고슴도치", hint: "등 전체가 뾰족한 가시로 덮여 있어 위협을 느끼면 몸을 공처럼 마는 동물" },
+      { cat: "상식·사물", emoji: "🦦", ans: "수달 (해달)", hint: "물 위에 누워 배 위에 돌을 올려놓고 조개를 깨먹는 귀여운 포유류" },
+      { cat: "상식·사물", emoji: "🦥", ans: "나무늘보", hint: "나무에 거꾸로 매달려 세상에서 가장 느리게 움직이는 중남미 동물" }
+    ];
+
+    const DEFAULT_PICTURES = [...BRAND_LOGOS_SVG, ...HARD_EMOJI_QUIZ];
 
     // 제자리에서 몸과 목소리만으로 즉시 수행하는 협동 미션 15종
     const COOP_MISSIONS = [
@@ -779,19 +1004,23 @@
       "팀원 전원이 선생님(MC)을 향해 동시에 가장 멋진 칭찬 한마디 외치기!"
     ];
 
+    // 15:40 방과후 기본 타임테이블
+    const DEFAULT_SCHEDULE_1540 = [
+      { time: "15:40 ~ 15:50", duration: "10분", name: "개회식 및 랜덤 조 편성", note: "조별 구호 및 팀장 정하기" },
+      { time: "15:50 ~ 16:10", duration: "20분", name: "1교시: 일심동체 몸으로 말해요", note: "1위 50점 / 2위 40점 / 3위 30점" },
+      { time: "16:10 ~ 16:30", duration: "20분", name: "2교시: 릴레이 초성게임", note: "최다 단어 완주 순위 차등 배점" },
+      { time: "16:30 ~ 16:40", duration: "10분", name: "휴식 및 간식 타임", note: "간식 배부 및 작전 회의" },
+      { time: "16:40 ~ 17:00", duration: "20분", name: "3교시: 스피드 퀴즈", note: "로고·속담·상식 최다 정답 조 승리" },
+      { time: "17:00 ~ 17:20", duration: "20분", name: "4교시: 단합 미니게임 2종", note: "협동 미션 · 타이머 10.00초 맞추기" },
+      { time: "17:20 ~ 17:30", duration: "10분", name: "최종 순위 발표 및 시상식", note: "우승 조 시상 및 단체 사진 촬영" }
+    ];
+
     // 2. 전역 앱 상태
     let soundEnabled = true;
     let appState = {
       title: "우리 반 화합 한마당 단합대회",
-      schedule: [
-        { time: "09:00 ~ 09:20", name: "개회식 및 랜덤 팀 발표", note: "조별 구호 정하기" },
-        { time: "09:20 ~ 09:50", name: "1교시: 일심동체 몸으로 말해요", note: "1위 50점 / 2위 40점 / 3위 30점" },
-        { time: "09:50 ~ 10:20", name: "2교시: 릴레이 초성게임", note: "최다 단어 완주 순위 차등 배점" },
-        { time: "10:20 ~ 10:35", name: "휴식 시간", note: "간식 및 작전 회의" },
-        { time: "10:35 ~ 11:05", name: "3교시: 스피드 그림·속담 퀴즈", note: "제한시간 내 최다 정답 조 승리" },
-        { time: "11:05 ~ 11:40", name: "4교시: 단합 미니게임 2종", note: "협동 미션 · 타이머 10.00초 맞추기" },
-        { time: "11:40 ~ 12:00", name: "최종 순위 발표 및 시상식", note: "우승 조 시상 및 단체 사진" }
-      ],
+      activeScheduleIdx: 0,
+      schedule: JSON.parse(JSON.stringify(DEFAULT_SCHEDULE_1540)),
       teams: [],
       bodyWords: [...DEFAULT_BODY_WORDS],
       records: {
@@ -812,7 +1041,7 @@
 
     let bodyState = { usedIndices: [], currentIdx: 0, history: [] };
     let chosungState = { currentWord: "ㄱㅈ", runnerIdx: 0, currentSets: 0, history: [] };
-    let pictureState = { pool: [...DEFAULT_PICTURES], shuffledDeck: [], idx: 0, hideAnswer: false, history: [] };
+    let pictureState = { pool: [...DEFAULT_PICTURES], shuffledDeck: [], idx: 0, hideAnswer: true, showHint: true, history: [] };
     let missionState = { cleared: 0, target: 4, currentMissionIdx: 0 };
     let nunchiState = { running: false, startTime: 0, elapsed: 0, rafId: null, currentMemberIdx: 0 };
 
@@ -846,7 +1075,7 @@
     function saveState() {
       appState.title = document.getElementById("eventTitleInput").value;
       try {
-        localStorage.setItem("class_festival_mc_v3_final", JSON.stringify(appState));
+        localStorage.setItem("class_festival_mc_v4", JSON.stringify(appState));
       } catch (e) {}
       renderMiniScoreboard();
       renderPodium();
@@ -854,7 +1083,7 @@
 
     function loadState() {
       try {
-        const saved = localStorage.getItem("class_festival_mc_v3_final");
+        const saved = localStorage.getItem("class_festival_mc_v4");
         if (saved) {
           const parsed = JSON.parse(saved);
           appState = { ...appState, ...parsed };
@@ -942,7 +1171,17 @@
       });
     }
 
-    // 5. 공통 타이머 컨트롤
+    // 5. 공통 타이머 컨트롤 (1분 / 2분 / 3분 전환 지원)
+    function cycleGameDuration(gameKey) {
+      const t = timers[gameKey];
+      if (t.running) return;
+      const presets = [60, 120, 180];
+      const idx = presets.indexOf(t.duration);
+      const nextSec = presets[(idx + 1) % presets.length];
+      setGameDuration(gameKey, nextSec);
+      playBeep(620, 0.08);
+    }
+
     function setGameDuration(gameKey, sec) {
       const t = timers[gameKey];
       if (t.running) clearInterval(t.interval);
@@ -951,8 +1190,15 @@
       t.remaining = sec;
       updateTimerUI(gameKey);
 
+      const btn = document.getElementById(gameKey + "TimerBtn");
+      if (btn) {
+        btn.innerHTML = gameKey === "mission" ? "▶️ 미션 시작" : "▶️ 타이머 시작";
+        btn.className = "btn-pop px-4 py-2 bg-emerald-600 hover:bg-emerald-500 font-black rounded-xl text-sm";
+      }
+
+      const minLabel = (sec / 60) + "분";
       document.querySelectorAll(`.dur-btn-${gameKey}`).forEach(btn => {
-        if (btn.textContent.includes(sec + "초")) {
+        if (btn.textContent.trim() === minLabel) {
           btn.className = `dur-btn-${gameKey} px-2.5 py-1 rounded text-xs font-bold bg-amber-500 text-slate-950`;
         } else {
           btn.className = `dur-btn-${gameKey} px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white`;
@@ -1018,21 +1264,91 @@
       }
     }
 
-    // 6. 일정 및 규칙
+    // 6. 방과후 15:40 타임테이블 관리
     function renderSchedule() {
       const tbody = document.getElementById("scheduleTableBody");
-      tbody.innerHTML = appState.schedule.map((row, i) => `
-        <tr class="hover:bg-slate-800/50">
-          <td class="p-2"><input value="${row.time}" onchange="updateSchedule(${i}, 'time', this.value)" class="w-full bg-slate-900/70 px-2 py-1 rounded text-amber-300 font-bold text-xs"/></td>
-          <td class="p-2"><input value="${row.name}" onchange="updateSchedule(${i}, 'name', this.value)" class="w-full bg-slate-900/70 px-2 py-1 rounded font-bold text-white text-xs"/></td>
-          <td class="p-2"><input value="${row.note}" onchange="updateSchedule(${i}, 'note', this.value)" class="w-full bg-slate-900/70 px-2 py-1 rounded text-slate-300 text-xs"/></td>
-          <td class="p-2 text-center"><button onclick="deleteSchedule(${i})" class="text-rose-400 hover:text-rose-300 font-bold">✕</button></td>
-        </tr>
-      `).join("");
+      tbody.innerHTML = appState.schedule.map((row, i) => {
+        const isActive = appState.activeScheduleIdx === i;
+        const rowBg = isActive
+          ? "bg-amber-500/15 border-l-4 border-l-amber-400"
+          : "hover:bg-slate-800/60";
+        const badgeHtml = isActive
+          ? `<span class="px-2 py-0.5 bg-amber-500 text-slate-950 font-black rounded-full text-[11px] whitespace-nowrap">진행 중</span>`
+          : `<span class="text-slate-500 font-bold text-xs">${i + 1}</span>`;
+        const durText = row.duration || "15분";
+
+        return `
+          <tr onclick="setActiveSchedule(${i})" class="cursor-pointer transition ${rowBg}">
+            <td class="p-2.5 text-center">${badgeHtml}</td>
+            <td class="p-2" onclick="event.stopPropagation()">
+              <input value="${row.time}" onchange="updateSchedule(${i}, 'time', this.value)"
+                class="w-full bg-slate-900/90 border border-slate-700/80 px-2 py-1.5 rounded-lg text-amber-300 font-mono-led font-bold text-xs md:text-sm text-center focus:border-amber-400 focus:outline-none"/>
+            </td>
+            <td class="p-2 text-center" onclick="event.stopPropagation()">
+              <input value="${durText}" onchange="updateSchedule(${i}, 'duration', this.value)"
+                class="w-14 bg-sky-950/70 border border-sky-500/30 px-1.5 py-1 rounded-full text-sky-300 font-bold text-xs text-center focus:outline-none"/>
+            </td>
+            <td class="p-2" onclick="event.stopPropagation()">
+              <input value="${row.name}" onchange="updateSchedule(${i}, 'name', this.value)"
+                class="w-full bg-slate-900/70 px-2.5 py-1.5 rounded-lg font-black text-white text-xs md:text-sm focus:border-amber-400 focus:outline-none"/>
+            </td>
+            <td class="p-2" onclick="event.stopPropagation()">
+              <input value="${row.note}" onchange="updateSchedule(${i}, 'note', this.value)"
+                class="w-full bg-slate-900/70 px-2.5 py-1.5 rounded-lg text-slate-300 text-xs focus:border-amber-400 focus:outline-none"/>
+            </td>
+            <td class="p-2 text-center" onclick="event.stopPropagation()">
+              <button onclick="deleteSchedule(${i})" class="text-rose-400 hover:text-rose-300 font-bold px-1.5 py-1">✕</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
     }
-    function updateSchedule(idx, key, val) { appState.schedule[idx][key] = val; saveState(); }
-    function addScheduleRow() { appState.schedule.push({ time: "12:00 ~ 12:10", name: "새 프로그램", note: "비고 입력" }); saveState(); renderSchedule(); }
-    function deleteSchedule(idx) { appState.schedule.splice(idx, 1); saveState(); renderSchedule(); }
+
+    function setActiveSchedule(idx) {
+      appState.activeScheduleIdx = idx;
+      saveState();
+      renderSchedule();
+    }
+
+    function updateSchedule(idx, key, val) {
+      appState.schedule[idx][key] = val;
+      saveState();
+    }
+
+    function addScheduleRow() {
+      const last = appState.schedule[appState.schedule.length - 1];
+      let nextTime = "17:30 ~ 17:40";
+      if (last && last.time.includes("~")) {
+        const endPart = last.time.split("~")[1].trim();
+        const [hh, mm] = endPart.split(":").map(Number);
+        if (!isNaN(hh) && !isNaN(mm)) {
+          const totalMin = hh * 60 + mm + 10;
+          const nh = String(Math.floor(totalMin / 60)).padStart(2, "0");
+          const nm = String(totalMin % 60).padStart(2, "0");
+          nextTime = `${endPart} ~ ${nh}:${nm}`;
+        }
+      }
+      appState.schedule.push({ time: nextTime, duration: "10분", name: "추가 프로그램", note: "비고 입력" });
+      saveState();
+      renderSchedule();
+    }
+
+    function deleteSchedule(idx) {
+      appState.schedule.splice(idx, 1);
+      if (appState.activeScheduleIdx >= appState.schedule.length) {
+        appState.activeScheduleIdx = Math.max(0, appState.schedule.length - 1);
+      }
+      saveState();
+      renderSchedule();
+    }
+
+    function restoreDefaultSchedule() {
+      appState.schedule = JSON.parse(JSON.stringify(DEFAULT_SCHEDULE_1540));
+      appState.activeScheduleIdx = 0;
+      saveState();
+      renderSchedule();
+      playBeep(760, 0.15);
+    }
 
     // 7. 랜덤 팀 뽑기
     function generateSampleRoster() {
@@ -1113,7 +1429,7 @@
       selectNunchiTeam();
     }
 
-    // 8. 게임 1: 일심동체 몸으로 말해요
+    // 8. 게임 1: 일심동체 몸으로 말해요 (힌트 없음)
     function initBodyGame() {
       nextBodyWord();
       updateBodyTeamInfo();
@@ -1145,7 +1461,6 @@
       void el.offsetWidth;
       el.classList.add("animate-pop-in");
       el.textContent = item.word;
-      document.getElementById("bodyPromptHint").textContent = item.hint ? `예시: ${item.hint}` : "";
     }
 
     function bodyAnswer(isCorrect) {
@@ -1172,7 +1487,6 @@
       const item = appState.bodyWords[last.wordIdx];
       if (item) {
         document.getElementById("bodyPromptWord").textContent = item.word;
-        document.getElementById("bodyPromptHint").textContent = item.hint ? `예시: ${item.hint}` : "";
       }
       updateBodyTeamInfo();
       saveState();
@@ -1190,7 +1504,7 @@
     function addCustomBodyWord() {
       const val = document.getElementById("customBodyWord").value.trim();
       if (!val) return;
-      appState.bodyWords.push({ word: val, hint: "선생님 추가 제시어" });
+      appState.bodyWords.push({ word: val });
       document.getElementById("customBodyWord").value = "";
       saveState();
       playBeep(700, 0.12);
@@ -1289,7 +1603,6 @@
       } else {
         playBeep(740, 0.12);
       }
-      // 성공 시 즉시 다음 초성 출제!
       pickNewChosung();
       updateChosungUI();
       saveState();
@@ -1307,7 +1620,6 @@
       });
       chosungState.runnerIdx = 0;
       playBeep(260, 0.2, "sawtooth");
-      // 실패 시에도 즉시 다음 초성 출제!
       pickNewChosung();
       updateChosungUI();
     }
@@ -1333,7 +1645,7 @@
       renderAllRecordsLists();
     }
 
-    // 10. 게임 3: 스피드 그림·속담 퀴즈
+    // 10. 게임 3: 스피드 퀴즈 (로고 + 힌트 시스템)
     function initPictureGame() {
       reshufflePictureDeck();
       startPictureTeamRound();
@@ -1347,10 +1659,10 @@
         reader.onload = (e) => {
           const cleanName = file.name.replace(/\.[^/.]+$/, "");
           pictureState.pool.push({
-            cat: "업로드 사진",
+            cat: "선생님 업로드 사진",
             imgUrl: e.target.result,
             ans: cleanName,
-            hint: "선생님이 직접 추가한 특별 사진 문제!"
+            hint: "선생님이 직접 추가한 특별 사진 문제입니다!"
           });
           document.getElementById("uploadedPhotoCount").textContent =
             pictureState.pool.filter(p => p.imgUrl).length;
@@ -1379,6 +1691,8 @@
       document.getElementById("pictureTeamBadge").textContent = `${team.name} 도전 중`;
       document.getElementById("pictureScore").textContent = appState.records.picture[teamId] || 0;
       pictureState.history = [];
+      pictureState.hideAnswer = true;
+      document.getElementById("togglePicAnsBtn").textContent = "👁️ MC 정답 확인";
       reshufflePictureDeck();
       resetTimer("picture");
     }
@@ -1389,8 +1703,7 @@
       const item = deck[pictureState.idx % deck.length];
 
       document.getElementById("pictureIndexDisplay").textContent = `${(pictureState.idx % deck.length) + 1} / ${deck.length}`;
-      document.getElementById("pictureCategoryBadge").textContent = `카테고리: ${item.cat}`;
-      document.getElementById("pictureHintText").textContent = item.hint ? `💡 힌트: ${item.hint}` : "";
+      document.getElementById("pictureCategoryBadge").textContent = `분야: ${item.cat}`;
 
       const visualBox = document.getElementById("pictureVisualBox");
       visualBox.classList.remove("animate-pop-in");
@@ -1398,18 +1711,50 @@
       visualBox.classList.add("animate-pop-in");
 
       if (item.imgUrl) {
-        visualBox.innerHTML = `<img src="${item.imgUrl}" class="sb-img max-h-60 rounded-2xl shadow-lg object-contain border border-slate-700" />`;
+        visualBox.innerHTML = `<img src="${item.imgUrl}" class="sb-img max-h-64 rounded-2xl shadow-lg object-contain border border-slate-700" />`;
+      } else if (item.svg) {
+        visualBox.innerHTML = item.svg;
       } else {
         visualBox.innerHTML = `<span class="sb-emoji text-7xl md:text-9xl drop-shadow-lg tracking-wider">${item.emoji}</span>`;
       }
 
+      // 힌트 표시/숨김 처리
+      const hintBox = document.getElementById("pictureHintBox");
+      const hintTextEl = document.getElementById("pictureHintText");
+      if (pictureState.showHint && item.hint) {
+        hintBox.classList.remove("hidden");
+        hintTextEl.textContent = `💡 힌트: ${item.hint}`;
+      } else {
+        hintBox.classList.add("hidden");
+      }
+
+      // 정답 표시/숨김 처리
       const ansEl = document.getElementById("pictureAnswerText");
-      ansEl.textContent = pictureState.hideAnswer ? "정답: ??? (숨김 중)" : `정답: ${item.ans}`;
+      if (pictureState.hideAnswer) {
+        ansEl.textContent = "정답: ●●●● (숨김 중)";
+        ansEl.className = "text-base md:text-lg font-black text-slate-400 bg-slate-800 px-4 py-1.5 rounded-lg tracking-wider";
+      } else {
+        ansEl.textContent = `정답: ${item.ans}`;
+        ansEl.className = "text-base md:text-lg font-black text-amber-300 bg-slate-800 px-4 py-1.5 rounded-lg";
+      }
+    }
+
+    function togglePictureHintVisibility() {
+      pictureState.showHint = !pictureState.showHint;
+      const btn = document.getElementById("togglePicHintBtn");
+      if (pictureState.showHint) {
+        btn.textContent = "💡 힌트 숨기기";
+        btn.className = "btn-pop text-xs px-3.5 py-2 bg-sky-700/80 hover:bg-sky-600 rounded-lg font-bold text-white border border-sky-500/40";
+      } else {
+        btn.textContent = "💡 힌트 표시하기";
+        btn.className = "btn-pop text-xs px-3.5 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg font-bold text-sky-300 border border-slate-600";
+      }
+      renderPictureCard();
     }
 
     function togglePictureAnswerVisibility() {
       pictureState.hideAnswer = !pictureState.hideAnswer;
-      document.getElementById("togglePicAnsBtn").textContent = pictureState.hideAnswer ? "👁️ 정답 보기" : "🙈 정답 숨기기";
+      document.getElementById("togglePicAnsBtn").textContent = pictureState.hideAnswer ? "👁️ MC 정답 확인" : "🙈 정답 숨기기";
       renderPictureCard();
     }
 
@@ -1470,14 +1815,13 @@
       const teamId = document.getElementById("missionTeamSelect").value;
       const team = appState.teams.find(t => t.id === teamId);
       const target = parseInt(document.getElementById("missionTargetCount").value) || 4;
-      const totalSec = target * 15;
 
       missionState.target = target;
       missionState.cleared = 0;
       missionState.currentMissionIdx = Math.floor(Math.random() * COOP_MISSIONS.length);
 
       if (team) document.getElementById("missionTeamBadge").textContent = `${team.name} 협동 미션`;
-      setGameDuration("mission", totalSec);
+      resetTimer("mission");
       updateMissionUI();
     }
 
@@ -1534,7 +1878,6 @@
         appState.records.nunchi[teamId] = {};
       }
 
-      // 아직 도전하지 않은 첫 번째 조원 찾기
       const teamRecs = appState.records.nunchi[teamId];
       let nextIdx = team.members.findIndex((_, i) => teamRecs[i] === undefined);
       if (nextIdx === -1) nextIdx = 0;
@@ -1558,10 +1901,9 @@
 
       const teamRecs = appState.records.nunchi[teamId] || {};
       const curIdx = nunchiState.currentMemberIdx;
-      const curName = team.members[curIdx] || "1번 주자";
+      const curName = team.members[curIdx] || "1번 학생";
       document.getElementById("nunchiCurrentRunnerBadge").textContent = `현재 도전자: ${curName} (1회 기회)`;
 
-      // 조원 중 가장 작은 오차(최고 기록) 찾기
       let bestDiff = Infinity;
       Object.values(teamRecs).forEach(r => {
         if (r && r.diff < bestDiff) bestDiff = r.diff;
@@ -1645,7 +1987,6 @@
         if (!appState.records.nunchi[teamId]) appState.records.nunchi[teamId] = {};
         appState.records.nunchi[teamId][curIdx] = { time: finalSec, diff };
 
-        // 다음 미도전 조원으로 자동 포커스 이동
         const nextIdx = team.members.findIndex((_, i) => appState.records.nunchi[teamId][i] === undefined);
         if (nextIdx !== -1) {
           nunchiState.currentMemberIdx = nextIdx;
