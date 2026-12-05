@@ -492,6 +492,7 @@
           <input id="customChosungInput" type="text" maxlength="3" placeholder="직접 입력 (예: ㄱㅈ)" onkeydown="if(event.key==='Enter') setCustomChosung()"
             class="w-36 bg-slate-900 border border-slate-600 rounded-lg px-3 py-1.5 text-sm" />
           <button onclick="setCustomChosung()" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 rounded-lg text-xs font-bold">출제</button>
+          <button onclick="pickNewChosung()" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 rounded-lg text-xs font-bold text-emerald-300" title="다른 초성으로 수동 변경">🔄 초성 교체</button>
         </div>
       </div>
 
@@ -525,7 +526,7 @@
 
         <!-- 팀원 릴레이 진행 바 -->
         <div class="mt-5">
-          <div class="text-xs font-bold text-slate-400 mb-2">현재 바퀴 진행 상황 (팀원 전원 통과 시 다음 초성 출제 / 실패 시 1번부터 새 초성)</div>
+          <div class="text-xs font-bold text-slate-400 mb-2">현재 바퀴 진행 상황 (팀원 전원 통과 시 다음 초성 출제 / 실패 시 같은 초성으로 1번부터 재도전)</div>
           <div id="chosungRunnersGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5"></div>
         </div>
 
@@ -535,7 +536,7 @@
             ⭕ 현재 주자 통과! (+1)
           </button>
           <button onclick="chosungRunnerFail()" class="btn-pop py-4 bg-rose-600 hover:bg-rose-500 text-white font-display text-xl rounded-2xl">
-            ❌ 실패 / 중복 (1번부터 새 초성)
+            ❌ 실패 / 중복 (1번부터 재도전)
           </button>
           <div class="flex gap-2">
             <button onclick="undoChosung()" class="btn-pop flex-1 py-4 bg-amber-600/80 hover:bg-amber-600 text-white font-bold text-sm rounded-2xl">↩️ 되돌리기</button>
@@ -1838,10 +1839,9 @@
         totalWords: appState.records.chosung[teamId] || 0,
         word: chosungState.currentWord
       });
-      // 중간 실패/중복 시 1번 주자부터 새 초성으로 다시 시작
+      // 중간 실패/중복 시 초성은 유지한 채 1번 주자부터 다시 처음부터 도전!
       chosungState.runnerIdx = 0;
       playBeep(260, 0.2, "sawtooth");
-      pickNewChosung();
       updateChosungUI();
     }
 
