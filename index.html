@@ -15,32 +15,120 @@
   <!-- Canvas Confetti -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <script>
-    // 홈 화면 추가 시 트로피 전용 앱 아이콘 동적 생성
+    // 홈 화면 추가 시 고해상도 벡터 트로피 & 축포 앱 아이콘 동적 생성 (이모지 깨짐 방지)
     (function setupAppIcon() {
       try {
         const canvas = document.createElement('canvas');
         canvas.width = 512;
         canvas.height = 512;
         const ctx = canvas.getContext('2d');
-        const grad = ctx.createLinearGradient(0, 0, 512, 512);
-        grad.addColorStop(0, '#1e293b');
-        grad.addColorStop(1, '#0f172a');
-        ctx.fillStyle = grad;
+
+        // 1. 배경 그라데이션 (화사한 로열 퍼플 ~ 인디고 네이비)
+        const bgGrad = ctx.createLinearGradient(0, 0, 512, 512);
+        bgGrad.addColorStop(0, '#4f46e5');
+        bgGrad.addColorStop(0.55, '#312e81');
+        bgGrad.addColorStop(1, '#1e1b4b');
+        ctx.fillStyle = bgGrad;
         ctx.beginPath();
-        ctx.roundRect(0, 0, 512, 512, 110);
+        ctx.roundRect(0, 0, 512, 512, 112);
+        ctx.fill();
+
+        // 2. 은은한 후광 효과
+        const glow = ctx.createRadialGradient(256, 210, 20, 256, 210, 220);
+        glow.addColorStop(0, 'rgba(251, 191, 36, 0.38)');
+        glow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, 512, 512);
+
+        // 3. 골드 테두리
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.7)';
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.roundRect(14, 14, 484, 484, 100);
+        ctx.stroke();
+
+        // 4. 장식용 별 & 축포 콘페티
+        const drawStar = (cx, cy, r, color) => {
+          ctx.save();
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          for (let i = 0; i < 4; i++) {
+            const angle = (i * Math.PI) / 2;
+            ctx.lineTo(cx + Math.cos(angle) * r, cy + Math.sin(angle) * r);
+            ctx.lineTo(cx + Math.cos(angle + Math.PI / 4) * (r * 0.35), cy + Math.sin(angle + Math.PI / 4) * (r * 0.35));
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        };
+        drawStar(115, 115, 22, '#fde047');
+        drawStar(400, 105, 26, '#fde047');
+        drawStar(395, 275, 16, '#38bdf8');
+        drawStar(110, 265, 16, '#f472b6');
+
+        // 5. 황금 트로피 그라데이션
+        const goldGrad = ctx.createLinearGradient(150, 90, 360, 340);
+        goldGrad.addColorStop(0, '#fef08a');
+        goldGrad.addColorStop(0.45, '#fbbf24');
+        goldGrad.addColorStop(1, '#d97706');
+
+        // 트로피 양쪽 손잡이
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 20;
+        ctx.beginPath();
+        ctx.arc(168, 175, 44, Math.PI * 0.5, Math.PI * 1.5);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(344, 175, 44, -Math.PI * 0.5, Math.PI * 0.5);
+        ctx.stroke();
+
+        // 트로피 컵 본체
+        ctx.fillStyle = goldGrad;
+        ctx.beginPath();
+        ctx.moveTo(165, 110);
+        ctx.lineTo(347, 110);
+        ctx.lineTo(332, 210);
+        ctx.bezierCurveTo(324, 262, 188, 262, 180, 210);
+        ctx.closePath();
+        ctx.fill();
+
+        // 트로피 컵 광택 하이라이트
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+        ctx.beginPath();
+        ctx.ellipse(205, 168, 12, 42, -0.15, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 트로피 중앙 별 엠블럼
+        drawStar(256, 178, 30, '#ffffff');
+
+        // 트로피 기둥 & 받침대
+        ctx.fillStyle = '#d97706';
+        ctx.fillRect(238, 245, 36, 52);
+
+        ctx.fillStyle = goldGrad;
+        ctx.beginPath();
+        ctx.roundRect(196, 292, 120, 24, 10);
+        ctx.fill();
+
+        ctx.fillStyle = '#78350f';
+        ctx.beginPath();
+        ctx.roundRect(176, 314, 160, 34, 12);
+        ctx.fill();
+
+        // 6. 하단 텍스트 배지 ("학급 단합대회")
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.75)';
+        ctx.beginPath();
+        ctx.roundRect(86, 376, 340, 74, 37);
         ctx.fill();
         ctx.strokeStyle = '#fbbf24';
-        ctx.lineWidth = 14;
-        ctx.beginPath();
-        ctx.roundRect(14, 14, 484, 484, 98);
+        ctx.lineWidth = 4;
         ctx.stroke();
-        ctx.font = '240px sans-serif';
+
+        ctx.fillStyle = '#fef08a';
+        ctx.font = '900 42px "Noto Sans KR", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('🏆', 256, 225);
-        ctx.fillStyle = '#fbbf24';
-        ctx.font = '900 54px "Noto Sans KR", sans-serif';
-        ctx.fillText('단합대회 MC', 256, 415);
+        ctx.fillText('학급 단합대회', 256, 414);
 
         const iconUrl = canvas.toDataURL('image/png');
         const appleIcon = document.createElement('link');
@@ -60,7 +148,7 @@
           start_url: ".",
           display: "standalone",
           background_color: "#0f172a",
-          theme_color: "#0f172a",
+          theme_color: "#312e81",
           icons: [{ src: iconUrl, sizes: "512x512", type: "image/png" }]
         };
         const manifestLink = document.createElement('link');
@@ -195,9 +283,39 @@
               <p class="text-xs text-slate-400 mt-0.5">순서 행을 클릭하면 <span class="text-amber-300 font-bold">진행 중 하이라이트</span>가 표시됩니다.</p>
             </div>
             <div class="flex gap-2">
-              <button onclick="restoreDefaultSchedule()" class="btn-pop px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold rounded-lg text-xs">🔄 15:40 기본시간표 복원</button>
-              <button onclick="addScheduleRow()" class="btn-pop px-3 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-lg text-xs">+ 일정 추가</button>
+            <button onclick="generateSampleRoster()" class="flex-1 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg text-xs font-bold">🔢 1번~N번 (남녀 혼합) 채우기</button>
+            <button onclick="clearRoster()" class="px-3 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg text-xs font-bold">지우기</button>
+          </div>
+          <div class="flex items-center justify-between bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-2">
+            <span class="text-xs font-bold text-sky-300">⚖️ 남녀 성비 균등 배분 모드</span>
+            <select id="rosterInputMode" onchange="toggleRosterInputMode()" class="bg-slate-800 border border-slate-600 rounded-lg px-2 py-1 text-xs font-bold text-white">
+              <option value="single">통합 입력 (이름 옆 남/여 자동인식)</option>
+              <option value="split">남학생 / 여학생 칸 분리 입력</option>
+            </select>
+          </div>
+          <div id="singleRosterBox">
+            <label class="block text-xs text-slate-400 mb-1">학생 명렬표 (예: 홍길동 남, 김영희 여 / 엑셀 복사 붙여넣기)</label>
+            <textarea id="rosterInput" rows="8" placeholder="여기에 엑셀이나 한글 명렬표를 복사해서 붙여넣으세요...&#10;예시)&#10;김민준 남&#10;이서연 여"
+              class="w-full bg-slate-900 border border-slate-600 rounded-xl p-3 text-sm text-white focus:border-amber-400 focus:outline-none"></textarea>
+          </div>
+          <div id="splitRosterBox" class="hidden grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-bold text-sky-400 mb-1">👦 남학생 명단</label>
+              <textarea id="maleRosterInput" rows="8" placeholder="남학생 이름 입력&#10;(엔터/쉼표 구분)"
+                class="w-full bg-slate-900 border border-sky-500/40 rounded-xl p-2.5 text-sm text-white focus:border-sky-400 focus:outline-none"></textarea>
             </div>
+            <div>
+              <label class="block text-xs font-bold text-pink-400 mb-1">👧 여학생 명단</label>
+              <textarea id="femaleRosterInput" rows="8" placeholder="여학생 이름 입력&#10;(엔터/쉼표 구분)"
+                class="w-full bg-slate-900 border border-pink-500/40 rounded-xl p-2.5 text-sm text-white focus:border-pink-400 focus:outline-none"></textarea>
+            </div>
+          </div>
+          <button onclick="createRandomTeams()"
+            class="btn-pop w-full py-3.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-display text-xl rounded-xl shadow-lg">
+            🎲 남녀 균등 랜덤 조 편성 실행!
+          </button>
+          <p class="text-xs text-slate-400 text-center">※ 남학생과 여학생을 각각 섞은 뒤 모든 조에 번갈아 균등 배정합니다.</p>
+        </div>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-sm text-left">
@@ -225,7 +343,7 @@
           </div>
           <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-700">
             <h3 class="font-bold text-emerald-300">2. 릴레이 초성게임</h3>
-            <p class="text-sm text-slate-300 mt-1 leading-relaxed">제시된 초성(기본 두 글자)을 보고 팀원 1번부터 끝번까지 <strong>중복되지 않는 단어</strong>를 순서대로 외칩니다. 성공 또는 실패 판정 시 즉시 다음 초성으로 넘어가며, 제한시간 내 최다 통과 단어 수로 순위를 정합니다.</p>
+            <p class="text-sm text-slate-300 mt-1 leading-relaxed">제시된 <strong>하나의 초성</strong>을 보고 팀원 1번부터 끝번까지 <strong>중복되지 않는 단어</strong>를 순서대로 외칩니다. 팀원 전원이 통과해 1바퀴를 완주해야 다음 초성으로 넘어가며, 중간 실패 시 1번 주자부터 새 초성으로 재도전합니다!</p>
           </div>
           <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-700">
             <h3 class="font-bold text-purple-300">3. 스피드 퀴즈</h3>
@@ -233,7 +351,7 @@
           </div>
           <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-700">
             <h3 class="font-bold text-rose-300">4. 단합 미니게임 (협동 미션 & 타이머 10.00초 맞추기)</h3>
-            <p class="text-sm text-slate-300 mt-1 leading-relaxed"><strong>말 한마디 없이(대화 금지)</strong> 제자리에서 눈빛과 몸짓만으로 수행하는 <strong>제한시간 협동 미션</strong>과, 조원 전원이 1회씩 도전하여 목표 시간(10.00초)에 가장 가깝게 멈추는 <strong>타이머 10.00초 맞추기</strong>로 최종 역전을 노립니다!</p>
+            <p class="text-sm text-slate-300 mt-1 leading-relaxed"><strong>대화 금지!</strong> 제자리에서 눈빛과 몸짓만으로 수행하는 <strong>제한시간 협동 미션</strong>과, 조원 전원이 1회씩 도전하여 목표 시간(10.00초)에 가장 가깝게 멈추는 <strong>타이머 10.00초 맞추기</strong>로 최종 역전을 노립니다!</p>
           </div>
         </div>
       </div>
@@ -341,12 +459,12 @@
           <button onclick="bodyAnswer(true)" class="btn-pop col-span-1 md:col-span-2 py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-display text-2xl rounded-2xl shadow-lg">
             ⭕ 일심동체 성공! (+1)
           </button>
-          <button onclick="bodyAnswer(false)" class="btn-pop py-4 bg-slate-700 hover:bg-slate-600 text-slate-200 font-display text-xl rounded-2xl">
-            ⏭️ 패스 / 다음 문제
+          <button onclick="bodyAnswer(false)" class="btn-pop py-4 bg-rose-600 hover:bg-rose-500 text-white font-display text-xl rounded-2xl">
+            ❌ 실패 (패스)
           </button>
           <div class="flex gap-2">
             <button onclick="undoBody()" class="btn-pop flex-1 py-4 bg-amber-600/80 hover:bg-amber-600 text-white font-bold text-sm rounded-2xl">↩️ 되돌리기</button>
-            <button onclick="resetBodyCurrentTeam()" class="btn-pop flex-1 py-4 bg-rose-700/80 hover:bg-rose-700 text-white font-bold text-sm rounded-2xl">🔄 리셋</button>
+            <button onclick="resetBodyCurrentTeam()" class="btn-pop flex-1 py-4 bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm rounded-2xl">🔄 리셋</button>
           </div>
         </div>
       </div>
@@ -412,23 +530,23 @@
 
         <!-- 대형 초성 표시 -->
         <div class="py-8 px-6 bg-slate-900/90 border-2 border-emerald-500/40 rounded-3xl text-center">
-          <span class="text-xs font-bold text-emerald-400 tracking-widest">성공 또는 실패 판정 시 즉시 다음 초성으로 넘어갑니다!</span>
+          <span class="text-xs font-bold text-emerald-400 tracking-widest">팀원 전원이 중복 없이 1바퀴를 완주해야 다음 초성으로 넘어갑니다!</span>
           <div id="chosungDisplay" class="sb-prompt font-display text-6xl md:text-8xl text-white tracking-[0.25em] my-2">ㄱ ㅈ</div>
         </div>
 
         <!-- 팀원 릴레이 진행 바 -->
         <div class="mt-5">
-          <div class="text-xs font-bold text-slate-400 mb-2">현재 주자 순서 (매 판정마다 새 초성 출제)</div>
+          <div class="text-xs font-bold text-slate-400 mb-2">현재 바퀴 진행 상황 (팀원 전원 통과 시 다음 초성 출제 / 실패 시 1번부터 새 초성)</div>
           <div id="chosungRunnersGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5"></div>
         </div>
 
         <!-- 조작 버튼 -->
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-6">
           <button onclick="chosungRunnerPass()" class="btn-pop col-span-1 md:col-span-2 py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-display text-2xl rounded-2xl shadow-lg">
-            ⭕ 현재 주자 통과! (다음 초성)
+            ⭕ 현재 주자 통과! (+1)
           </button>
           <button onclick="chosungRunnerFail()" class="btn-pop py-4 bg-rose-600 hover:bg-rose-500 text-white font-display text-xl rounded-2xl">
-            ❌ 실패 / 중복 (다음 초성)
+            ❌ 실패 / 중복 (1번부터 새 초성)
           </button>
           <div class="flex gap-2">
             <button onclick="undoChosung()" class="btn-pop flex-1 py-4 bg-amber-600/80 hover:bg-amber-600 text-white font-bold text-sm rounded-2xl">↩️ 되돌리기</button>
@@ -599,9 +717,9 @@
           <div id="missionStepsBadgeRow" class="flex flex-wrap justify-center gap-2 mb-4"></div>
 
           <div class="py-10 px-6 bg-slate-900/95 border-2 border-amber-500/40 rounded-3xl text-center">
-            <span class="text-xs font-bold text-amber-400 tracking-widest">🤫 말하기 금지! 눈빛과 동작만으로 아래 미션을 완수하세요!</span>
+            <span class="text-xs font-bold text-amber-400 tracking-widest">🤫 규칙: 대화 금지! 눈빛과 몸짓만으로 아래 미션을 완수하세요!</span>
             <div id="missionPromptText" class="sb-prompt font-display text-3xl md:text-5xl text-white my-4 leading-snug break-keep">
-              말 없이 팀원 전원이 동시에 점프해서 착지할 때 발소리 딱 한 번만 내기!
+              팀원 전원이 동시에 점프해서 착지할 때 발소리 딱 한 번만 내기!
             </div>
           </div>
 
@@ -649,31 +767,37 @@
               <span id="nunchiTeamBadge" class="px-4 py-1.5 bg-sky-500 text-slate-950 font-black rounded-full text-lg">1조 도전</span>
               <span id="nunchiCurrentRunnerBadge" class="px-3.5 py-1 bg-amber-500/20 border border-amber-400 text-amber-300 font-bold rounded-full text-sm">현재 주자: 1번 학생</span>
             </div>
-            <button onclick="toggleScoreboard('stage-nunchi', this)" class="btn-pop px-4 py-2 bg-indigo-600 hover:bg-indigo-500 font-black rounded-xl text-sm shadow">🖥️ 전광판 모드</button>
+            <div class="flex items-center gap-2">
+              <button onclick="resetNunchiClock()" class="btn-pop px-3.5 py-2 bg-slate-700 hover:bg-slate-600 text-white font-bold rounded-xl text-sm border border-slate-600">🔄 타이머 리셋</button>
+              <button onclick="toggleScoreboard('stage-nunchi', this)" class="btn-pop px-4 py-2 bg-indigo-600 hover:bg-indigo-500 font-black rounded-xl text-sm shadow">🖥️ 전광판 모드</button>
+            </div>
           </div>
 
-          <div class="py-10 px-6 bg-slate-950 border-2 border-sky-500/40 rounded-3xl text-center">
-            <p class="text-sm font-bold text-sky-400 mb-2">조원 한 명씩 돌아가며 1번의 기회로 목표 시간에 가장 가깝게 정지하세요!</p>
-            <div id="nunchiClockDisplay" class="sb-prompt font-mono-led text-7xl md:text-9xl font-black text-white tracking-wider my-3">
+          <div class="py-8 px-6 bg-slate-950 border-2 border-sky-500/40 rounded-3xl text-center">
+            <p class="text-sm font-bold text-sky-400 mb-4">조원 한 명씩 돌아가며 1번의 기회로 목표 시간에 가장 가깝게 정지하세요!</p>
+
+            <!-- 10초 숫자 바로 위에 시작/정지 및 리셋 버튼 배치 (전광판 모드 시 시선 집중) -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-4 max-w-2xl mx-auto">
+              <button onclick="toggleNunchiStopwatch()" id="nunchiMainBtn"
+                class="btn-pop flex-1 min-w-[220px] py-4 px-6 bg-sky-500 hover:bg-sky-400 text-slate-950 font-display text-2xl md:text-3xl rounded-2xl shadow-lg">
+                ▶️ 현재 도전자 시작!
+              </button>
+              <button onclick="resetNunchiClock()"
+                class="btn-pop py-4 px-5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-display text-xl rounded-2xl">
+                🔄 0.00초 리셋
+              </button>
+            </div>
+
+            <div id="nunchiClockDisplay" class="sb-prompt font-mono-led text-7xl md:text-9xl font-black text-white tracking-wider my-2">
               0.00<span class="text-3xl text-slate-400">초</span>
             </div>
-            <p id="nunchiDiffFeedback" class="text-lg font-bold text-amber-300 min-h-[28px]"></p>
+            <p id="nunchiDiffFeedback" class="text-lg font-bold text-amber-300 min-h-[28px] mt-2"></p>
           </div>
 
           <!-- 조원별 1회 도전 현황 카드 -->
           <div class="mt-5">
             <div class="text-xs font-bold text-slate-400 mb-2">조원별 도전 기록 (클릭하여 도전자 직접 선택 가능)</div>
             <div id="nunchiMembersGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5"></div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-6">
-            <button onclick="toggleNunchiStopwatch()" id="nunchiMainBtn"
-              class="btn-pop md:col-span-2 py-5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-display text-2xl rounded-2xl shadow-lg">
-              ▶️ 현재 도전자 카운트 시작!
-            </button>
-            <button onclick="resetNunchiClock()" class="btn-pop py-5 bg-slate-700 hover:bg-slate-600 text-white font-display text-xl rounded-2xl">
-              🔄 0.00초 대기 리셋
-            </button>
           </div>
         </div>
 
@@ -985,23 +1109,23 @@
 
     const DEFAULT_PICTURES = [...BRAND_LOGOS_SVG, ...HARD_EMOJI_QUIZ];
 
-    // 말하기 금지! 제자리에서 눈빛과 몸짓만으로 즉시 수행하는 묵언 협동 미션 15종
+    // 제자리에서 눈빛과 몸짓만으로 즉시 수행하는 협동 미션 15종 (대화 금지 규칙 적용)
     const COOP_MISSIONS = [
-      "말 없이 팀원 전원이 동시에 점프해서 착지할 때 발소리 딱 한 번만 내기!",
-      "말 없이 팀원 전원이 한 발로 서서 흔들리지 않고 5초 동안 버티기!",
-      "말 없이 팀원 전원이 가위바위보에서 동시에 똑같은 모양 내기!",
-      "말 없이 손짓만으로 생일(월/일) 빠른 순서대로 10초 안에 한 줄 서기!",
-      "말 없이 팀원 전원이 손잡고 앉았다 일어나기 5회 연속 성공하기!",
-      "말 없이 손짓만으로 이름 가나다순으로 10초 안에 한 줄 서기!",
-      "말 없이 팀원 전원이 머리 위로 큰 하트를 만들고 3초간 정지하기!",
+      "팀원 전원이 동시에 점프해서 착지할 때 발소리 딱 한 번만 내기!",
+      "팀원 전원이 한 발로 서서 흔들리지 않고 5초 동안 버티기!",
+      "팀원 전원이 가위바위보에서 동시에 똑같은 모양 내기!",
+      "손짓만으로 생일(월/일) 빠른 순서대로 10초 안에 한 줄 서기!",
+      "팀원 전원이 손잡고 앉았다 일어나기 5회 연속 성공하기!",
+      "손짓만으로 이름 가나다순으로 10초 안에 한 줄 서기!",
+      "팀원 전원이 머리 위로 큰 하트를 만들고 3초간 정지하기!",
       "팀원 전원이 눈을 감고 속으로 5초를 센 뒤 신호 없이 동시에 눈뜨기!",
-      "말 없이 박수 3번 - 발 구르기 2번 박자를 팀원 전원이 동시에 맞추기!",
-      "말 없이 팀원 전원이 서로 다른 동물 포즈를 취하고 5초간 얼음 유지하기!",
-      "말 없이 키 순서대로 7초 안에 일렬로 줄 서서 동시에 만세 포즈 취하기!",
+      "박수 3번 - 발 구르기 2번 박자를 팀원 전원이 동시에 맞추기!",
+      "팀원 전원이 서로 다른 동물 포즈를 취하고 5초간 얼음 유지하기!",
+      "키 순서대로 7초 안에 일렬로 줄 서서 동시에 만세 포즈 취하기!",
       "팀원 전원이 마주 보고 눈을 맞추며 웃음 참기 7초 동안 성공하기!",
-      "말 없이 눈치로 팀원 전원의 손가락을 합쳐 정확히 '23개'만 펼쳐 보이기!",
-      "말 없이 팀원 전원이 동시에 오른쪽·왼쪽·위·아래 고개 방향 맞추기!",
-      "말 없이 팀원 전원이 서로 손바닥을 마주 대고 동시에 3번 하이파이브하기!"
+      "눈치로 팀원 전원의 손가락을 합쳐 정확히 '23개'만 펼쳐 보이기!",
+      "팀원 전원이 동시에 오른쪽·왼쪽·위·아래 고개 방향 맞추기!",
+      "팀원 전원이 서로 손바닥을 마주 대고 동시에 3번 하이파이브하기!"
     ];
 
     // 15:40 방과후 기본 타임테이블
@@ -1596,14 +1720,15 @@
       appState.records.chosung[teamId] = (appState.records.chosung[teamId] || 0) + 1;
       chosungState.runnerIdx++;
 
+      // 팀원 전원이 통과해 1바퀴를 완주했을 때만 다음 초성으로 전환!
       if (chosungState.runnerIdx >= team.members.length) {
         chosungState.currentSets++;
         chosungState.runnerIdx = 0;
         playBeep(1046, 0.25);
+        pickNewChosung();
       } else {
         playBeep(740, 0.12);
       }
-      pickNewChosung();
       updateChosungUI();
       saveState();
       renderAllRecordsLists();
@@ -1618,6 +1743,7 @@
         totalWords: appState.records.chosung[teamId] || 0,
         word: chosungState.currentWord
       });
+      // 중간 실패/중복 시 1번 주자부터 새 초성으로 다시 시작
       chosungState.runnerIdx = 0;
       playBeep(260, 0.2, "sawtooth");
       pickNewChosung();
@@ -1760,176 +1886,176 @@
 
     function pictureAnswer(isCorrect) {
       const teamId = document.getElementById("pictureTeamSelect").value;
-      const prevScore = appState.records.picture[teamId] || 0;
-      pictureState.history.push({ teamId, prevScore, idx: pictureState.idx });
-
-      if (isCorrect) {
-        appState.records.picture[teamId] = prevScore + 1;
-        playBeep(880, 0.15);
+    // 7. 랜덤 팀 뽑기 (남녀 성비 균등 배분 지원)
+    function toggleRosterInputMode() {
+      const mode = document.getElementById("rosterInputMode").value;
+      const singleBox = document.getElementById("singleRosterBox");
+      const splitBox = document.getElementById("splitRosterBox");
+      if (mode === "split") {
+        singleBox.classList.add("hidden");
+        splitBox.classList.remove("hidden");
       } else {
-        playBeep(330, 0.1);
+        singleBox.classList.remove("hidden");
+        splitBox.classList.add("hidden");
       }
-      document.getElementById("pictureScore").textContent = appState.records.picture[teamId] || 0;
-      pictureState.idx++;
-      renderPictureCard();
-      saveState();
-      renderAllRecordsLists();
     }
 
-    function undoPicture() {
-      const last = pictureState.history.pop();
-      if (!last) return;
-      appState.records.picture[last.teamId] = last.prevScore;
-      pictureState.idx = last.idx;
-      document.getElementById("pictureScore").textContent = last.prevScore;
-      renderPictureCard();
-      saveState();
-      renderAllRecordsLists();
+    function generateSampleRoster() {
+      const total = parseInt(document.getElementById("totalStudents").value) || 25;
+      const half = Math.ceil(total / 2);
+      const males = Array.from({ length: half }, (_, i) => `${i + 1}번 학생(남)`);
+      const females = Array.from({ length: total - half }, (_, i) => `${half + i + 1}번 학생(여)`);
+
+      document.getElementById("rosterInput").value = [...males, ...females].join("\n");
+      document.getElementById("maleRosterInput").value = males.map(s => s.replace("(남)", "")).join("\n");
+      document.getElementById("femaleRosterInput").value = females.map(s => s.replace("(여)", "")).join("\n");
     }
 
-    function resetPictureCurrentTeam() {
-      const teamId = document.getElementById("pictureTeamSelect").value;
-      appState.records.picture[teamId] = 0;
-      startPictureTeamRound();
-      saveState();
-      renderAllRecordsLists();
+    function clearRoster() {
+      document.getElementById("rosterInput").value = "";
+      document.getElementById("maleRosterInput").value = "";
+      document.getElementById("femaleRosterInput").value = "";
     }
 
-    // 11. 게임 4: 단합 미니게임 2종
-    function switchMiniGame(subKey) {
-      document.querySelectorAll(".mini-panel").forEach(p => p.classList.add("hidden"));
-      document.getElementById("mini-" + subKey).classList.remove("hidden");
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
 
-      document.querySelectorAll(".mini-sub-btn").forEach(b => {
-        b.className = "mini-sub-btn flex-1 py-3 px-4 rounded-xl font-display text-lg bg-slate-900 text-slate-300 hover:bg-slate-700";
+    function parseStudentEntry(rawStr) {
+      // 탭, 공백, 괄호 등으로 구분된 성별 표기(남, 여, 남자, 여자, M, F) 자동 인식
+      const cleaned = rawStr.trim();
+      const genderMatch = cleaned.match(/(?:^|[\s\t,(\[/])(남자|여자|남|여|M|F)(?:$|[\s\t,)\]/])/i);
+      let gender = "U"; // Unknown
+      let name = cleaned;
+
+      if (genderMatch) {
+        const token = genderMatch[1].toUpperCase();
+        if (token.startsWith("남") || token === "M") gender = "M";
+        else if (token.startsWith("여") || token === "F") gender = "F";
+        // 이름 텍스트에서 불필요한 괄호/성별 표기만 깔끔하게 정리하되 구분 가능하도록 유지
+        name = cleaned.replace(/[\s\t]*[\(\[\{]?\s*(남자|여자|남|여|M|F)\s*[\)\]\}]?$/i, "").trim();
+        if (!name) name = cleaned;
+      }
+      return { name, gender };
+    }
+
+    function createRandomTeams(silent = false) {
+      const mode = document.getElementById("rosterInputMode") ? document.getElementById("rosterInputMode").value : "single";
+      const perTeam = parseInt(document.getElementById("perTeamCount").value) || 5;
+
+      let males = [];
+      let females = [];
+      let unknowns = [];
+
+      if (mode === "split") {
+        const mRaw = document.getElementById("maleRosterInput").value.trim();
+        const fRaw = document.getElementById("femaleRosterInput").value.trim();
+        males = mRaw ? mRaw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean).map(name => ({ name, gender: "M" })) : [];
+        females = fRaw ? fRaw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean).map(name => ({ name, gender: "F" })) : [];
+      } else {
+        const raw = document.getElementById("rosterInput").value.trim();
+        const entries = raw ? raw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean) : [];
+        entries.forEach(item => {
+          const parsed = parseStudentEntry(item);
+          if (parsed.gender === "M") males.push(parsed);
+          else if (parsed.gender === "F") females.push(parsed);
+          else unknowns.push(parsed);
+        });
+      }
+
+      const totalCount = males.length + females.length + unknowns.length;
+      if (totalCount < 2) {
+        generateSampleRoster();
+        return createRandomTeams(silent);
+      }
+
+      // 각 성별 그룹 내부를 무작위로 섞기
+      shuffleArray(males);
+      shuffleArray(females);
+      shuffleArray(unknowns);
+
+      const teamCount = Math.max(2, Math.ceil(totalCount / perTeam));
+      const newTeams = Array.from({ length: teamCount }, (_, i) => ({
+        id: `team_${i + 1}`,
+        name: `${i + 1}조`,
+        members: [],
+        memberGenders: [],
+        score: 0
+      }));
+
+      // 1) 남학생을 0번 조부터 순차 라운드 로빈 배정
+      let cursor = 0;
+      males.forEach(st => {
+        const targetIdx = cursor % teamCount;
+        newTeams[targetIdx].members.push(st.name);
+        newTeams[targetIdx].memberGenders.push("M");
+        cursor++;
       });
-      const active = document.getElementById("minitab-" + subKey);
-      const colors = { mission: "bg-amber-500 text-slate-950", nunchi: "bg-sky-500 text-slate-950" };
-      active.className = `mini-sub-btn flex-1 py-3 px-4 rounded-xl font-display text-lg ${colors[subKey]}`;
 
-      if (subKey === "nunchi") selectNunchiTeam();
-    }
+      // 2) 여학생은 현재 인원이 가장 적은 조부터 이어서 라운드 로빈 배정 (총 인원수 편차 최대 1명 이내 유지)
+      females.forEach(st => {
+        const targetIdx = cursor % teamCount;
+        newTeams[targetIdx].members.push(st.name);
+        newTeams[targetIdx].memberGenders.push("F");
+        cursor++;
+      });
 
-    // 11-A. 제한시간 협동 미션 (제자리 즉시 수행)
-    function resetMissionRound() {
-      const teamId = document.getElementById("missionTeamSelect").value;
-      const team = appState.teams.find(t => t.id === teamId);
-      const target = parseInt(document.getElementById("missionTargetCount").value) || 4;
+      // 3) 성별 미표기 인원도 이어서 균등 배정
+      unknowns.forEach(st => {
+        const targetIdx = cursor % teamCount;
+        newTeams[targetIdx].members.push(st.name);
+        newTeams[targetIdx].memberGenders.push("U");
+        cursor++;
+      });
 
-      missionState.target = target;
-      missionState.cleared = 0;
-      missionState.currentMissionIdx = Math.floor(Math.random() * COOP_MISSIONS.length);
+      // 조 내부 표기 순서도 살짝 섞어 고정 느낌 방지
+      newTeams.forEach(team => {
+        const paired = team.members.map((m, i) => ({ m, g: team.memberGenders[i] }));
+        shuffleArray(paired);
+        team.members = paired.map(p => p.m);
+        team.memberGenders = paired.map(p => p.g);
+      });
 
-      if (team) document.getElementById("missionTeamBadge").textContent = `${team.name} 협동 미션`;
-      resetTimer("mission");
-      updateMissionUI();
-    }
-
-    function updateMissionUI() {
-      document.getElementById("missionClearedText").textContent = `${missionState.cleared} / ${missionState.target}`;
-      const el = document.getElementById("missionPromptText");
-      el.classList.remove("animate-pop-in");
-      void el.offsetWidth;
-      el.classList.add("animate-pop-in");
-      el.textContent = COOP_MISSIONS[missionState.currentMissionIdx % COOP_MISSIONS.length];
-
-      const row = document.getElementById("missionStepsBadgeRow");
-      row.innerHTML = Array.from({ length: missionState.target }, (_, i) => {
-        const done = i < missionState.cleared;
-        return `<span class="px-3 py-1 rounded-full text-xs font-black ${done ? "bg-emerald-500 text-slate-950" : "bg-slate-900 text-slate-500 border border-slate-700"}">
-          ${i + 1}단계 ${done ? "✅" : ""}
-        </span>`;
-      }).join("");
-    }
-
-    function clearCurrentMissionStep() {
-      const teamId = document.getElementById("missionTeamSelect").value;
-      missionState.cleared++;
-      appState.records.mission[teamId] = Math.max(appState.records.mission[teamId] || 0, missionState.cleared);
+      appState.teams = newTeams;
+      appState.records = { body: {}, chosung: {}, picture: {}, mission: {}, nunchi: {} };
       saveState();
-      renderAllRecordsLists();
-
-      if (missionState.cleared >= missionState.target) {
-        if (timers.mission.running) toggleTimer("mission");
-        playBeep(1046, 0.4);
+      renderAll();
+      selectNunchiTeam();
+      if (!silent) {
+        playBeep(780, 0.25);
         launchConfetti();
-        document.getElementById("missionPromptText").textContent = `🎉 축하합니다! 목표 ${missionState.target}개 연속 미션 올클리어!`;
-        updateMissionUI();
-      } else {
-        playBeep(880, 0.15);
-        missionState.currentMissionIdx++;
-        updateMissionUI();
       }
     }
 
-    function skipMissionStep() {
-      missionState.currentMissionIdx++;
-      updateMissionUI();
-    }
-
-    // 11-B. 타이머 10.00초 맞추기 (조원 전원 1회 도전 -> 조별 최고 기록 순위)
-    function selectNunchiTeam() {
-      const teamId = document.getElementById("nunchiTeamSelect").value;
-      const team = appState.teams.find(t => t.id === teamId);
-      if (!team) return;
-
-      document.getElementById("nunchiTeamBadge").textContent = `${team.name} 도전`;
-      if (!appState.records.nunchi[teamId]) {
-        appState.records.nunchi[teamId] = {};
-      }
-
-      const teamRecs = appState.records.nunchi[teamId];
-      let nextIdx = team.members.findIndex((_, i) => teamRecs[i] === undefined);
-      if (nextIdx === -1) nextIdx = 0;
-      nunchiState.currentMemberIdx = nextIdx;
-
-      resetNunchiClock();
-      renderNunchiMembersGrid();
-    }
-
-    function selectNunchiMember(idx) {
-      if (nunchiState.running) return;
-      nunchiState.currentMemberIdx = idx;
-      resetNunchiClock();
-      renderNunchiMembersGrid();
-    }
-
-    function renderNunchiMembersGrid() {
-      const teamId = document.getElementById("nunchiTeamSelect").value;
-      const team = appState.teams.find(t => t.id === teamId);
-      if (!team) return;
-
-      const teamRecs = appState.records.nunchi[teamId] || {};
-      const curIdx = nunchiState.currentMemberIdx;
-      const curName = team.members[curIdx] || "1번 학생";
-      document.getElementById("nunchiCurrentRunnerBadge").textContent = `현재 도전자: ${curName} (1회 기회)`;
-
-      let bestDiff = Infinity;
-      Object.values(teamRecs).forEach(r => {
-        if (r && r.diff < bestDiff) bestDiff = r.diff;
-      });
-
-      const grid = document.getElementById("nunchiMembersGrid");
-      grid.innerHTML = team.members.map((member, idx) => {
-        const rec = teamRecs[idx];
-        const isCurrent = idx === curIdx;
-        const isBest = rec && rec.diff === bestDiff;
-
-        let cardClass = "bg-slate-900 border-slate-700 text-slate-300";
-        if (isCurrent) {
-          cardClass = "bg-amber-500/20 border-amber-400 text-amber-300 ring-2 ring-amber-400";
-        } else if (isBest) {
-          cardClass = "bg-emerald-900/50 border-emerald-400 text-emerald-200";
-        } else if (rec) {
-          cardClass = "bg-slate-800 border-slate-600 text-slate-200";
-        }
+    function renderTeams() {
+      const container = document.getElementById("teamsContainer");
+      document.getElementById("teamSummaryBadge").textContent = `${appState.teams.length}개 조`;
+      container.innerHTML = appState.teams.map((team, idx) => {
+        const genders = team.memberGenders || [];
+        const mCount = genders.filter(g => g === "M").length;
+        const fCount = genders.filter(g => g === "F").length;
+        const hasGenderInfo = mCount > 0 || fCount > 0;
+        const genderBadge = hasGenderInfo
+          ? `<span class="px-2 py-0.5 bg-slate-800 border border-slate-700 text-[11px] font-bold rounded-full"><span class="text-sky-400">남 ${mCount}</span> · <span class="text-pink-400">여 ${fCount}</span></span>`
+          : `<span class="px-2.5 py-0.5 bg-slate-800 text-xs font-bold text-slate-300 rounded-full">${team.members.length}명</span>`;
 
         return `
-          <div onclick="selectNunchiMember(${idx})" class="cursor-pointer p-3 rounded-xl border ${cardClass} text-center transition hover:brightness-110">
-            <div class="text-xs font-bold opacity-80">${isBest ? "👑 팀 최고기록" : (rec ? "✅ 도전 완료" : (isCurrent ? "👉 도전 차례" : "대기"))}</div>
-            <div class="font-black text-base mt-0.5 truncate">${member}</div>
-            <div class="text-xs font-mono-led mt-1 ${rec ? "text-sky-300 font-bold" : "text-slate-500"}">
-              ${rec ? `${rec.time.toFixed(2)}초 (오차 ${rec.diff.toFixed(2)}초)` : "미도전"}
+          <div class="bg-slate-900 border border-slate-700 rounded-2xl p-4 shadow">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3 gap-1">
+              <input value="${team.name}" onchange="renameTeam(${idx}, this.value)"
+                class="bg-transparent font-display text-xl text-amber-400 w-24 focus:outline-none focus:border-b focus:border-amber-400" />
+              ${genderBadge}
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${team.members.map((m, mIdx) => {
+                const g = genders[mIdx];
+                const chipBorder = g === "M" ? "border-sky-500/40 text-sky-100" : (g === "F" ? "border-pink-500/40 text-pink-100" : "border-slate-700 text-slate-200");
+                return `<span class="px-2.5 py-1 bg-slate-800/90 border ${chipBorder} rounded-lg text-xs font-semibold">${m}</span>`;
+              }).join("")}
             </div>
           </div>
         `;
@@ -1953,7 +2079,7 @@
           ? `🙈 [${curName}] 3초 후 숫자가 가려집니다! 마음속으로 세세요!`
           : `⏱️ [${curName}] 목표 시간에 맞춰 스톱을 누르세요!`;
         btn.textContent = "🛑 지금 정지! (STOP)";
-        btn.className = "btn-pop md:col-span-2 py-5 bg-rose-600 hover:bg-rose-500 text-white font-display text-2xl rounded-2xl shadow-lg";
+        btn.className = "btn-pop flex-1 min-w-[220px] py-4 px-6 bg-rose-600 hover:bg-rose-500 text-white font-display text-2xl md:text-3xl rounded-2xl shadow-lg";
 
         const tick = (now) => {
           if (!nunchiState.running) return;
@@ -1996,8 +2122,8 @@
         renderNunchiMembersGrid();
         renderAllRecordsLists();
 
-        btn.textContent = "▶️ 다음 조원 카운트 시작!";
-        btn.className = "btn-pop md:col-span-2 py-5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-display text-2xl rounded-2xl shadow-lg";
+        btn.textContent = "▶️ 다음 조원 시작!";
+        btn.className = "btn-pop flex-1 min-w-[220px] py-4 px-6 bg-sky-500 hover:bg-sky-400 text-slate-950 font-display text-2xl md:text-3xl rounded-2xl shadow-lg";
       }
     }
 
@@ -2008,8 +2134,8 @@
       document.getElementById("nunchiClockDisplay").innerHTML = `0.00<span class="text-3xl text-slate-400">초</span>`;
       document.getElementById("nunchiDiffFeedback").textContent = "";
       const btn = document.getElementById("nunchiMainBtn");
-      btn.textContent = "▶️ 현재 도전자 카운트 시작!";
-      btn.className = "btn-pop md:col-span-2 py-5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-display text-2xl rounded-2xl shadow-lg";
+      btn.textContent = "▶️ 현재 도전자 시작!";
+      btn.className = "btn-pop flex-1 min-w-[220px] py-4 px-6 bg-sky-500 hover:bg-sky-400 text-slate-950 font-display text-2xl md:text-3xl rounded-2xl shadow-lg";
     }
 
     function resetNunchiTeamRecords() {
