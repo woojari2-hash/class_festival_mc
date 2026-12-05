@@ -283,39 +283,9 @@
               <p class="text-xs text-slate-400 mt-0.5">순서 행을 클릭하면 <span class="text-amber-300 font-bold">진행 중 하이라이트</span>가 표시됩니다.</p>
             </div>
             <div class="flex gap-2">
-            <button onclick="generateSampleRoster()" class="flex-1 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg text-xs font-bold">🔢 1번~N번 (남녀 혼합) 채우기</button>
-            <button onclick="clearRoster()" class="px-3 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg text-xs font-bold">지우기</button>
-          </div>
-          <div class="flex items-center justify-between bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-2">
-            <span class="text-xs font-bold text-sky-300">⚖️ 남녀 성비 균등 배분 모드</span>
-            <select id="rosterInputMode" onchange="toggleRosterInputMode()" class="bg-slate-800 border border-slate-600 rounded-lg px-2 py-1 text-xs font-bold text-white">
-              <option value="single">통합 입력 (이름 옆 남/여 자동인식)</option>
-              <option value="split">남학생 / 여학생 칸 분리 입력</option>
-            </select>
-          </div>
-          <div id="singleRosterBox">
-            <label class="block text-xs text-slate-400 mb-1">학생 명렬표 (예: 홍길동 남, 김영희 여 / 엑셀 복사 붙여넣기)</label>
-            <textarea id="rosterInput" rows="8" placeholder="여기에 엑셀이나 한글 명렬표를 복사해서 붙여넣으세요...&#10;예시)&#10;김민준 남&#10;이서연 여"
-              class="w-full bg-slate-900 border border-slate-600 rounded-xl p-3 text-sm text-white focus:border-amber-400 focus:outline-none"></textarea>
-          </div>
-          <div id="splitRosterBox" class="hidden grid grid-cols-2 gap-2">
-            <div>
-              <label class="block text-xs font-bold text-sky-400 mb-1">👦 남학생 명단</label>
-              <textarea id="maleRosterInput" rows="8" placeholder="남학생 이름 입력&#10;(엔터/쉼표 구분)"
-                class="w-full bg-slate-900 border border-sky-500/40 rounded-xl p-2.5 text-sm text-white focus:border-sky-400 focus:outline-none"></textarea>
+              <button onclick="restoreDefaultSchedule()" class="btn-pop px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold rounded-lg text-xs">🔄 기본 일정 복원</button>
+              <button onclick="addScheduleRow()" class="btn-pop px-3 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-lg text-xs">+ 일정 추가</button>
             </div>
-            <div>
-              <label class="block text-xs font-bold text-pink-400 mb-1">👧 여학생 명단</label>
-              <textarea id="femaleRosterInput" rows="8" placeholder="여학생 이름 입력&#10;(엔터/쉼표 구분)"
-                class="w-full bg-slate-900 border border-pink-500/40 rounded-xl p-2.5 text-sm text-white focus:border-pink-400 focus:outline-none"></textarea>
-            </div>
-          </div>
-          <button onclick="createRandomTeams()"
-            class="btn-pop w-full py-3.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-display text-xl rounded-xl shadow-lg">
-            🎲 남녀 균등 랜덤 조 편성 실행!
-          </button>
-          <p class="text-xs text-slate-400 text-center">※ 남학생과 여학생을 각각 섞은 뒤 모든 조에 번갈아 균등 배정합니다.</p>
-        </div>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-sm text-left">
@@ -376,19 +346,38 @@
             </div>
           </div>
           <div class="flex gap-2">
-            <button onclick="generateSampleRoster()" class="flex-1 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg text-xs font-bold">🔢 1번~N번 자동 채우기</button>
+            <button onclick="generateSampleRoster()" class="flex-1 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg text-xs font-bold">🔢 1번~N번 (남녀 혼합) 채우기</button>
             <button onclick="clearRoster()" class="px-3 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg text-xs font-bold">지우기</button>
           </div>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">학생 명렬표 (엔터 또는 쉼표로 구분)</label>
-            <textarea id="rosterInput" rows="9" placeholder="여기에 엑셀이나 한글 명렬표를 복사해서 붙여넣으세요..."
+          <div class="flex items-center justify-between bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-2">
+            <span class="text-xs font-bold text-sky-300">⚖️ 남녀 성비 균등 배분 모드</span>
+            <select id="rosterInputMode" onchange="toggleRosterInputMode()" class="bg-slate-800 border border-slate-600 rounded-lg px-2 py-1 text-xs font-bold text-white">
+              <option value="single">통합 입력 (이름 옆 남/여 자동인식)</option>
+              <option value="split">남학생 / 여학생 칸 분리 입력</option>
+            </select>
+          </div>
+          <div id="singleRosterBox">
+            <label class="block text-xs text-slate-400 mb-1">학생 명렬표 (예: 홍길동 남, 김영희 여 / 엑셀 복사 붙여넣기)</label>
+            <textarea id="rosterInput" rows="8" placeholder="여기에 엑셀이나 한글 명렬표를 복사해서 붙여넣으세요...&#10;예시)&#10;김민준 남&#10;이서연 여"
               class="w-full bg-slate-900 border border-slate-600 rounded-xl p-3 text-sm text-white focus:border-amber-400 focus:outline-none"></textarea>
+          </div>
+          <div id="splitRosterBox" class="hidden grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-bold text-sky-400 mb-1">👦 남학생 명단</label>
+              <textarea id="maleRosterInput" rows="8" placeholder="남학생 이름 입력&#10;(엔터/쉼표 구분)"
+                class="w-full bg-slate-900 border border-sky-500/40 rounded-xl p-2.5 text-sm text-white focus:border-sky-400 focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-pink-400 mb-1">👧 여학생 명단</label>
+              <textarea id="femaleRosterInput" rows="8" placeholder="여학생 이름 입력&#10;(엔터/쉼표 구분)"
+                class="w-full bg-slate-900 border border-pink-500/40 rounded-xl p-2.5 text-sm text-white focus:border-pink-400 focus:outline-none"></textarea>
+            </div>
           </div>
           <button onclick="createRandomTeams()"
             class="btn-pop w-full py-3.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-display text-xl rounded-xl shadow-lg">
-            🎲 랜덤 조 편성 실행!
+            🎲 남녀 균등 랜덤 조 편성 실행!
           </button>
-          <p class="text-xs text-slate-400 text-center">※ 편성된 팀은 모든 퀴즈 게임에 자동으로 연동됩니다.</p>
+          <p class="text-xs text-slate-400 text-center">※ 남학생과 여학생을 각각 섞은 뒤 모든 조에 번갈아 균등 배정합니다.</p>
         </div>
 
         <!-- 결과 카드 패널 -->
@@ -1474,39 +1463,131 @@
       playBeep(760, 0.15);
     }
 
-    // 7. 랜덤 팀 뽑기
+    // 7. 랜덤 팀 뽑기 (남녀 성비 균등 배분 지원)
+    function toggleRosterInputMode() {
+      const mode = document.getElementById("rosterInputMode").value;
+      const singleBox = document.getElementById("singleRosterBox");
+      const splitBox = document.getElementById("splitRosterBox");
+      if (mode === "split") {
+        singleBox.classList.add("hidden");
+        splitBox.classList.remove("hidden");
+      } else {
+        singleBox.classList.remove("hidden");
+        splitBox.classList.add("hidden");
+      }
+    }
+
     function generateSampleRoster() {
       const total = parseInt(document.getElementById("totalStudents").value) || 25;
-      const list = Array.from({ length: total }, (_, i) => `${i + 1}번 학생`);
-      document.getElementById("rosterInput").value = list.join("\n");
+      const half = Math.ceil(total / 2);
+      const males = Array.from({ length: half }, (_, i) => `${i + 1}번 학생(남)`);
+      const females = Array.from({ length: total - half }, (_, i) => `${half + i + 1}번 학생(여)`);
+
+      document.getElementById("rosterInput").value = [...males, ...females].join("\n");
+      document.getElementById("maleRosterInput").value = males.map(s => s.replace("(남)", "")).join("\n");
+      document.getElementById("femaleRosterInput").value = females.map(s => s.replace("(여)", "")).join("\n");
     }
-    function clearRoster() { document.getElementById("rosterInput").value = ""; }
+
+    function clearRoster() {
+      document.getElementById("rosterInput").value = "";
+      document.getElementById("maleRosterInput").value = "";
+      document.getElementById("femaleRosterInput").value = "";
+    }
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function parseStudentEntry(rawStr) {
+      const cleaned = rawStr.trim();
+      const genderMatch = cleaned.match(/(?:^|[\s\t,(\[/])(남자|여자|남|여|M|F)(?:$|[\s\t,)\]/])/i);
+      let gender = "U";
+      let name = cleaned;
+
+      if (genderMatch) {
+        const token = genderMatch[1].toUpperCase();
+        if (token.startsWith("남") || token === "M") gender = "M";
+        else if (token.startsWith("여") || token === "F") gender = "F";
+        name = cleaned.replace(/[\s\t]*[\(\[\{]?\s*(남자|여자|남|여|M|F)\s*[\)\]\}]?$/i, "").trim();
+        if (!name) name = cleaned;
+      }
+      return { name, gender };
+    }
 
     function createRandomTeams(silent = false) {
-      const raw = document.getElementById("rosterInput").value.trim();
+      const mode = document.getElementById("rosterInputMode") ? document.getElementById("rosterInputMode").value : "single";
       const perTeam = parseInt(document.getElementById("perTeamCount").value) || 5;
-      let names = raw ? raw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean) : [];
 
-      if (names.length < 2) {
+      let males = [];
+      let females = [];
+      let unknowns = [];
+
+      if (mode === "split") {
+        const mRaw = document.getElementById("maleRosterInput").value.trim();
+        const fRaw = document.getElementById("femaleRosterInput").value.trim();
+        males = mRaw ? mRaw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean).map(name => ({ name, gender: "M" })) : [];
+        females = fRaw ? fRaw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean).map(name => ({ name, gender: "F" })) : [];
+      } else {
+        const raw = document.getElementById("rosterInput").value.trim();
+        const entries = raw ? raw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean) : [];
+        entries.forEach(item => {
+          const parsed = parseStudentEntry(item);
+          if (parsed.gender === "M") males.push(parsed);
+          else if (parsed.gender === "F") females.push(parsed);
+          else unknowns.push(parsed);
+        });
+      }
+
+      const totalCount = males.length + females.length + unknowns.length;
+      if (totalCount < 2) {
         generateSampleRoster();
-        names = document.getElementById("rosterInput").value.split("\n");
+        return createRandomTeams(silent);
       }
 
-      for (let i = names.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [names[i], names[j]] = [names[j], names[i]];
-      }
+      shuffleArray(males);
+      shuffleArray(females);
+      shuffleArray(unknowns);
 
-      const teamCount = Math.max(2, Math.ceil(names.length / perTeam));
+      const teamCount = Math.max(2, Math.ceil(totalCount / perTeam));
       const newTeams = Array.from({ length: teamCount }, (_, i) => ({
         id: `team_${i + 1}`,
         name: `${i + 1}조`,
         members: [],
+        memberGenders: [],
         score: 0
       }));
 
-      names.forEach((student, idx) => {
-        newTeams[idx % teamCount].members.push(student);
+      let cursor = 0;
+      males.forEach(st => {
+        const targetIdx = cursor % teamCount;
+        newTeams[targetIdx].members.push(st.name);
+        newTeams[targetIdx].memberGenders.push("M");
+        cursor++;
+      });
+
+      females.forEach(st => {
+        const targetIdx = cursor % teamCount;
+        newTeams[targetIdx].members.push(st.name);
+        newTeams[targetIdx].memberGenders.push("F");
+        cursor++;
+      });
+
+      unknowns.forEach(st => {
+        const targetIdx = cursor % teamCount;
+        newTeams[targetIdx].members.push(st.name);
+        newTeams[targetIdx].memberGenders.push("U");
+        cursor++;
+      });
+
+      newTeams.forEach(team => {
+        const paired = team.members.map((m, i) => ({ m, g: team.memberGenders[i] }));
+        shuffleArray(paired);
+        team.members = paired.map(p => p.m);
+        team.memberGenders = paired.map(p => p.g);
       });
 
       appState.teams = newTeams;
@@ -1523,18 +1604,32 @@
     function renderTeams() {
       const container = document.getElementById("teamsContainer");
       document.getElementById("teamSummaryBadge").textContent = `${appState.teams.length}개 조`;
-      container.innerHTML = appState.teams.map((team, idx) => `
-        <div class="bg-slate-900 border border-slate-700 rounded-2xl p-4 shadow">
-          <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
-            <input value="${team.name}" onchange="renameTeam(${idx}, this.value)"
-              class="bg-transparent font-display text-xl text-amber-400 w-28 focus:outline-none focus:border-b focus:border-amber-400" />
-            <span class="px-2.5 py-0.5 bg-slate-800 text-xs font-bold text-slate-300 rounded-full">${team.members.length}명</span>
+      container.innerHTML = appState.teams.map((team, idx) => {
+        const genders = team.memberGenders || [];
+        const mCount = genders.filter(g => g === "M").length;
+        const fCount = genders.filter(g => g === "F").length;
+        const hasGenderInfo = mCount > 0 || fCount > 0;
+        const genderBadge = hasGenderInfo
+          ? `<span class="px-2 py-0.5 bg-slate-800 border border-slate-700 text-[11px] font-bold rounded-full"><span class="text-sky-400">남 ${mCount}</span> · <span class="text-pink-400">여 ${fCount}</span></span>`
+          : `<span class="px-2.5 py-0.5 bg-slate-800 text-xs font-bold text-slate-300 rounded-full">${team.members.length}명</span>`;
+
+        return `
+          <div class="bg-slate-900 border border-slate-700 rounded-2xl p-4 shadow">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3 gap-1">
+              <input value="${team.name}" onchange="renameTeam(${idx}, this.value)"
+                class="bg-transparent font-display text-xl text-amber-400 w-24 focus:outline-none focus:border-b focus:border-amber-400" />
+              ${genderBadge}
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${team.members.map((m, mIdx) => {
+                const g = genders[mIdx];
+                const chipBorder = g === "M" ? "border-sky-500/40 text-sky-100" : (g === "F" ? "border-pink-500/40 text-pink-100" : "border-slate-700 text-slate-200");
+                return `<span class="px-2.5 py-1 bg-slate-800/90 border ${chipBorder} rounded-lg text-xs font-semibold">${m}</span>`;
+              }).join("")}
+            </div>
           </div>
-          <div class="flex flex-wrap gap-1.5">
-            ${team.members.map(m => `<span class="px-2.5 py-1 bg-slate-800/90 border border-slate-700 rounded-lg text-xs font-semibold text-slate-200">${m}</span>`).join("")}
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function renameTeam(idx, newName) {
@@ -1886,176 +1981,178 @@
 
     function pictureAnswer(isCorrect) {
       const teamId = document.getElementById("pictureTeamSelect").value;
-    // 7. 랜덤 팀 뽑기 (남녀 성비 균등 배분 지원)
-    function toggleRosterInputMode() {
-      const mode = document.getElementById("rosterInputMode").value;
-      const singleBox = document.getElementById("singleRosterBox");
-      const splitBox = document.getElementById("splitRosterBox");
-      if (mode === "split") {
-        singleBox.classList.add("hidden");
-        splitBox.classList.remove("hidden");
+      const prevScore = appState.records.picture[teamId] || 0;
+      pictureState.history.push({ teamId, prevScore, idx: pictureState.idx });
+
+      if (isCorrect) {
+        appState.records.picture[teamId] = prevScore + 1;
+        playBeep(880, 0.15);
       } else {
-        singleBox.classList.remove("hidden");
-        splitBox.classList.add("hidden");
+        playBeep(330, 0.1);
       }
-    }
-
-    function generateSampleRoster() {
-      const total = parseInt(document.getElementById("totalStudents").value) || 25;
-      const half = Math.ceil(total / 2);
-      const males = Array.from({ length: half }, (_, i) => `${i + 1}번 학생(남)`);
-      const females = Array.from({ length: total - half }, (_, i) => `${half + i + 1}번 학생(여)`);
-
-      document.getElementById("rosterInput").value = [...males, ...females].join("\n");
-      document.getElementById("maleRosterInput").value = males.map(s => s.replace("(남)", "")).join("\n");
-      document.getElementById("femaleRosterInput").value = females.map(s => s.replace("(여)", "")).join("\n");
-    }
-
-    function clearRoster() {
-      document.getElementById("rosterInput").value = "";
-      document.getElementById("maleRosterInput").value = "";
-      document.getElementById("femaleRosterInput").value = "";
-    }
-
-    function shuffleArray(arr) {
-      for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [arr[i], arr[j]] = [arr[j], arr[i]];
-      }
-      return arr;
-    }
-
-    function parseStudentEntry(rawStr) {
-      // 탭, 공백, 괄호 등으로 구분된 성별 표기(남, 여, 남자, 여자, M, F) 자동 인식
-      const cleaned = rawStr.trim();
-      const genderMatch = cleaned.match(/(?:^|[\s\t,(\[/])(남자|여자|남|여|M|F)(?:$|[\s\t,)\]/])/i);
-      let gender = "U"; // Unknown
-      let name = cleaned;
-
-      if (genderMatch) {
-        const token = genderMatch[1].toUpperCase();
-        if (token.startsWith("남") || token === "M") gender = "M";
-        else if (token.startsWith("여") || token === "F") gender = "F";
-        // 이름 텍스트에서 불필요한 괄호/성별 표기만 깔끔하게 정리하되 구분 가능하도록 유지
-        name = cleaned.replace(/[\s\t]*[\(\[\{]?\s*(남자|여자|남|여|M|F)\s*[\)\]\}]?$/i, "").trim();
-        if (!name) name = cleaned;
-      }
-      return { name, gender };
-    }
-
-    function createRandomTeams(silent = false) {
-      const mode = document.getElementById("rosterInputMode") ? document.getElementById("rosterInputMode").value : "single";
-      const perTeam = parseInt(document.getElementById("perTeamCount").value) || 5;
-
-      let males = [];
-      let females = [];
-      let unknowns = [];
-
-      if (mode === "split") {
-        const mRaw = document.getElementById("maleRosterInput").value.trim();
-        const fRaw = document.getElementById("femaleRosterInput").value.trim();
-        males = mRaw ? mRaw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean).map(name => ({ name, gender: "M" })) : [];
-        females = fRaw ? fRaw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean).map(name => ({ name, gender: "F" })) : [];
-      } else {
-        const raw = document.getElementById("rosterInput").value.trim();
-        const entries = raw ? raw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean) : [];
-        entries.forEach(item => {
-          const parsed = parseStudentEntry(item);
-          if (parsed.gender === "M") males.push(parsed);
-          else if (parsed.gender === "F") females.push(parsed);
-          else unknowns.push(parsed);
-        });
-      }
-
-      const totalCount = males.length + females.length + unknowns.length;
-      if (totalCount < 2) {
-        generateSampleRoster();
-        return createRandomTeams(silent);
-      }
-
-      // 각 성별 그룹 내부를 무작위로 섞기
-      shuffleArray(males);
-      shuffleArray(females);
-      shuffleArray(unknowns);
-
-      const teamCount = Math.max(2, Math.ceil(totalCount / perTeam));
-      const newTeams = Array.from({ length: teamCount }, (_, i) => ({
-        id: `team_${i + 1}`,
-        name: `${i + 1}조`,
-        members: [],
-        memberGenders: [],
-        score: 0
-      }));
-
-      // 1) 남학생을 0번 조부터 순차 라운드 로빈 배정
-      let cursor = 0;
-      males.forEach(st => {
-        const targetIdx = cursor % teamCount;
-        newTeams[targetIdx].members.push(st.name);
-        newTeams[targetIdx].memberGenders.push("M");
-        cursor++;
-      });
-
-      // 2) 여학생은 현재 인원이 가장 적은 조부터 이어서 라운드 로빈 배정 (총 인원수 편차 최대 1명 이내 유지)
-      females.forEach(st => {
-        const targetIdx = cursor % teamCount;
-        newTeams[targetIdx].members.push(st.name);
-        newTeams[targetIdx].memberGenders.push("F");
-        cursor++;
-      });
-
-      // 3) 성별 미표기 인원도 이어서 균등 배정
-      unknowns.forEach(st => {
-        const targetIdx = cursor % teamCount;
-        newTeams[targetIdx].members.push(st.name);
-        newTeams[targetIdx].memberGenders.push("U");
-        cursor++;
-      });
-
-      // 조 내부 표기 순서도 살짝 섞어 고정 느낌 방지
-      newTeams.forEach(team => {
-        const paired = team.members.map((m, i) => ({ m, g: team.memberGenders[i] }));
-        shuffleArray(paired);
-        team.members = paired.map(p => p.m);
-        team.memberGenders = paired.map(p => p.g);
-      });
-
-      appState.teams = newTeams;
-      appState.records = { body: {}, chosung: {}, picture: {}, mission: {}, nunchi: {} };
+      document.getElementById("pictureScore").textContent = appState.records.picture[teamId] || 0;
+      pictureState.idx++;
+      pictureState.hideAnswer = true;
+      document.getElementById("togglePicAnsBtn").textContent = "👁️ MC 정답 확인";
+      renderPictureCard();
       saveState();
-      renderAll();
-      selectNunchiTeam();
-      if (!silent) {
-        playBeep(780, 0.25);
+      renderAllRecordsLists();
+    }
+
+    function undoPicture() {
+      const last = pictureState.history.pop();
+      if (!last) return;
+      appState.records.picture[last.teamId] = last.prevScore;
+      pictureState.idx = last.idx;
+      document.getElementById("pictureScore").textContent = last.prevScore;
+      renderPictureCard();
+      saveState();
+      renderAllRecordsLists();
+    }
+
+    function resetPictureCurrentTeam() {
+      const teamId = document.getElementById("pictureTeamSelect").value;
+      appState.records.picture[teamId] = 0;
+      startPictureTeamRound();
+      saveState();
+      renderAllRecordsLists();
+    }
+
+    // 11. 게임 4: 단합 미니게임 2종
+    function switchMiniGame(subKey) {
+      document.querySelectorAll(".mini-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById("mini-" + subKey).classList.remove("hidden");
+
+      document.querySelectorAll(".mini-sub-btn").forEach(b => {
+        b.className = "mini-sub-btn flex-1 py-3 px-4 rounded-xl font-display text-lg bg-slate-900 text-slate-300 hover:bg-slate-700";
+      });
+      const active = document.getElementById("minitab-" + subKey);
+      const colors = { mission: "bg-amber-500 text-slate-950", nunchi: "bg-sky-500 text-slate-950" };
+      active.className = `mini-sub-btn flex-1 py-3 px-4 rounded-xl font-display text-lg ${colors[subKey]}`;
+
+      if (subKey === "nunchi") selectNunchiTeam();
+    }
+
+    // 11-A. 제한시간 협동 미션 (제자리 즉시 수행)
+    function resetMissionRound() {
+      const teamId = document.getElementById("missionTeamSelect").value;
+      const team = appState.teams.find(t => t.id === teamId);
+      const target = parseInt(document.getElementById("missionTargetCount").value) || 4;
+
+      missionState.target = target;
+      missionState.cleared = 0;
+      missionState.currentMissionIdx = Math.floor(Math.random() * COOP_MISSIONS.length);
+
+      if (team) document.getElementById("missionTeamBadge").textContent = `${team.name} 협동 미션`;
+      resetTimer("mission");
+      updateMissionUI();
+    }
+
+    function updateMissionUI() {
+      document.getElementById("missionClearedText").textContent = `${missionState.cleared} / ${missionState.target}`;
+      const el = document.getElementById("missionPromptText");
+      el.classList.remove("animate-pop-in");
+      void el.offsetWidth;
+      el.classList.add("animate-pop-in");
+      el.textContent = COOP_MISSIONS[missionState.currentMissionIdx % COOP_MISSIONS.length];
+
+      const row = document.getElementById("missionStepsBadgeRow");
+      row.innerHTML = Array.from({ length: missionState.target }, (_, i) => {
+        const done = i < missionState.cleared;
+        return `<span class="px-3 py-1 rounded-full text-xs font-black ${done ? "bg-emerald-500 text-slate-950" : "bg-slate-900 text-slate-500 border border-slate-700"}">
+          ${i + 1}단계 ${done ? "✅" : ""}
+        </span>`;
+      }).join("");
+    }
+
+    function clearCurrentMissionStep() {
+      const teamId = document.getElementById("missionTeamSelect").value;
+      missionState.cleared++;
+      appState.records.mission[teamId] = Math.max(appState.records.mission[teamId] || 0, missionState.cleared);
+      saveState();
+      renderAllRecordsLists();
+
+      if (missionState.cleared >= missionState.target) {
+        if (timers.mission.running) toggleTimer("mission");
+        playBeep(1046, 0.4);
         launchConfetti();
+        document.getElementById("missionPromptText").textContent = `🎉 축하합니다! 목표 ${missionState.target}개 연속 미션 올클리어!`;
+        updateMissionUI();
+      } else {
+        playBeep(880, 0.15);
+        missionState.currentMissionIdx++;
+        updateMissionUI();
       }
     }
 
-    function renderTeams() {
-      const container = document.getElementById("teamsContainer");
-      document.getElementById("teamSummaryBadge").textContent = `${appState.teams.length}개 조`;
-      container.innerHTML = appState.teams.map((team, idx) => {
-        const genders = team.memberGenders || [];
-        const mCount = genders.filter(g => g === "M").length;
-        const fCount = genders.filter(g => g === "F").length;
-        const hasGenderInfo = mCount > 0 || fCount > 0;
-        const genderBadge = hasGenderInfo
-          ? `<span class="px-2 py-0.5 bg-slate-800 border border-slate-700 text-[11px] font-bold rounded-full"><span class="text-sky-400">남 ${mCount}</span> · <span class="text-pink-400">여 ${fCount}</span></span>`
-          : `<span class="px-2.5 py-0.5 bg-slate-800 text-xs font-bold text-slate-300 rounded-full">${team.members.length}명</span>`;
+    function skipMissionStep() {
+      missionState.currentMissionIdx++;
+      updateMissionUI();
+    }
+
+    // 11-B. 타이머 10.00초 맞추기 (조원 전원 1회 도전 -> 조별 최고 기록 순위)
+    function selectNunchiTeam() {
+      const teamId = document.getElementById("nunchiTeamSelect").value;
+      const team = appState.teams.find(t => t.id === teamId);
+      if (!team) return;
+
+      document.getElementById("nunchiTeamBadge").textContent = `${team.name} 도전`;
+      if (!appState.records.nunchi[teamId]) {
+        appState.records.nunchi[teamId] = {};
+      }
+
+      const teamRecs = appState.records.nunchi[teamId];
+      let nextIdx = team.members.findIndex((_, i) => teamRecs[i] === undefined);
+      if (nextIdx === -1) nextIdx = 0;
+      nunchiState.currentMemberIdx = nextIdx;
+
+      resetNunchiClock();
+      renderNunchiMembersGrid();
+    }
+
+    function selectNunchiMember(idx) {
+      if (nunchiState.running) return;
+      nunchiState.currentMemberIdx = idx;
+      resetNunchiClock();
+      renderNunchiMembersGrid();
+    }
+
+    function renderNunchiMembersGrid() {
+      const teamId = document.getElementById("nunchiTeamSelect").value;
+      const team = appState.teams.find(t => t.id === teamId);
+      if (!team) return;
+
+      const teamRecs = appState.records.nunchi[teamId] || {};
+      const curIdx = nunchiState.currentMemberIdx;
+      const curName = team.members[curIdx] || "1번 주자";
+      document.getElementById("nunchiCurrentRunnerBadge").textContent = `현재 도전자: ${curName} (1회 기회)`;
+
+      let bestDiff = Infinity;
+      Object.values(teamRecs).forEach(r => {
+        if (r && r.diff < bestDiff) bestDiff = r.diff;
+      });
+
+      const grid = document.getElementById("nunchiMembersGrid");
+      grid.innerHTML = team.members.map((member, idx) => {
+        const rec = teamRecs[idx];
+        const isCurrent = idx === curIdx;
+        const isBest = rec && rec.diff === bestDiff;
+
+        let cardClass = "bg-slate-900 border-slate-700 text-slate-300";
+        if (isCurrent) {
+          cardClass = "bg-amber-500/20 border-amber-400 text-amber-300 ring-2 ring-amber-400";
+        } else if (isBest) {
+          cardClass = "bg-emerald-900/50 border-emerald-400 text-emerald-200";
+        } else if (rec) {
+          cardClass = "bg-slate-800 border-slate-600 text-slate-200";
+        }
 
         return `
-          <div class="bg-slate-900 border border-slate-700 rounded-2xl p-4 shadow">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3 gap-1">
-              <input value="${team.name}" onchange="renameTeam(${idx}, this.value)"
-                class="bg-transparent font-display text-xl text-amber-400 w-24 focus:outline-none focus:border-b focus:border-amber-400" />
-              ${genderBadge}
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              ${team.members.map((m, mIdx) => {
-                const g = genders[mIdx];
-                const chipBorder = g === "M" ? "border-sky-500/40 text-sky-100" : (g === "F" ? "border-pink-500/40 text-pink-100" : "border-slate-700 text-slate-200");
-                return `<span class="px-2.5 py-1 bg-slate-800/90 border ${chipBorder} rounded-lg text-xs font-semibold">${m}</span>`;
-              }).join("")}
+          <div onclick="selectNunchiMember(${idx})" class="cursor-pointer p-3 rounded-xl border ${cardClass} text-center transition hover:brightness-110">
+            <div class="text-xs font-bold opacity-80">${isBest ? "👑 팀 최고기록" : (rec ? "✅ 도전 완료" : (isCurrent ? "👉 도전 차례" : "대기"))}</div>
+            <div class="font-black text-base mt-0.5 truncate">${member}</div>
+            <div class="text-xs font-mono-led mt-1 ${rec ? "text-sky-300 font-bold" : "text-slate-500"}">
+              ${rec ? `${rec.time.toFixed(2)}초 (오차 ${rec.diff.toFixed(2)}초)` : "미도전"}
             </div>
           </div>
         `;
