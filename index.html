@@ -313,7 +313,7 @@
           </div>
           <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-700">
             <h3 class="font-bold text-emerald-300">2. 릴레이 초성게임</h3>
-            <p class="text-sm text-slate-300 mt-1 leading-relaxed">제시된 <strong>하나의 초성</strong>을 보고 팀원 1번부터 끝번까지 <strong>중복되지 않는 단어</strong>를 순서대로 외칩니다. 팀원 전원이 통과해 1바퀴를 완주해야 다음 초성으로 넘어가며, 중간 실패 시 1번 주자부터 새 초성으로 재도전합니다!</p>
+            <p class="text-sm text-slate-300 mt-1 leading-relaxed">제시된 <strong>하나의 초성</strong>을 보고 팀원 1번부터 끝번까지 <strong>중복되지 않는 단어</strong>를 순서대로 외칩니다. 팀원 전원이 통과해 1바퀴를 완주해야 다음 초성으로 넘어가며, 중간에 실패하면 <strong>그 초성 그대로 1번 주자부터 다시 처음부터</strong> 도전합니다!</p>
           </div>
           <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-700">
             <h3 class="font-bold text-purple-300">3. 스피드 퀴즈</h3>
@@ -526,7 +526,7 @@
 
         <!-- 팀원 릴레이 진행 바 -->
         <div class="mt-5">
-          <div class="text-xs font-bold text-slate-400 mb-2">현재 바퀴 진행 상황 (팀원 전원 통과 시 다음 초성 출제 / 실패 시 같은 초성으로 1번부터 재도전)</div>
+          <div class="text-xs font-bold text-slate-400 mb-2">현재 바퀴 진행 상황 (팀원 전원 통과 시 다음 초성 출제 / 중간 실패 시 <span class="text-rose-400">같은 초성 그대로 1번부터 처음부터 재도전</span>)</div>
           <div id="chosungRunnersGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5"></div>
         </div>
 
@@ -536,7 +536,7 @@
             ⭕ 현재 주자 통과! (+1)
           </button>
           <button onclick="chosungRunnerFail()" class="btn-pop py-4 bg-rose-600 hover:bg-rose-500 text-white font-display text-xl rounded-2xl">
-            ❌ 실패 / 중복 (1번부터 재도전)
+            ❌ 실패 / 중복 (같은 초성 1번부터!)
           </button>
           <div class="flex gap-2">
             <button onclick="undoChosung()" class="btn-pop flex-1 py-4 bg-amber-600/80 hover:bg-amber-600 text-white font-bold text-sm rounded-2xl">↩️ 되돌리기</button>
@@ -1832,17 +1832,32 @@
 
     function chosungRunnerFail() {
       const teamId = document.getElementById("chosungTeamSelect").value;
+      const currentTotal = appState.records.chosung[teamId] || 0;
+      const failedCountInLap = chosungState.runnerIdx;
+
       chosungState.history.push({
         teamId,
         runnerIdx: chosungState.runnerIdx,
         sets: chosungState.currentSets,
-        totalWords: appState.records.chosung[teamId] || 0,
+        totalWords: currentTotal,
         word: chosungState.currentWord
       });
-      // 중간 실패/중복 시 초성은 유지한 채 1번 주자부터 다시 처음부터 도전!
+
+      // 중간 실패/중복 시 현재 바퀴에서 쌓았던 단어 수를 되돌리고, 초성은 그대로 유지한 채 1번 주자부터 다시 처음부터 도전!
+      appState.records.chosung[teamId] = Math.max(0, currentTotal - failedCountInLap);
       chosungState.runnerIdx = 0;
-      playBeep(260, 0.2, "sawtooth");
+
+      const disp = document.getElementById("chosungDisplay");
+      if (disp) {
+        disp.classList.remove("animate-pop-in");
+        void disp.offsetWidth;
+        disp.classList.add("animate-pop-in");
+      }
+
+      playBeep(260, 0.25, "sawtooth");
       updateChosungUI();
+      saveState();
+      renderAllRecordsLists();
     }
 
     function undoChosung() {
