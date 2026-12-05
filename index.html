@@ -333,16 +333,21 @@
         <!-- 설정 패널 -->
         <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5 space-y-4">
           <h2 class="font-display text-2xl text-amber-400">⚙️ 인원 및 명렬표 설정</h2>
-          <div class="grid grid-cols-2 gap-3">
+          <div class="grid grid-cols-3 gap-2.5">
             <div>
               <label class="block text-xs text-slate-400 mb-1">총 인원 (명)</label>
-              <input id="totalStudents" type="number" value="25" min="2" max="60"
-                class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 font-bold text-white" />
+              <input id="totalStudents" type="number" value="25" min="2" max="60" oninput="syncTeamCountFromPerTeam()"
+                class="w-full bg-slate-900 border border-slate-600 rounded-lg px-2.5 py-2 font-bold text-white text-center" />
             </div>
             <div>
               <label class="block text-xs text-slate-400 mb-1">팀당 인원 (명)</label>
-              <input id="perTeamCount" type="number" value="5" min="2" max="15"
-                class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 font-bold text-white" />
+              <input id="perTeamCount" type="number" value="5" min="2" max="15" oninput="syncTeamCountFromPerTeam()"
+                class="w-full bg-slate-900 border border-slate-600 rounded-lg px-2.5 py-2 font-bold text-white text-center" />
+            </div>
+            <div>
+              <label class="block text-xs text-amber-400 font-bold mb-1">조 개수 (팀)</label>
+              <input id="teamCountInput" type="number" value="5" min="2" max="20" oninput="syncPerTeamFromTeamCount()"
+                class="w-full bg-slate-900 border border-amber-500/70 rounded-lg px-2.5 py-2 font-black text-amber-300 text-center" />
             </div>
           </div>
           <div class="flex gap-2">
@@ -1465,6 +1470,24 @@
     }
 
     // 7. 랜덤 팀 뽑기 (남녀 성비 균등 배분 지원)
+    function syncTeamCountFromPerTeam() {
+      const total = parseInt(document.getElementById("totalStudents").value) || 25;
+      const perTeam = Math.max(1, parseInt(document.getElementById("perTeamCount").value) || 5);
+      const teamCountEl = document.getElementById("teamCountInput");
+      if (teamCountEl) {
+        teamCountEl.value = Math.max(2, Math.ceil(total / perTeam));
+      }
+    }
+
+    function syncPerTeamFromTeamCount() {
+      const total = parseInt(document.getElementById("totalStudents").value) || 25;
+      const teamCount = Math.max(2, parseInt(document.getElementById("teamCountInput").value) || 5);
+      const perTeamEl = document.getElementById("perTeamCount");
+      if (perTeamEl) {
+        perTeamEl.value = Math.max(1, Math.ceil(total / teamCount));
+      }
+    }
+
     function toggleRosterInputMode() {
       const mode = document.getElementById("rosterInputMode").value;
       const singleBox = document.getElementById("singleRosterBox");
@@ -1521,6 +1544,7 @@
 
     function createRandomTeams(silent = false) {
       const mode = document.getElementById("rosterInputMode") ? document.getElementById("rosterInputMode").value : "single";
+      const desiredTeamCount = parseInt(document.getElementById("teamCountInput")?.value);
       const perTeam = parseInt(document.getElementById("perTeamCount").value) || 5;
 
       let males = [];
@@ -1553,7 +1577,11 @@
       shuffleArray(females);
       shuffleArray(unknowns);
 
-      const teamCount = Math.max(2, Math.ceil(totalCount / perTeam));
+      // 조 개수 입력칸이 있으면 해당 조 개수를 우선 적용하고, 없으면 팀당 인원 기준으로 자동 계산
+      const teamCount = (desiredTeamCount && desiredTeamCount >= 2)
+        ? desiredTeamCount
+        : Math.max(2, Math.ceil(totalCount / perTeam));
+
       const newTeams = Array.from({ length: teamCount }, (_, i) => ({
         id: `team_${i + 1}`,
         name: `${i + 1}조`,
