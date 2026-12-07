@@ -406,8 +406,8 @@
 
           <label class="text-sm font-bold text-slate-300 ml-2">제한시간:</label>
           <div class="flex gap-1 bg-slate-900 p-1 rounded-lg border border-slate-700">
-            <button onclick="setGameDuration('body', 60)" class="dur-btn-body px-2.5 py-1 rounded text-xs font-bold bg-amber-500 text-slate-950">1분</button>
-            <button onclick="setGameDuration('body', 120)" class="dur-btn-body px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white">2분</button>
+            <button onclick="setGameDuration('body', 60)" class="dur-btn-body px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white">1분</button>
+            <button onclick="setGameDuration('body', 120)" class="dur-btn-body px-2.5 py-1 rounded text-xs font-bold bg-amber-500 text-slate-950">2분</button>
             <button onclick="setGameDuration('body', 180)" class="dur-btn-body px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white">3분</button>
           </div>
         </div>
@@ -430,7 +430,7 @@
           <div class="flex items-center gap-3">
             <div onclick="cycleGameDuration('body')" title="클릭하여 1분 / 2분 / 3분 전환" class="cursor-pointer hover:border-amber-400 active:scale-95 transition flex items-center gap-2 bg-slate-950 px-4 py-1.5 rounded-xl border border-slate-700">
               <span class="text-xs text-slate-400">남은 시간 🔄</span>
-              <span id="bodyTimerDisplay" class="sb-timer-text text-2xl font-black text-amber-400 font-mono-led">01:00</span>
+              <span id="bodyTimerDisplay" class="sb-timer-text text-2xl font-black text-amber-400 font-mono-led">02:00</span>
             </div>
             <button onclick="toggleTimer('body')" id="bodyTimerBtn" class="btn-pop px-4 py-2 bg-emerald-600 hover:bg-emerald-500 font-black rounded-xl text-sm">▶️ 타이머 시작</button>
             <button onclick="toggleScoreboard('stage-body', this)" class="btn-pop px-4 py-2 bg-indigo-600 hover:bg-indigo-500 font-black rounded-xl text-sm shadow">🖥️ 전광판 모드</button>
@@ -487,8 +487,8 @@
 
           <label class="text-sm font-bold text-slate-300 ml-2">제한시간:</label>
           <div class="flex gap-1 bg-slate-900 p-1 rounded-lg border border-slate-700">
-            <button onclick="setGameDuration('chosung', 60)" class="dur-btn-chosung px-2.5 py-1 rounded text-xs font-bold bg-amber-500 text-slate-950">1분</button>
-            <button onclick="setGameDuration('chosung', 120)" class="dur-btn-chosung px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white">2분</button>
+            <button onclick="setGameDuration('chosung', 60)" class="dur-btn-chosung px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white">1분</button>
+            <button onclick="setGameDuration('chosung', 120)" class="dur-btn-chosung px-2.5 py-1 rounded text-xs font-bold bg-amber-500 text-slate-950">2분</button>
             <button onclick="setGameDuration('chosung', 180)" class="dur-btn-chosung px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white">3분</button>
           </div>
 
@@ -517,7 +517,7 @@
           <div class="flex items-center gap-3">
             <div onclick="cycleGameDuration('chosung')" title="클릭하여 1분 / 2분 / 3분 전환" class="cursor-pointer hover:border-emerald-400 active:scale-95 transition flex items-center gap-2 bg-slate-950 px-4 py-1.5 rounded-xl border border-slate-700">
               <span class="text-xs text-slate-400">남은 시간 🔄</span>
-              <span id="chosungTimerDisplay" class="sb-timer-text text-2xl font-black text-emerald-400 font-mono-led">01:00</span>
+              <span id="chosungTimerDisplay" class="sb-timer-text text-2xl font-black text-emerald-400 font-mono-led">02:00</span>
             </div>
             <button onclick="toggleTimer('chosung')" id="chosungTimerBtn" class="btn-pop px-4 py-2 bg-emerald-600 hover:bg-emerald-500 font-black rounded-xl text-sm">▶️ 타이머 시작</button>
             <button onclick="toggleScoreboard('stage-chosung', this)" class="btn-pop px-4 py-2 bg-indigo-600 hover:bg-indigo-500 font-black rounded-xl text-sm shadow">🖥️ 전광판 모드</button>
@@ -579,8 +579,8 @@
 
           <label class="text-sm font-bold text-slate-300 ml-2">제한시간:</label>
           <div class="flex gap-1 bg-slate-900 p-1 rounded-lg border border-slate-700">
-            <button onclick="setGameDuration('picture', 60)" class="dur-btn-picture px-2.5 py-1 rounded text-xs font-bold bg-amber-500 text-slate-950">1분</button>
-            <button onclick="setGameDuration('picture', 120)" class="dur-btn-picture px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white">2분</button>
+            <button onclick="setGameDuration('picture', 60)" class="dur-btn-picture px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white">1분</button>
+            <button onclick="setGameDuration('picture', 120)" class="dur-btn-picture px-2.5 py-1 rounded text-xs font-bold bg-amber-500 text-slate-950">2분</button>
             <button onclick="setGameDuration('picture', 180)" class="dur-btn-picture px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white">3분</button>
           </div>
         </div>
@@ -606,7 +606,7 @@
           <div class="flex items-center gap-3">
             <div onclick="cycleGameDuration('picture')" title="클릭하여 1분 / 2분 / 3분 전환" class="cursor-pointer hover:border-purple-400 active:scale-95 transition flex items-center gap-2 bg-slate-950 px-4 py-1.5 rounded-xl border border-slate-700">
               <span class="text-xs text-slate-400">남은 시간 🔄</span>
-              <span id="pictureTimerDisplay" class="sb-timer-text text-2xl font-black text-purple-400 font-mono-led">01:00</span>
+              <span id="pictureTimerDisplay" class="sb-timer-text text-2xl font-black text-purple-400 font-mono-led">02:00</span>
             </div>
             <button onclick="toggleTimer('picture')" id="pictureTimerBtn" class="btn-pop px-4 py-2 bg-emerald-600 hover:bg-emerald-500 font-black rounded-xl text-sm">▶️ 타이머 시작</button>
             <button onclick="toggleScoreboard('stage-picture', this)" class="btn-pop px-4 py-2 bg-indigo-600 hover:bg-indigo-500 font-black rounded-xl text-sm shadow">🖥️ 전광판 모드</button>
@@ -997,15 +997,15 @@
       "팀원 전원이 동시에 뒤돌아서 3초간 정지하기!"
     ];
 
-    // 방과후 15:40 시작 기준 기본 타임테이블
+    // 방과후 15:40 ~ 17:30 (총 110분) 기준 기본 타임테이블
     const DEFAULT_SCHEDULE_1540 = [
-      { time: "15:40 ~ 15:48", dur: "8분", name: "개회식 및 남녀 균등 랜덤 팀 발표", note: "조별 구호 정하기", active: true },
-      { time: "15:48 ~ 16:02", dur: "14분", name: "1교시: 일심동체 몸으로 말해요", note: "1위 50점 / 2위 40점 / 3위 30점", active: false },
-      { time: "16:02 ~ 16:16", dur: "14분", name: "2교시: 릴레이 초성게임", note: "전원 완주 기준 차등 배점", active: false },
-      { time: "16:16 ~ 16:22", dur: "6분", name: "잠깐 휴식 & 작전 타임", note: "물 마시기 및 순서 정비", active: false },
-      { time: "16:22 ~ 16:36", dur: "14분", name: "3교시: 스피드 퀴즈 (로고·속담)", note: "제한시간 내 최다 정답 조 승리", active: false },
-      { time: "16:36 ~ 16:52", dur: "16분", name: "4교시: 단합 미니게임 2종", note: "협동 미션 · 타이머 10.00초 맞추기", active: false },
-      { time: "16:52 ~ 17:00", dur: "8분", name: "최종 순위 발표 및 시상식", note: "우승 조 시상 및 단체 사진", active: false }
+      { time: "15:40 ~ 15:50", dur: "10분", name: "개회식 및 남녀 균등 랜덤 팀 발표", note: "행사 안내 및 조별 구호 정하기", active: true },
+      { time: "15:50 ~ 16:12", dur: "22분", name: "1교시: 일심동체 몸으로 말해요", note: "조당 2분 · 1위 50점 / 2위 40점 / 3위 30점", active: false },
+      { time: "16:12 ~ 16:34", dur: "22분", name: "2교시: 릴레이 초성게임", note: "조당 2분 · 전원 완주 기준 차등 배점", active: false },
+      { time: "16:34 ~ 16:40", dur: "6분", name: "잠깐 휴식 & 작전 타임", note: "물 마시기 및 순서 정비", active: false },
+      { time: "16:40 ~ 17:02", dur: "22분", name: "3교시: 스피드 퀴즈 (로고·속담)", note: "조당 2분 · 제한시간 내 최다 정답 조 승리", active: false },
+      { time: "17:02 ~ 17:20", dur: "18분", name: "4교시: 단합 미니게임 2종", note: "협동 미션 · 타이머 10.00초 맞추기", active: false },
+      { time: "17:20 ~ 17:30", dur: "10분", name: "최종 순위 발표 및 시상식", note: "우승 조 시상 및 단체 사진", active: false }
     ];
 
     // 2. 전역 앱 상태
@@ -1032,9 +1032,9 @@
     };
 
     const timers = {
-      body: { duration: 60, remaining: 60, interval: null, running: false },
-      chosung: { duration: 60, remaining: 60, interval: null, running: false },
-      picture: { duration: 60, remaining: 60, interval: null, running: false },
+      body: { duration: 120, remaining: 120, interval: null, running: false },
+      chosung: { duration: 120, remaining: 120, interval: null, running: false },
+      picture: { duration: 120, remaining: 120, interval: null, running: false },
       mission: { duration: 60, remaining: 60, interval: null, running: false }
     };
 
@@ -1075,7 +1075,7 @@
     function saveState() {
       appState.title = document.getElementById("eventTitleInput").value;
       try {
-        localStorage.setItem("class_festival_mc_v4", JSON.stringify(appState));
+        localStorage.setItem("class_festival_mc_v5", JSON.stringify(appState));
       } catch (e) {}
       renderMiniScoreboard();
       renderPodium();
@@ -1083,7 +1083,7 @@
 
     function loadState() {
       try {
-        const saved = localStorage.getItem("class_festival_mc_v4");
+        const saved = localStorage.getItem("class_festival_mc_v5");
         if (saved) {
           const parsed = JSON.parse(saved);
           appState = {
