@@ -321,7 +321,7 @@
           </div>
           <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-700">
             <h3 class="font-bold text-rose-300">4. 단합 미니게임 (협동 미션 & 타이머 10.00초 맞추기)</h3>
-            <p class="text-sm text-slate-300 mt-1 leading-relaxed"><strong>대화 금지!</strong> 제자리에서 눈빛과 몸짓만으로 수행하는 <strong>제한시간 협동 미션</strong>과, 조원 전원이 1회씩 도전하여 목표 시간(10.00초)에 가장 가깝게 멈추는 <strong>타이머 10.00초 맞추기</strong>로 최종 역전을 노립니다!</p>
+            <p class="text-sm text-slate-300 mt-1 leading-relaxed">제자리에서 팀원 전체가 호흡을 맞춰 수행하는 <strong>제한시간 협동 미션</strong>과, 조원 전원이 1회씩 도전하여 목표 시간(10.00초)에 가장 가깝게 멈추는 <strong>타이머 10.00초 맞추기</strong>로 최종 역전을 노립니다!</p>
           </div>
         </div>
       </div>
@@ -700,7 +700,7 @@
               <button onclick="setGameDuration('mission', 180)" class="dur-btn-mission px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white">3분</button>
             </div>
           </div>
-          <span class="text-xs font-bold text-rose-400">🤫 규칙: 미션 수행 중 말하기 금지! (눈빛·몸짓만 허용)</span>
+          <span class="text-xs font-bold text-amber-300">🔥 팀원 전원이 호흡을 맞춰 제한시간 내 연속 미션 클리어!</span>
         </div>
 
         <div id="stage-mission" class="bg-slate-800 border-2 border-slate-700 rounded-3xl p-6 shadow-2xl transition-all">
@@ -727,7 +727,7 @@
           <div id="missionStepsBadgeRow" class="flex flex-wrap justify-center gap-2 mb-4"></div>
 
           <div class="py-10 px-6 bg-slate-900/95 border-2 border-amber-500/40 rounded-3xl text-center">
-            <span class="text-xs font-bold text-amber-400 tracking-widest">🤫 규칙: 대화 금지! 눈빛과 몸짓만으로 아래 미션을 완수하세요!</span>
+            <span class="text-xs font-bold text-amber-400 tracking-widest">팀원 전원이 힘을 합쳐 아래 미션을 완수하세요!</span>
             <div id="missionPromptText" class="sb-prompt font-display text-3xl md:text-5xl text-white my-4 leading-snug break-keep">
               팀원 전원이 동시에 점프해서 착지할 때 발소리 딱 한 번만 내기!
             </div>
@@ -978,23 +978,23 @@
 
     const DEFAULT_PICTURES = [...BRAND_LOGOS_SVG, ...HARD_EMOJI_QUIZ];
 
-    // 대화 금지! 제자리에서 눈빛과 몸짓만으로 수행하는 협동 미션 15종
+    // 팀원 전체가 호흡을 맞춰 수행하는 협동 미션 15종
     const COOP_MISSIONS = [
       "팀원 전원이 동시에 점프해서 착지할 때 발소리 딱 한 번만 내기!",
       "팀원 전원이 한 발로 서서 흔들리지 않고 5초 동안 버티기!",
       "팀원 전원이 가위바위보에서 동시에 똑같은 모양 내기!",
-      "말없이 손짓만으로 생일(월/일) 빠른 순서대로 7초 안에 한 줄 서기!",
+      "발 크기(신발 사이즈) 작은 순서대로 7초 안에 한 줄 서기!",
       "팀원 전원이 손잡고 앉았다 일어나기 5회 연속 성공하기!",
-      "말없이 손짓만으로 이름 가나다순으로 7초 안에 자리 바꾸기!",
+      "이름 가나다순으로 7초 안에 자리 바꾸기!",
       "팀원 전원이 머리 위로 큰 하트를 만들고 3초간 정지하기!",
       "팀원 전원이 눈을 감고 속으로 5초를 센 뒤 동시에 눈뜨기!",
       "팀원 전원이 박수 3번 - 발 구르기 2번 박자를 동시에 맞추기!",
-      "팀원 전원이 서로 다른 동물 포즈를 취하고 5초간 얼음 상태 유지하기!",
-      "말없이 키 순서대로 7초 안에 일렬로 줄 서서 동시에 만세하기!",
+      "팀원 전원이 한 명도 겹치지 않게 서로 다른 숫자(1~5)를 손가락으로 동시에 펼치기!",
+      "키 순서대로 7초 안에 일렬로 줄 서서 동시에 만세하기!",
       "팀원 전원이 마주 보고 웃음 참기 7초 동안 성공하기!",
-      "말없이 눈빛만으로 팀원 손가락을 합쳐 정확히 '23개'만 펼쳐 보이기!",
-      "팀원 전원이 한 줄 기차를 만들어 소리 없이 제자리 2바퀴 돌기!",
-      "팀원 전원이 선생님(MC)을 향해 동시에 가장 멋진 손하트 날리기!"
+      "팀원 손가락을 합쳐 정확히 '23개'만 펼쳐 보이기!",
+      "7초 안에 출석번호 순서대로 일렬로 줄 서기!",
+      "팀원 전원이 동시에 뒤돌아서 3초간 정지하기!"
     ];
 
     // 방과후 15:40 시작 기준 기본 타임테이블
