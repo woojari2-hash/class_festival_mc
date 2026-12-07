@@ -466,9 +466,14 @@
       <!-- 조별 기록 & 순위 점수 일괄 반영 -->
       <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
         <div id="bodyResultsList" class="flex flex-wrap gap-3"></div>
-        <button onclick="applyRankPoints('body')" class="btn-pop px-5 py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl shadow">
-          🏆 순위별 점수 총점에 반영하기 (1위 50점~)
-        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="resetAppliedPoints('body')" class="btn-pop px-3.5 py-3 bg-slate-700 hover:bg-rose-600 text-slate-200 hover:text-white font-bold text-xs rounded-xl">
+            🔄 반영 점수 리셋
+          </button>
+          <button onclick="applyRankPoints('body')" class="btn-pop px-5 py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl shadow">
+            🏆 순위별 점수 자동/수동 반영 (1위 50점~)
+          </button>
+        </div>
       </div>
     </section>
 
@@ -553,9 +558,14 @@
       <!-- 조별 기록 & 순위 점수 일괄 반영 -->
       <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
         <div id="chosungResultsList" class="flex flex-wrap gap-3"></div>
-        <button onclick="applyRankPoints('chosung')" class="btn-pop px-5 py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-xl shadow">
-          🏆 최다 단어 순위 점수 반영하기
-        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="resetAppliedPoints('chosung')" class="btn-pop px-3.5 py-3 bg-slate-700 hover:bg-rose-600 text-slate-200 hover:text-white font-bold text-xs rounded-xl">
+            🔄 반영 점수 리셋
+          </button>
+          <button onclick="applyRankPoints('chosung')" class="btn-pop px-5 py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-xl shadow">
+            🏆 최다 단어 순위 점수 반영하기
+          </button>
+        </div>
       </div>
     </section>
 
@@ -649,9 +659,14 @@
       <!-- 조별 기록 & 순위 점수 반영 -->
       <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
         <div id="pictureResultsList" class="flex flex-wrap gap-3"></div>
-        <button onclick="applyRankPoints('picture')" class="btn-pop px-5 py-3 bg-purple-500 hover:bg-purple-400 text-white font-black rounded-xl shadow">
-          🏆 순위별 점수 총점에 반영하기
-        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="resetAppliedPoints('picture')" class="btn-pop px-3.5 py-3 bg-slate-700 hover:bg-rose-600 text-slate-200 hover:text-white font-bold text-xs rounded-xl">
+            🔄 반영 점수 리셋
+          </button>
+          <button onclick="applyRankPoints('picture')" class="btn-pop px-5 py-3 bg-purple-500 hover:bg-purple-400 text-white font-black rounded-xl shadow">
+            🏆 순위별 점수 총점에 반영하기
+          </button>
+        </div>
       </div>
     </section>
 
@@ -733,7 +748,12 @@
 
         <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
           <div id="missionResultsList" class="flex flex-wrap gap-3"></div>
-          <button onclick="applyRankPoints('mission')" class="btn-pop px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl">🏆 순위 점수 반영</button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="resetAppliedPoints('mission')" class="btn-pop px-3.5 py-2.5 bg-slate-700 hover:bg-rose-600 text-slate-200 hover:text-white font-bold text-xs rounded-xl">
+              🔄 반영 점수 리셋
+            </button>
+            <button onclick="applyRankPoints('mission')" class="btn-pop px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl">🏆 순위 점수 반영</button>
+          </div>
         </div>
       </div>
 
@@ -798,7 +818,12 @@
 
         <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
           <div id="nunchiResultsList" class="flex flex-wrap gap-3"></div>
-          <button onclick="applyNunchiRankPoints()" class="btn-pop px-5 py-2.5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-black rounded-xl">🏆 조별 최고 근접 기록 순위 반영</button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="resetAppliedPoints('nunchi')" class="btn-pop px-3.5 py-2.5 bg-slate-700 hover:bg-rose-600 text-slate-200 hover:text-white font-bold text-xs rounded-xl">
+              🔄 반영 점수 리셋
+            </button>
+            <button onclick="applyNunchiRankPoints()" class="btn-pop px-5 py-2.5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-black rounded-xl">🏆 조별 최고 근접 기록 순위 반영</button>
+          </div>
         </div>
       </div>
     </section>
@@ -830,20 +855,30 @@
 
   </main>
 
+  <!-- 화면 하단 알림 토스트 -->
+  <div id="mcToastBanner" class="fixed bottom-6 right-6 z-50 hidden px-5 py-3.5 bg-slate-900/95 border-2 border-amber-400 text-white rounded-2xl shadow-2xl font-bold text-sm flex items-center gap-2.5">
+    <span id="mcToastIcon" class="text-xl">🏆</span>
+    <span id="mcToastText">순위가 총점에 자동 반영되었습니다!</span>
+  </div>
+
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
-    // 1. 기본 데이터셋 (일심동체는 힌트 없이 제시어만 수록)
+    // 1. 기본 데이터셋 (일심동체 몸으로 말해요 40종)
     const DEFAULT_BODY_WORDS = [
-      { word: "핸드폰" }, { word: "야구" }, { word: "고양이" }, { word: "사진 찍기" },
-      { word: "라면 먹기" }, { word: "수영" }, { word: "피아노" }, { word: "축구" },
-      { word: "치킨" }, { word: "선생님" }, { word: "아이돌" }, { word: "태권도" },
-      { word: "운전" }, { word: "양치질" }, { word: "좀비" }, { word: "역도" },
-      { word: "활쏘기" }, { word: "서핑" }, { word: "잠자기" }, { word: "마술사" },
-      { word: "강아지" }, { word: "거울 보기" }, { word: "줄다리기" }, { word: "스키" },
-      { word: "요리사" }, { word: "복싱" }, { word: "비행기" }, { word: "원숭이" },
-      { word: "농구" }, { word: "우산" }, { word: "하트" }, { word: "화장하기" },
-      { word: "낚시" }, { word: "발레" }, { word: "보디빌더" }, { word: "코끼리" },
-      { word: "에어컨" }, { word: "김장" }, { word: "청소" }, { word: "배드민턴" }
+      { word: "핸드폰", hint: "" }, { word: "야구", hint: "" }, { word: "고양이", hint: "" },
+      { word: "사진 찍기", hint: "" }, { word: "라면 먹기", hint: "" }, { word: "수영", hint: "" },
+      { word: "피아노", hint: "" }, { word: "축구", hint: "" }, { word: "치킨", hint: "" },
+      { word: "선생님", hint: "" }, { word: "아이돌", hint: "" }, { word: "태권도", hint: "" },
+      { word: "운전", hint: "" }, { word: "양치질", hint: "" }, { word: "좀비", hint: "" },
+      { word: "역도", hint: "" }, { word: "활쏘기", hint: "" }, { word: "서핑", hint: "" },
+      { word: "잠자기", hint: "" }, { word: "마술사", hint: "" }, { word: "강아지", hint: "" },
+      { word: "거울 보기", hint: "" }, { word: "줄다리기", hint: "" }, { word: "스키", hint: "" },
+      { word: "요리사", hint: "" }, { word: "복싱", hint: "" }, { word: "비행기", hint: "" },
+      { word: "원숭이", hint: "" }, { word: "농구", hint: "" }, { word: "우산", hint: "" },
+      { word: "하트", hint: "" }, { word: "화장하기", hint: "" }, { word: "낚시", hint: "" },
+      { word: "발레", hint: "" }, { word: "보디빌더", hint: "" }, { word: "코끼리", hint: "" },
+      { word: "에어컨", hint: "" }, { word: "김장", hint: "" }, { word: "청소", hint: "" },
+      { word: "배드민턴", hint: "" }
     ];
 
     const CHOSUNG_2 = [
@@ -862,292 +897,137 @@
       "ㅎㅂㄱ","ㅇㅈㅂ","ㅈㅅㄱ","ㅁㄹㅈ","ㅂㅈㄱ","ㄱㅁㅅ","ㅅㅈㄱ","ㄷㄱㅈ","ㅇㅅㄱ","ㅊㅁㅈ"
     ];
 
-    // 텍스트 제거된 커스텀 SVG 로고 32종 + 센스 있는 핵심 힌트 수록
+    // 글자가 지워진 심볼 로고 32종 + 이모지 퀴즈 40종 = 총 72종
     const BRAND_LOGOS_SVG = [
-      {
-        cat: "스포츠 브랜드 로고",
-        ans: "나이키 (Nike)",
-        hint: "그리스 신화 승리의 여신 날개에서 유래한 'Just Do It' 브랜드",
-        svg: `<svg viewBox="0 0 200 120" class="w-56 h-36 md:w-72 md:h-44 bg-white rounded-2xl p-4 shadow-xl"><path d="M52 84c-11 0-19-6-19-16 0-11 9-25 22-37-5 11-6 21-1 26 5 5 15 4 31 0l84-23-95 41c-9 4-16 9-22 9z" fill="#111"/></svg>`
-      },
-      {
-        cat: "스포츠 브랜드 로고",
-        ans: "아디다스 (Adidas)",
-        hint: "정상을 향해 올라가는 산 모양을 형상화한 독일 스포츠 브랜드",
-        svg: `<svg viewBox="0 0 200 130" class="w-56 h-36 md:w-72 md:h-44 bg-white rounded-2xl p-4 shadow-xl"><g fill="#111"><polygon points="42,105 64,105 51,82 29,82"/><polygon points="76,105 98,105 74,63 52,63"/><polygon points="110,105 132,105 96,42 74,42"/></g></svg>`
-      },
-      {
-        cat: "IT·테크 로고",
-        ans: "애플 (Apple)",
-        hint: "아이폰·아이패드·맥북을 만든 미국의 글로벌 IT 기업",
-        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-white rounded-2xl p-5 shadow-xl"><path d="M106 84c0-15 12-22 13-23-7-10-18-12-22-12-9-1-18 5-23 5-5 0-12-5-20-5-10 0-20 6-25 15-11 19-3 46 8 61 5 7 11 16 19 15 8 0 11-5 20-5s12 5 20 5c8 0 14-8 19-15 6-9 8-17 9-18-1 0-18-7-18-23zM91 39c4-5 7-12 6-19-6 0-14 4-18 9-4 4-7 12-6 19 7 1 14-3 18-9z" fill="#111"/></svg>`
-      },
-      {
-        cat: "패스트푸드 로고",
-        ans: "맥도날드 (McDonald's)",
-        hint: "노란색 황금 아치와 빅맥·해피밀로 유명한 글로벌 버거 브랜드",
-        svg: `<svg viewBox="0 0 200 150" class="w-56 h-40 md:w-72 md:h-48 bg-[#DA291C] rounded-2xl p-5 shadow-xl"><path d="M35 125 C35 45, 78 45, 78 125 M78 125 C78 45, 122 45, 122 125" transform="translate(22,0)" fill="none" stroke="#FFC72C" stroke-width="18" stroke-linecap="round"/></svg>`
-      },
-      {
-        cat: "카페·음료 로고",
-        ans: "스타벅스 (Starbucks)",
-        hint: "그리스 신화 속 인어 '세이렌'이 그려진 세계 최대 커피 전문점",
-        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-white rounded-2xl p-4 shadow-xl"><circle cx="80" cy="80" r="64" fill="#00704A"/><circle cx="80" cy="80" r="56" fill="none" stroke="#fff" stroke-width="3"/><polygon points="80,32 85,46 100,46 88,54 92,68 80,60 68,68 72,54 60,46 75,46" fill="#fff"/><path d="M52 108 Q80 72 108 108 Q80 96 52 108 Z" fill="#fff"/><circle cx="80" cy="82" r="12" fill="#fff"/></svg>`
-      },
-      {
-        cat: "SNS·영상 로고",
-        ans: "유튜브 (YouTube)",
-        hint: "전 세계에서 가장 많이 이용하는 동영상 공유 플랫폼",
-        svg: `<svg viewBox="0 0 200 140" class="w-56 h-40 md:w-72 md:h-48 bg-white rounded-2xl p-5 shadow-xl"><rect x="20" y="25" width="160" height="90" rx="24" fill="#FF0000"/><polygon points="84,48 84,92 124,70" fill="#fff"/></svg>`
-      },
-      {
-        cat: "OTT·스트리밍 로고",
-        ans: "넷플릭스 (Netflix)",
-        hint: "오징어 게임·더 글로리 등을 공개한 글로벌 OTT 스트리밍 서비스",
-        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-[#141414] rounded-2xl p-5 shadow-xl"><rect x="44" y="24" width="22" height="112" fill="#B1060F"/><rect x="94" y="24" width="22" height="112" fill="#B1060F"/><polygon points="44,24 66,24 116,136 94,136" fill="#E50914"/></svg>`
-      },
-      {
-        cat: "SNS·앱 로고",
-        ans: "인스타그램 (Instagram)",
-        hint: "폴라로이드 카메라 모양에서 유래한 사진·릴스 중심 SNS",
-        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 rounded-2xl p-4 shadow-xl" style="background:radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%)"><rect x="26" y="26" width="108" height="108" rx="28" fill="none" stroke="#fff" stroke-width="11"/><circle cx="80" cy="80" r="26" fill="none" stroke="#fff" stroke-width="11"/><circle cx="113" cy="47" r="7" fill="#fff"/></svg>`
-      },
-      {
-        cat: "메신저·앱 로고",
-        ans: "카카오톡 (KakaoTalk)",
-        hint: "노란색 말풍선 심볼을 사용하는 대한민국 대표 모바일 메신저",
-        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-[#FEE500] rounded-2xl p-4 shadow-xl"><ellipse cx="80" cy="74" rx="54" ry="42" fill="#3C1E1E"/><polygon points="52,106 44,132 72,114" fill="#3C1E1E"/></svg>`
-      },
-      {
-        cat: "포털·IT 로고",
-        ans: "네이버 (NAVER)",
-        hint: "초록색 검색창과 웹툰·블로그로 유명한 국내 대표 포털 사이트",
-        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-[#03C75A] rounded-2xl p-5 shadow-xl"><polygon points="36,34 64,34 96,82 96,34 124,34 124,126 96,126 64,78 64,126 36,126" fill="#fff"/></svg>`
-      },
-      {
-        cat: "IT·검색 로고",
-        ans: "구글 (Google)",
-        hint: "빨강·파랑·노랑·초록 4가지 색상을 사용하는 세계 최대 검색 엔진",
-        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-white rounded-2xl p-5 shadow-xl"><path d="M132 82c0-4-.4-8-1-12H80v23h29c-1.3 7-5.2 13-11 17v14h18c10.5-9.7 16-24 16-42z" fill="#4285F4"/><path d="M80 135c14.6 0 26.8-4.8 35.8-13l-18-14c-4.8 3.2-11 5.2-17.8 5.2-13.7 0-25.3-9.2-29.5-21.6H32v14.4C41 123.8 59.2 135 80 135z" fill="#34A853"/><path d="M50.5 91.6c-1.1-3.2-1.7-6.6-1.7-10.1s.6-6.9 1.7-10.1V57H32c-3.8 7.5-6 16-6 24.5s2.2 17 6 24.5l18.5-14.4z" fill="#FBBC05"/><path d="M80 48.8c7.9 0 15 2.7 20.6 8l15.4-15.4C106.8 32.7 94.6 28 80 28 59.2 28 41 39.2 32 57l18.5 14.4C54.7 58 66.3 48.8 80 48.8z" fill="#EA4335"/></svg>`
-      },
-      {
-        cat: "자동차 브랜드 로고",
-        ans: "테슬라 (Tesla)",
-        hint: "일론 머스크가 이끄는 미국의 대표 전기차 브랜드",
-        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-[#CC0000] rounded-2xl p-5 shadow-xl"><path d="M30 42 Q80 28 130 42 L124 54 Q80 42 36 54 Z" fill="#fff"/><path d="M44 60 Q80 50 116 60 L92 70 L80 132 L68 70 Z" fill="#fff"/></svg>`
-      },
-      {
-        cat: "자동차 브랜드 로고",
-        ans: "현대자동차 (Hyundai)",
-        hint: "두 사람이 악수하는 모습을 형상화한 대한민국 대표 자동차 기업",
-        svg: `<svg viewBox="0 0 200 130" class="w-56 h-36 md:w-72 md:h-44 bg-[#002C5F] rounded-2xl p-4 shadow-xl"><ellipse cx="100" cy="65" rx="76" ry="40" fill="none" stroke="#fff" stroke-width="9"/><path d="M62 94 L78 36 L94 36 L86 63 L114 63 L122 36 L138 36 L122 94 L106 94 L112 73 L84 73 L78 94 Z" fill="#fff"/></svg>`
-      },
-      {
-        cat: "자동차 브랜드 로고",
-        ans: "메르세데스-벤츠 (Benz)",
-        hint: "육지·바다·하늘을 제패한다는 의미의 '삼각별' 독일 명차 브랜드",
-        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-slate-950 rounded-2xl p-4 shadow-xl"><circle cx="80" cy="80" r="60" fill="none" stroke="#e2e8f0" stroke-width="8"/><polygon points="80,22 88,75 132,108 80,86 28,108 72,75" fill="#e2e8f0"/></svg>`
-      },
-      {
-        cat: "자동차 브랜드 로고",
-        ans: "BMW",
-        hint: "독일 바이에른 주의 깃발 색상(파랑·하양)을 담은 자동차 브랜드",
-        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-white rounded-2xl p-4 shadow-xl"><circle cx="80" cy="80" r="62" fill="#111"/><circle cx="80" cy="80" r="40" fill="#fff"/><path d="M80 40 A40 40 0 0 1 120 80 L80 80 Z" fill="#0066B1"/><path d="M80 120 A40 40 0 0 1 40 80 L80 80 Z" fill="#0066B1"/><circle cx="80" cy="80" r="40" fill="none" stroke="#cbd5e1" stroke-width="3"/></svg>`
-      },
-      {
-        cat: "자동차 브랜드 로고",
-        ans: "아우디 (Audi)",
-        hint: "4개의 자동차 회사가 합병하며 만들어진 '네 개의 링' 독일 브랜드",
-        svg: `<svg viewBox="0 0 220 120" class="w-60 h-32 md:w-80 md:h-40 bg-white rounded-2xl p-4 shadow-xl"><g fill="none" stroke="#111" stroke-width="7"><circle cx="52" cy="60" r="26"/><circle cx="84" cy="60" r="26"/><circle cx="116" cy="60" r="26"/><circle cx="148" cy="60" r="26"/></g></svg>`
-      },
-      {
-        cat: "자동차 브랜드 로고",
-        ans: "폭스바겐 (Volkswagen)",
-        hint: "독일어로 '국민차'라는 뜻을 가진 V와 W 결합 로고 브랜드",
-        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-[#001E50] rounded-2xl p-4 shadow-xl"><circle cx="80" cy="80" r="58" fill="none" stroke="#fff" stroke-width="8"/><path d="M52 34 L80 94 L108 34 M42 54 L68 118 L80 92 L92 118 L118 54" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></svg>`
-      },
-      {
-        cat: "피자·외식 로고",
-        ans: "도미노피자 (Domino's)",
-        hint: "파란색과 빨간색 주사위(도미노 블록) 모양을 한 세계적 피자 배달 전문점",
-        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-white rounded-2xl p-4 shadow-xl"><g transform="rotate(-45 80 80)"><rect x="28" y="48" width="50" height="64" rx="8" fill="#006491"/><rect x="82" y="48" width="50" height="64" rx="8" fill="#E31837"/><circle cx="45" cy="68" r="6" fill="#fff"/><circle cx="62" cy="92" r="6" fill="#fff"/><circle cx="107" cy="80" r="7" fill="#fff"/></g></svg>`
-      },
-      {
-        cat: "패션·명품 로고",
-        ans: "샤넬 (Chanel)",
-        hint: "알파벳 C 두 개가 서로 등을 맞대고 겹쳐진 프랑스 명품 패션 브랜드",
-        svg: `<svg viewBox="0 0 180 140" class="w-52 h-40 md:w-64 md:h-48 bg-white rounded-2xl p-4 shadow-xl"><path d="M88 42 A32 32 0 1 0 88 98" fill="none" stroke="#111" stroke-width="11" stroke-linecap="round"/><path d="M92 42 A32 32 0 1 1 92 98" fill="none" stroke="#111" stroke-width="11" stroke-linecap="round"/></svg>`
-      },
-      {
-        cat: "음악·스트리밍 로고",
-        ans: "스포티파이 (Spotify)",
-        hint: "초록색 원 안에 음파 모양이 그려진 글로벌 음원 스트리밍 앱",
-        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-white rounded-2xl p-4 shadow-xl"><circle cx="80" cy="80" r="62" fill="#1DB954"/><path d="M46 64 Q82 52 116 68 M52 84 Q80 74 108 88 M58 102 Q80 94 100 105" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg>`
-      },
-      {
-        cat: "게임·콘솔 로고",
-        ans: "플레이스테이션 (PlayStation)",
-        hint: "소니(Sony)에서 만든 콘솔 게임기 시리즈 (P와 S 입체 로고)",
-        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-[#003791] rounded-2xl p-5 shadow-xl"><rect x="66" y="26" width="16" height="106" fill="#fff"/><path d="M82 26 C112 26, 122 44, 122 62 C122 80, 108 90, 82 90 Z" fill="#fff"/><path d="M32 114 L66 102 L66 116 L44 124 C32 128, 24 120, 32 114 Z M92 104 L126 94 C138 90, 142 100, 130 106 L92 120 Z" fill="#fff"/></svg>`
-      },
-      {
-        cat: "게임·콘솔 로고",
-        ans: "닌텐도 스위치 (Nintendo Switch)",
-        hint: "양옆에 조이콘 컨트롤러를 탈부착하는 휴대용·거치형 게임기",
-        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-[#E60012] rounded-2xl p-5 shadow-xl"><path d="M72 28 H54 C40 28, 30 38, 30 52 V108 C30 122, 40 132, 54 132 H72 Z" fill="none" stroke="#fff" stroke-width="10"/><circle cx="52" cy="60" r="8" fill="#fff"/><path d="M90 28 H106 C120 28, 130 38, 130 52 V108 C130 122, 120 132, 106 132 H90 Z" fill="#fff"/><circle cx="110" cy="96" r="8" fill="#E60012"/></svg>`
-      },
-      {
-        cat: "SNS·메신저 로고",
-        ans: "디스코드 (Discord)",
-        hint: "게임할 때 음성 채팅·화면 공유로 가장 많이 쓰는 보라색 게임패드 모양 앱",
-        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-[#5865F2] rounded-2xl p-4 shadow-xl"><path d="M44 46 Q80 36 116 46 L128 104 Q104 118 88 114 L82 104 Q80 105 78 104 L72 114 Q56 118 32 104 Z" fill="#fff"/><circle cx="62" cy="80" r="10" fill="#5865F2"/><circle cx="98" cy="80" r="10" fill="#5865F2"/></svg>`
-      },
-      {
-        cat: "IT·소프트웨어 로고",
-        ans: "마이크로소프트 (Microsoft)",
-        hint: "윈도우(Windows) 운영체제와 오피스를 만든 빌 게이츠 설립 IT 기업",
-        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-white rounded-2xl p-5 shadow-xl"><rect x="28" y="28" width="48" height="48" fill="#F25022"/><rect x="84" y="28" width="48" height="48" fill="#7FBA00"/><rect x="28" y="84" width="48" height="48" fill="#00A4EF"/><rect x="84" y="84" width="48" height="48" fill="#FFB900"/></svg>`
-      },
-      {
-        cat: "카드·금융 로고",
-        ans: "마스터카드 (Mastercard)",
-        hint: "빨간 원과 노란 원이 겹쳐진 전 세계 공통 신용카드 결제 브랜드",
-        svg: `<svg viewBox="0 0 200 130" class="w-56 h-36 md:w-72 md:h-44 bg-slate-900 rounded-2xl p-4 shadow-xl"><circle cx="78" cy="65" r="40" fill="#EB001B"/><circle cx="122" cy="65" r="40" fill="#F79E1B" fill-opacity="0.88"/></svg>`
-      },
-      {
-        cat: "스포츠 브랜드 로고",
-        ans: "언더아머 (Under Armour)",
-        hint: "알파벳 U와 A가 위아래로 맞물린 미국의 기능성 스포츠웨어 브랜드",
-        svg: `<svg viewBox="0 0 180 130" class="w-52 h-36 md:w-64 md:h-44 bg-white rounded-2xl p-4 shadow-xl"><path d="M46 34 V56 C46 74, 134 74, 134 56 V34" fill="none" stroke="#111" stroke-width="12" stroke-linecap="round"/><path d="M46 96 V74 C46 56, 134 56, 134 74 V96" fill="none" stroke="#111" stroke-width="12" stroke-linecap="round"/></svg>`
-      },
-      {
-        cat: "모빌리티·앱 로고",
-        ans: "에어비앤비 (Airbnb)",
-        hint: "전 세계 여행지의 집이나 방을 빌려주는 글로벌 숙박 공유 플랫폼",
-        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-white rounded-2xl p-4 shadow-xl"><path d="M80 30 C64 56, 38 94, 46 114 C52 128, 70 126, 80 112 C90 126, 108 128, 114 114 C122 94, 96 56, 80 30 Z M80 94 C72 84, 72 74, 80 74 C88 74, 88 84, 80 94 Z" fill="none" stroke="#FF5A5F" stroke-width="9" stroke-linejoin="round"/></svg>`
-      },
-      {
-        cat: "SNS·숏폼 로고",
-        ans: "틱톡 (TikTok)",
-        hint: "민트색과 분홍색이 겹쳐진 음표 모양의 글로벌 숏폼 동영상 앱",
-        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-black rounded-2xl p-4 shadow-xl"><path d="M94 32 V102 A24 24 0 1 1 70 78" fill="none" stroke="#25F4EE" stroke-width="12" stroke-linecap="round" transform="translate(-4,-3)"/><path d="M94 32 C98 52, 112 62, 128 64" fill="none" stroke="#FE2C55" stroke-width="12" stroke-linecap="round" transform="translate(4,3)"/><path d="M94 32 V102 A24 24 0 1 1 70 78 M94 32 C98 52, 112 62, 128 64" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/></svg>`
-      },
-      {
-        cat: "IT·기기 로고",
-        ans: "안드로이드 (Android)",
-        hint: "더듬이가 달린 연두색 로봇 캐릭터가 상징인 스마트폰 운영체제",
-        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-white rounded-2xl p-4 shadow-xl"><path d="M36 104 A44 44 0 0 1 124 104 Z" fill="#3DDC84"/><line x1="54" y1="68" x2="42" y2="48" stroke="#3DDC84" stroke-width="6" stroke-linecap="round"/><line x1="106" y1="68" x2="118" y2="48" stroke="#3DDC84" stroke-width="6" stroke-linecap="round"/><circle cx="62" cy="86" r="4.5" fill="#fff"/><circle cx="98" cy="86" r="4.5" fill="#fff"/></svg>`
-      },
-      {
-        cat: "자동차 브랜드 로고",
-        ans: "토요타 (Toyota)",
-        hint: "세 개의 타원이 겹쳐져 알파벳 T와 바늘귀를 형상화한 일본 자동차 브랜드",
-        svg: `<svg viewBox="0 0 200 130" class="w-56 h-36 md:w-72 md:h-44 bg-white rounded-2xl p-4 shadow-xl"><g fill="none" stroke="#EB0A1E" stroke-width="7"><ellipse cx="100" cy="65" rx="68" ry="42"/><ellipse cx="100" cy="65" rx="22" ry="41"/><ellipse cx="100" cy="45" rx="46" ry="18"/></g></svg>`
-      },
-      {
-        cat: "브라우저·IT 로고",
-        ans: "크롬 (Google Chrome)",
-        hint: "구글이 개발한 전 세계 점유율 1위 인터넷 웹 브라우저",
-        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-white rounded-2xl p-4 shadow-xl"><circle cx="80" cy="80" r="60" fill="#34A853"/><path d="M80 20 A60 60 0 0 1 132 50 L80 50 L54 95 L28 50 A60 60 0 0 1 80 20 Z" fill="#EA4335"/><path d="M132 50 A60 60 0 0 1 80 140 L106 95 L80 50 Z" fill="#FBBC05"/><circle cx="80" cy="80" r="24" fill="#4285F4" stroke="#fff" stroke-width="6"/></svg>`
-      },
-      {
-        cat: "음료·탄산 로고",
-        ans: "펩시 (Pepsi)",
-        hint: "빨강·하양·파랑 물결 무늬 원형 로고를 가진 코카콜라의 영원한 라이벌",
-        svg: `<svg viewBox="0 0 160 160" class="w-44 h-44 md:w-52 md:h-52 bg-white rounded-2xl p-4 shadow-xl"><defs><clipPath id="pepsiClip"><circle cx="80" cy="80" r="58"/></clipPath></defs><g clip-path="url(#pepsiClip)"><rect x="20" y="20" width="120" height="120" fill="#004B93"/><path d="M20 20 H140 V62 Q95 102 20 82 Z" fill="#E32934"/><path d="M20 82 Q95 102 140 62 V80 Q95 122 20 96 Z" fill="#fff"/></g></svg>`
-      }
+      { cat: "스포츠 브랜드 로고", ans: "나이키 (NIKE)", hint: "승리의 여신 날개에서 유래한 'Just Do It' 브랜드", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#111"/><path d="M52 74 C44 82 54 94 74 87 L162 49 C165 47 163 45 159 47 L76 74 C63 78 55 72 62 56 C57 62 54 69 52 74 Z" fill="#fff"/></svg>` },
+      { cat: "스포츠 브랜드 로고", ans: "아디다스 (adidas)", hint: "산 모양을 형상화한 3선 트레이드마크 브랜드", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#0f172a"/><g fill="#fff"><polygon points="48,96 68,96 58,78 38,78"/><polygon points="78,96 98,96 78,60 58,60"/><polygon points="108,96 128,96 98,42 78,42"/></g></svg>` },
+      { cat: "IT·스마트폰 로고", ans: "애플 (Apple)", hint: "한 입 베어 문 사과 모양의 아이폰 제조사", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#1e293b"/><path d="M115 62 C115 51 124 45 125 44 C119 36 111 35 108 35 C101 34 94 39 90 39 C86 39 80 35 74 35 C66 35 58 40 54 47 C45 62 52 84 60 96 C64 102 69 108 75 108 C81 108 83 104 91 104 C98 104 100 108 107 108 C113 108 117 102 121 96 C126 89 128 82 128 82 C128 82 115 77 115 62 Z" fill="#f8fafc"/><path d="M104 28 C108 23 110 17 109 11 C104 11 97 15 93 20 C90 24 87 30 88 36 C94 36 100 33 104 28 Z" fill="#f8fafc"/></svg>` },
+      { cat: "자동차 로고", ans: "테슬라 (Tesla)", hint: "일론 머스크가 이끄는 미국 대표 전기차 브랜드", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#dc2626"/><path d="M55 34 Q100 22 145 34 L141 42 Q100 31 59 42 Z M66 47 Q100 38 134 47 L110 55 L100 102 L90 55 Z" fill="#fff"/></svg>` },
+      { cat: "자동차 로고", ans: "메르세데스-벤츠", hint: "육지·바다·하늘의 제패를 뜻하는 세 꼭지 별 엠블럼", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#0f172a"/><circle cx="100" cy="60" r="42" fill="none" stroke="#e2e8f0" stroke-width="5"/><path d="M100 18 L106 56 L136 81 L100 65 L64 81 L94 56 Z" fill="#e2e8f0"/></svg>` },
+      { cat: "자동차 로고", ans: "아우디 (Audi)", hint: "4개의 고리가 겹쳐진 독일 프리미엄 자동차 브랜드", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#111827"/><g fill="none" stroke="#f8fafc" stroke-width="4.5"><circle cx="58" cy="60" r="20"/><circle cx="86" cy="60" r="20"/><circle cx="114" cy="60" r="20"/><circle cx="142" cy="60" r="20"/></g></svg>` },
+      { cat: "자동차 로고", ans: "BMW", hint: "파란색과 흰색 프로펠러 격자 무늬의 독일 자동차", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#1e293b"/><circle cx="100" cy="60" r="42" fill="#0f172a" stroke="#cbd5e1" stroke-width="4"/><circle cx="100" cy="60" r="27" fill="#fff"/><path d="M100 33 A27 27 0 0 1 127 60 L100 60 Z" fill="#0284c7"/><path d="M100 87 A27 27 0 0 1 73 60 L100 60 Z" fill="#0284c7"/></svg>` },
+      { cat: "자동차 로고", ans: "현대자동차", hint: "기울어진 H 모양(두 사람이 악수하는 형상)의 국산차", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#1e3a8a"/><ellipse cx="100" cy="60" rx="52" ry="30" fill="none" stroke="#e2e8f0" stroke-width="5"/><path d="M74 78 L86 42 L95 42 L88 61 L114 55 L120 42 L129 42 L117 78 L108 78 L113 63 L86 69 L83 78 Z" fill="#e2e8f0"/></svg>` },
+      { cat: "메신저·앱 로고", ans: "카카오톡", hint: "노란 말풍선 아이콘의 대한민국 국민 메신저", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#fee500"/><ellipse cx="100" cy="56" rx="44" ry="34" fill="#3c1e1e"/><polygon points="76,82 68,100 92,86" fill="#3c1e1e"/></svg>` },
+      { cat: "영상·앱 로고", ans: "유튜브 (YouTube)", hint: "빨간 둥근 사각형 안에 흰색 재생 버튼 삼각형", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#0f172a"/><rect x="44" y="30" width="112" height="60" rx="16" fill="#ff0000"/><polygon points="90,46 90,74 116,60" fill="#ffffff"/></svg>` },
+      { cat: "SNS·앱 로고", ans: "인스타그램 (Instagram)", hint: "무지개 그라데이션 카메라 모양의 사진 공유 SNS", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#f59e0b"/><stop offset="50%" stop-color="#ec4899"/><stop offset="100%" stop-color="#6366f1"/></linearGradient></defs><rect width="200" height="120" rx="20" fill="#0f172a"/><rect x="58" y="22" width="84" height="76" rx="20" fill="url(#igGrad)"/><rect x="68" y="32" width="64" height="56" rx="14" fill="none" stroke="#fff" stroke-width="4.5"/><circle cx="100" cy="60" r="14" fill="none" stroke="#fff" stroke-width="4.5"/><circle cx="120" cy="41" r="3.5" fill="#fff"/></svg>` },
+      { cat: "게임·채팅 로고", ans: "디스코드 (Discord)", hint: "보라색 배경에 게임 컨트롤러/웃는 로봇 얼굴 아이콘", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#5865f2"/><path d="M64 42 Q100 34 136 42 L144 78 Q122 88 112 82 L108 75 Q100 77 92 75 L88 82 Q78 88 56 78 Z" fill="#fff"/><circle cx="85" cy="60" r="7" fill="#5865f2"/><circle cx="115" cy="60" r="7" fill="#5865f2"/></svg>` },
+      { cat: "외식·패스트푸드", ans: "맥도날드", hint: "빨간 바탕에 노란색 황금 아치 M자 로고", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#dc2626"/><path d="M62 94 C62 34 86 34 86 88 C86 34 114 34 114 88 C114 34 138 34 138 94" fill="none" stroke="#facc15" stroke-width="11" stroke-linecap="round"/></svg>` },
+      { cat: "카페·음료 로고", ans: "스타벅스", hint: "초록색 원형 바탕에 왕관을 쓴 인어(세이렌) 로고", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#064e3b"/><circle cx="100" cy="60" r="42" fill="#047857" stroke="#fff" stroke-width="4"/><polygon points="100,26 105,36 115,32 110,42 90,42 85,32 95,36" fill="#fff"/><circle cx="100" cy="56" r="13" fill="#fff"/><path d="M74 86 Q85 68 92 74 M126 86 Q115 68 108 74" stroke="#fff" stroke-width="5" fill="none"/></svg>` },
+      { cat: "음료 로고", ans: "펩시 (Pepsi)", hint: "빨간색·흰색·파란색 물결무늬 원형 탄산음료 로고", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#0f172a"/><circle cx="100" cy="60" r="40" fill="#fff"/><path d="M62 52 A38 38 0 0 1 136 46 Q105 64 62 52 Z" fill="#ef4444"/><path d="M64 72 Q105 78 138 58 A38 38 0 0 1 64 72 Z" fill="#1d4ed8"/></svg>` },
+      { cat: "OTT·스트리밍", ans: "넷플릭스 (Netflix)", hint: "검은 바탕에 붉은 리본처럼 접힌 N자 로고", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#09090b"/><rect x="74" y="24" width="14" height="72" fill="#b91c1c"/><rect x="112" y="24" width="14" height="72" fill="#b91c1c"/><polygon points="74,24 88,24 126,96 112,96" fill="#ef4444"/></svg>` },
+      { cat: "음악·스트리밍", ans: "스포티파이 (Spotify)", hint: "초록색 원 안에 세 줄의 음파 곡선이 들어간 음악 앱", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#0f172a"/><circle cx="100" cy="60" r="40" fill="#22c55e"/><path d="M76 48 Q102 41 126 51 M80 61 Q101 55 121 64 M84 73 Q100 69 116 76" fill="none" stroke="#09090b" stroke-width="6" stroke-linecap="round"/></svg>` },
+      { cat: "검색·포털 로고", ans: "구글 크롬 (Chrome)", hint: "빨강·노랑·초록 3색이 파란 원을 감싼 웹 브라우저", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#1e293b"/><circle cx="100" cy="60" r="40" fill="#22c55e"/><path d="M66 39 A40 40 0 0 1 136 42 L100 42 Z" fill="#ef4444"/><path d="M136 42 A40 40 0 0 1 102 100 L116 68 Z" fill="#facc15"/><circle cx="100" cy="60" r="17" fill="#3b82f6" stroke="#fff" stroke-width="4"/></svg>` },
+      { cat: "IT·운영체제", ans: "마이크로소프트 윈도우", hint: "4개의 사각형 창문(Window) 모양 로고", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#0f172a"/><rect x="64" y="26" width="33" height="31" fill="#ef4444"/><rect x="103" y="26" width="33" height="31" fill="#22c55e"/><rect x="64" y="63" width="33" height="31" fill="#3b82f6"/><rect x="103" y="63" width="33" height="31" fill="#eab308"/></svg>` },
+      { cat: "가전·전자 로고", ans: "LG전자", hint: "웃는 얼굴과 L, G 글자를 형상화한 붉은 원형 로고", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#1e293b"/><circle cx="100" cy="60" r="40" fill="#be123c"/><path d="M100 32 L100 64 L112 64" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="85" cy="48" r="4" fill="#fff"/><path d="M126 56 A26 26 0 1 1 100 34 M112 60 L128 60" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>` },
+      { cat: "스포츠 브랜드 로고", ans: "언더아머 (Under Armour)", hint: "U와 A가 위아래로 겹쳐진 스포츠 의류 브랜드", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#09090b"/><path d="M68 30 C68 62 132 62 132 30 M68 90 C68 58 132 58 132 90" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg>` },
+      { cat: "스포츠 브랜드 로고", ans: "뉴발란스 (New Balance)", hint: "빗금이 그어진 대문자 NB 로고 운동화 브랜드", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#dc2626"/><text x="100" y="78" text-anchor="middle" fill="#fff" font-size="64" font-weight="900" font-style="italic" font-family="sans-serif">NB</text><line x1="45" y1="54" x2="155" y2="54" stroke="#dc2626" stroke-width="4"/><line x1="45" y1="66" x2="155" y2="66" stroke="#dc2626" stroke-width="4"/></svg>` },
+      { cat: "스포츠 브랜드 로고", ans: "컨버스 (Converse)", hint: "동그라미 안에 별(올스타)이 그려진 캔버스화 브랜드", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#f8fafc"/><circle cx="100" cy="60" r="40" fill="none" stroke="#1e3a8a" stroke-width="5"/><polygon points="100,26 109,50 135,50 114,65 122,90 100,74 78,90 86,65 65,50 91,50" fill="#dc2626"/></svg>` },
+      { cat: "게임·콘솔 로고", ans: "닌텐도 스위치", hint: "빨강·파랑 조이콘 컨트롤러 모양의 게임기", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#e60012"/><path d="M72 28 H94 V92 H72 A16 16 0 0 1 56 76 V44 A16 16 0 0 1 72 28 Z" fill="none" stroke="#fff" stroke-width="7"/><circle cx="75" cy="48" r="6" fill="#fff"/><path d="M106 28 H128 A16 16 0 0 1 144 44 V76 A16 16 0 0 1 128 92 H106 Z" fill="#fff"/><circle cx="125" cy="68" r="6" fill="#e60012"/></svg>` },
+      { cat: "게임·콘솔 로고", ans: "엑스박스 (Xbox)", hint: "초록색 X자가 그려진 구(Sphere) 모양의 게임기", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#0f172a"/><circle cx="100" cy="60" r="40" fill="#16a34a"/><path d="M73 34 Q100 58 127 86 M127 34 Q100 58 73 86" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg>` },
+      { cat: "자동차 로고", ans: "폭스바겐 (Volkswagen)", hint: "원 안에 V와 W가 위아래로 맞닿아 있는 독일차", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#1e3a8a"/><circle cx="100" cy="60" r="40" fill="none" stroke="#fff" stroke-width="5"/><path d="M84 26 L100 60 L116 26 M72 44 L88 86 L100 62 L112 86 L128 44" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>` },
+      { cat: "자동차 로고", ans: "도요타 (Toyota)", hint: "3개의 타원이 겹쳐져 T자를 이루는 일본 자동차", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#111827"/><g fill="none" stroke="#e2e8f0" stroke-width="4.5"><ellipse cx="100" cy="60" rx="46" ry="30"/><ellipse cx="100" cy="60" rx="14" ry="29"/><ellipse cx="100" cy="43" rx="30" ry="12"/></g></svg>` },
+      { cat: "포털·검색 로고", ans: "네이버 (NAVER)", hint: "초록색 사각형 안에 굵은 N자 로고", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#03c75a"/><polygon points="68,28 88,28 112,64 112,28 132,28 132,92 112,92 88,56 88,92 68,92" fill="#fff"/></svg>` },
+      { cat: "SNS·영상 로고", ans: "틱톡 (TikTok)", hint: "검은 배경에 민트색·핑크색이 겹친 음표 모양 숏폼 앱", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#09090b"/><path d="M108 26 V74 A16 16 0 1 1 92 58" fill="none" stroke="#22d3ee" stroke-width="8" stroke-linecap="round"/><path d="M112 30 V78 A16 16 0 1 1 96 62" fill="none" stroke="#f43f5e" stroke-width="8" stroke-linecap="round"/><path d="M110 28 V76 A16 16 0 1 1 94 60" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M110 28 Q122 44 136 44" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>` },
+      { cat: "편의점·유통 로고", ans: "GS25", hint: "하늘색과 주황색이 어우러진 대한민국 대표 편의점", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#0284c7"/><text x="100" y="76" text-anchor="middle" fill="#fff" font-size="48" font-weight="900" font-family="sans-serif">GS<tspan fill="#fb923c">25</tspan></text></svg>` },
+      { cat: "배달·앱 로고", ans: "배달의민족", hint: "민트색 바탕에 웃는 헬멧 얼굴 아이콘의 배달 앱", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#2ac1bc"/><path d="M68 62 A32 32 0 0 1 132 62 Z" fill="#fff"/><path d="M62 62 H138" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/><circle cx="88" cy="74" r="4" fill="#0f172a"/><circle cx="112" cy="74" r="4" fill="#0f172a"/><path d="M90 84 Q100 92 110 84" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/></svg>` },
+      { cat: "스포츠·의류 로고", ans: "노스페이스 (The North Face)", hint: "미국 요세미티 국립공원의 하프돔 암벽을 형상화한 3줄 곡선", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#111827"/><path d="M66 90 A52 52 0 0 1 118 38 V90" fill="none" stroke="#ef4444" stroke-width="7"/><path d="M80 90 A38 38 0 0 1 118 52 V90" fill="none" stroke="#ef4444" stroke-width="7"/><path d="M94 90 A24 24 0 0 1 118 66 V90" fill="none" stroke="#ef4444" stroke-width="7"/></svg>` }
     ];
 
-    // 고난도 이모지 속담·사자성어·영화·상식 40종 + 센스 있는 힌트 수록
     const HARD_EMOJI_QUIZ = [
-      { cat: "속담·사자성어", emoji: "🐸🕳️", ans: "우물 안 개구리", hint: "넓은 세상을 모르고 자기만 잘난 줄 아는 사람을 비유한 속담" },
-      { cat: "속담·사자성어", emoji: "🥚🪨", ans: "계란으로 바위 치기", hint: "약한 힘으로 강한 상대에게 무모하게 덤빈다는 속담" },
-      { cat: "속담·사자성어", emoji: "🐄📖", ans: "소 귀에 경 읽기", hint: "아무리 가르치고 일러주어도 전혀 알아듣지 못한다는 속담" },
-      { cat: "속담·사자성어", emoji: "🖼️🍰", ans: "그림의 떡", hint: "아무리 마음에 들어도 차지하거나 이용할 수 없는 것" },
-      { cat: "속담·사자성어", emoji: "🐋🦐", ans: "고래 싸움에 새우 등 터진다", hint: "강한 자들끼리 싸우는 통에 중간의 약한 자가 피해를 입음" },
-      { cat: "속담·사자성어", emoji: "🕯️🌑", ans: "등잔 밑이 어둡다", hint: "멀리 있는 것은 잘 알면서 오히려 가까이 있는 것을 모른다는 속담" },
-      { cat: "속담·사자성어", emoji: "🐈🐟", ans: "고양이에게 생선을 맡기다", hint: "믿지 못할 사람에게 중요한 물건이나 일을 맡긴다는 속담" },
-      { cat: "속담·사자성어", emoji: "🍯🗣️", ans: "꿀 먹은 벙어리", hint: "속마음이 있거나 할 말이 있어도 아무 말도 못 하는 사람" },
-      { cat: "속담·사자성어", emoji: "🐎🌬️", ans: "마이동풍", hint: "남의 말을 귀담아듣지 않고 지나쳐 흘려버린다는 4글자 사자성어" },
-      { cat: "속담·사자성어", emoji: "🦊🐯", ans: "호가호위", hint: "남의 권세를 빌려 위세를 부린다는 4글자 사자성어" },
-      { cat: "속담·사자성어", emoji: "🪨🐦", ans: "일석이조", hint: "한 가지 일을 해서 두 가지 이익을 얻는다는 4글자 사자성어" },
-      { cat: "속담·사자성어", emoji: "💧🪨", ans: "수적천석", hint: "작은 물방울이 모여 바위를 뚫는다는 4글자 사자성어" },
-      { cat: "속담·사자성어", emoji: "🙈🙊", ans: "눈 가리고 아웅", hint: "얕은 수로 남을 속이려 한다는 뜻의 6글자 속담" },
-      { cat: "속담·사자성어", emoji: "🌾🙇", ans: "벼는 익을수록 고개를 숙인다", hint: "교양과 학식이 깊을수록 남 앞에서 겸손해진다는 속담" },
-      { cat: "속담·사자성어", emoji: "🍞😢", ans: "울며 겨자 먹기", hint: "싫은 일을 억지로 마지못해 한다는 6글자 속담" },
-      { cat: "영화·애니", emoji: "🕷️🕸️", ans: "스파이더맨", hint: "거미에 물린 뒤 초능력을 얻은 마블의 대표 히어로" },
-      { cat: "영화·애니", emoji: "❄️👸", ans: "겨울왕국", hint: "엘사와 안나 자매, 'Let It Go'로 유명한 디즈니 애니메이션" },
-      { cat: "영화·애니", emoji: "🚢🧊", ans: "타이타닉", hint: "빙산과 충돌해 침몰한 초호화 유람선을 배경으로 한 명작 영화" },
-      { cat: "영화·애니", emoji: "🦖🏞️", ans: "쥬라기 공원", hint: "복원된 공룡들이 살아 숨 쉬는 테마파크에서 벌어지는 블록버스터 영화" },
-      { cat: "영화·애니", emoji: "⚡👓", ans: "해리 포터", hint: "이마에 번개 모양 흉터가 있는 호그와트 마법학교 소년" },
-      { cat: "영화·애니", emoji: "🎈🏠", ans: "업 (UP)", hint: "수천 개의 풍선을 집에 매달아 남아메리카로 모험을 떠나는 픽사 애니" },
-      { cat: "영화·애니", emoji: "🐀👨‍🍳", ans: "라따뚜이", hint: "파리 최고 요리사를 꿈꾸는 생쥐 '레미'가 주인공인 픽사 애니메이션" },
-      { cat: "영화·애니", emoji: "🦁👑", ans: "라이온 킹", hint: "아프리카 초원의 어린 사자 '심바'가 왕으로 성장하는 디즈니 명작" },
-      { cat: "영화·애니", emoji: "👻🚫", ans: "고스트버스터즈", hint: "특수 장비로 뉴욕의 유령들을 사냥하는 4인조 유령 퇴치단 영화" },
-      { cat: "영화·애니", emoji: "🦇🃏", ans: "다크 나이트 (배트맨)", hint: "고담시를 지키는 박쥐 히어로와 악당 조커가 맞붙는 영화" },
-      { cat: "상식·사물", emoji: "🧭", ans: "나침반", hint: "자석 바늘이 항상 북쪽을 가리켜 방위를 알려주는 항해 필수품" },
-      { cat: "상식·사물", emoji: "🧯", ans: "소화기", hint: "안전핀을 뽑고 호스를 불 쪽으로 향하게 한 뒤 손잡이를 눌러 쓰는 기구" },
-      { cat: "상식·사물", emoji: "🪃", ans: "부메랑", hint: "던지면 곡선을 그리며 날아가다가 던진 사람에게 다시 돌아오는 도구" },
-      { cat: "상식·사물", emoji: "🥌", ans: "컬링", hint: "빙판 위에서 둥근 돌을 미끄러뜨려 표적(하우스) 안에 넣는 동계 스포츠" },
-      { cat: "상식·사물", emoji: "🤺", ans: "펜싱", hint: "하얀 보호복과 철망 마스크를 쓰고 검으로 상대를 찌르는 스포츠" },
-      { cat: "상식·사물", emoji: "🔬", ans: "현미경", hint: "눈에 보이지 않는 작은 세포나 미생물을 크게 확대해 관찰하는 과학 기구" },
-      { cat: "상식·사물", emoji: "🔭", ans: "천체망원경", hint: "멀리 떨어진 밤하늘의 별, 달, 행성을 크게 확대해 보는 관측 기구" },
-      { cat: "상식·사물", emoji: "🗿", ans: "모아이 석상", hint: "남태평양 칠레 이스터섬에 줄지어 서 있는 거대한 사람 얼굴 돌조각" },
-      { cat: "상식·사물", emoji: "🪗", ans: "아코디언", hint: "가운데 주름상자를 양손으로 늘였다 줄였다 하면서 건반을 누르는 악기" },
-      { cat: "상식·사물", emoji: "🧬", ans: "DNA (이중나선)", hint: "생명체의 유전 정보를 담고 있는 이중나선 구조의 고분자 물질" },
-      { cat: "상식·사물", emoji: "🪐", ans: "토성", hint: "얼음과 암석 조각으로 이루어진 거대하고 아름다운 고리를 가진 태양계 행성" },
-      { cat: "상식·사물", emoji: "🩺", ans: "청진기", hint: "의사가 환자의 가슴이나 등에 대고 심장 박동과 호흡 소리를 듣는 기구" },
-      { cat: "상식·사물", emoji: "🦔", ans: "고슴도치", hint: "등 전체가 뾰족한 가시로 덮여 있어 위협을 느끼면 몸을 공처럼 마는 동물" },
-      { cat: "상식·사물", emoji: "🦦", ans: "수달 (해달)", hint: "물 위에 누워 배 위에 돌을 올려놓고 조개를 깨먹는 귀여운 포유류" },
-      { cat: "상식·사물", emoji: "🦥", ans: "나무늘보", hint: "나무에 거꾸로 매달려 세상에서 가장 느리게 움직이는 중남미 동물" }
+      { cat: "속담·사자성어", emoji: "🙈🙉🙊", ans: "눈 가리고 아웅", hint: "얕은 수로 남을 속이려 한다는 뜻의 속담" },
+      { cat: "속담·사자성어", emoji: "🐸🕳️🌊", ans: "우물 안 개구리", hint: "넓은 세상을 알지 못하고 자기만 잘난 줄 아는 사람" },
+      { cat: "속담·사자성어", emoji: "🥚💥🪨", ans: "계란으로 바위 치기", hint: "약한 힘으로 강한 상대에게 덤벼드는 무모한 짓" },
+      { cat: "속담·사자성어", emoji: "🐄👂📖", ans: "소 귀에 경 읽기", hint: "아무리 가르치고 일러주어도 알아듣지 못함" },
+      { cat: "속담·사자성어", emoji: "🖼️🍰🤤", ans: "그림의 떡", hint: "아무리 마음에 들어도 이용할 수 없거나 차지할 수 없는 것" },
+      { cat: "속담·사자성어", emoji: "🐒🌳⬇️", ans: "원숭이도 나무에서 떨어진다", hint: "아무리 익숙하고 잘하는 사람도 실수할 때가 있다" },
+      { cat: "속담·사자성어", emoji: "🐋⚔️🦐", ans: "고래 싸움에 새우 등 터진다", hint: "강한 자들끼리 싸우는 통에 약한 자가 피해를 입음" },
+      { cat: "속담·사자성어", emoji: "🤏🪙⛰️", ans: "티끌 모아 태산", hint: "작은 것이라도 모이고 모이면 큰 덩어리가 된다" },
+      { cat: "속담·사자성어", emoji: "🔥💨💨", ans: "아니 땐 굴뚝에 연기 날까", hint: "원인이 없으면 결과가 있을 수 없다는 속담" },
+      { cat: "속담·사자성어", emoji: "🐄🏠🔨", ans: "소 잃고 외양간 고친다", hint: "일이 이미 잘못된 뒤에는 손을 써도 소용없다" },
+      { cat: "속담·사자성어", emoji: "1️⃣🪨2️⃣🐦", ans: "일석이조 (꿩 먹고 알 먹고)", hint: "돌 한 개를 던져 새 두 마리를 잡는다는 사자성어" },
+      { cat: "속담·사자성어", emoji: "🦊🐯👑", ans: "호가호위", hint: "남의 권세를 빌려 위세를 부린다는 사자성어" },
+      { cat: "속담·사자성어", emoji: "💡⬇️🌑", ans: "등잔 밑이 어둡다", hint: "가까이 있는 것을 오히려 잘 알지 못한다" },
+      { cat: "속담·사자성어", emoji: "7️⃣⬇️8️⃣⬆️", ans: "칠전팔기", hint: "일곱 번 넘어져도 여덟 번 일어난다는 불굴의 의지" },
+      { cat: "속담·사자성어", emoji: "💧➡️🪨", ans: "수적천석", hint: "작은 물방울이 모여 바위를 뚫는다는 사자성어" },
+      { cat: "영화·애니 제목", emoji: "❄️👸⛄🏰", ans: "겨울왕국", hint: "엘사와 안나 자매, 눈사람 올라프가 등장하는 디즈니 영화" },
+      { cat: "영화·애니 제목", emoji: "🕷️🧑🕸️🏙️", ans: "스파이더맨", hint: "거미줄을 쏘며 뉴욕 빌딩 숲을 날아다니는 마블 히어로" },
+      { cat: "영화·애니 제목", emoji: "🦖🌴🚁🏝️", ans: "쥬라기 공원", hint: "유전자 복제로 되살아난 공룡들의 테마파크 영화" },
+      { cat: "영화·애니 제목", emoji: "🎈🏠👴👦", ans: "업 (UP)", hint: "수천 개의 풍선을 집에 매달아 남아메리카로 떠나는 애니" },
+      { cat: "영화·애니 제목", emoji: "🧠😭😡🤢😨", ans: "인사이드 아웃", hint: "머릿속 감정 컨트롤 본부의 기쁨이·슬픔이 이야기" },
+      { cat: "영화·애니 제목", emoji: "🚢 iceberg 🎻💑", ans: "타이타닉", hint: "거대 유람선 침몰 실화를 다룬 잭과 로즈의 로맨스 영화" },
+      { cat: "영화·애니 제목", emoji: "🧙‍♂️⚡🦉🚂", ans: "해리 포터", hint: "호그와트 마법학교에 입학한 이마에 번개 흉터 소년" },
+      { cat: "영화·애니 제목", emoji: "🧟‍♂️🚄🇰🇷", ans: "부산행", hint: "좀비 바이러스가 퍼진 대한민국 KTX 열차 안 사투" },
+      { cat: "영화·애니 제목", emoji: "🦁👑🐗🐒", ans: "라이온 킹", hint: "아프리카 초원의 어린 사자 심바가 왕이 되는 이야기" },
+      { cat: "영화·애니 제목", emoji: "👻🐷♨️👧", ans: "센과 치히로의 행방불명", hint: "돼지로 변한 부모님을 구하기 위해 온천장에서 일하는 소녀" },
+      { cat: "상식·사물 퀴즈", emoji: "🧭", ans: "나침반", hint: "자석 바늘로 동서남북 방위를 알려주는 기구" },
+      { cat: "상식·사물 퀴즈", emoji: "🪃", ans: "부메랑", hint: "던지면 곡선을 그리며 다시 돌아오는 사냥 도구" },
+      { cat: "상식·사물 퀴즈", emoji: "🥌", ans: "컬링", hint: "빙판 위에서 스톤을 미끄러뜨려 하우스 안에 넣는 경기" },
+      { cat: "상식·사물 퀴즈", emoji: "🗿", ans: "모아이 석상", hint: "칠레 이스터섬에 줄지어 서 있는 거대한 얼굴 돌조각" },
+      { cat: "상식·사물 퀴즈", emoji: "🪗", ans: "아코디언", hint: "주름상자를 양손으로 늘였다 줄였다 하며 연주하는 악기" },
+      { cat: "상식·사물 퀴즈", emoji: "🧬", ans: "DNA (이중나선)", hint: "생물의 유전 정보를 담고 있는 이중나선 구조 물질" },
+      { cat: "상식·사물 퀴즈", emoji: "🪐", ans: "토성", hint: "아름다운 얼음과 암석 고리를 가진 태양계 여섯 번째 행성" },
+      { cat: "상식·사물 퀴즈", emoji: "🩺", ans: "청진기", hint: "의사가 환자의 심장 소리와 호흡음을 듣는 기구" },
+      { cat: "상식·사물 퀴즈", emoji: "🦩", ans: "플라밍고 (홍학)", hint: "한 다리로 서서 잠을 자는 분홍빛 긴 다리 새" },
+      { cat: "상식·사물 퀴즈", emoji: "🦦", ans: "수달 (해달)", hint: "물 위에 누워 배 위에 돌을 올리고 조개를 까먹는 동물" },
+      { cat: "상식·사물 퀴즈", emoji: "🦥", ans: "나무늘보", hint: "세상에서 가장 느리게 움직이는 중남미 열대우림 동물" },
+      { cat: "상식·사물 퀴즈", emoji: "🗽", ans: "자유의 여신상", hint: "미국 뉴욕 항구에서 오른손에 횃불을 들고 있는 거대 동상" },
+      { cat: "상식·사물 퀴즈", emoji: "⏳", ans: "모래시계", hint: "위쪽 유리병의 모래가 아래로 떨어지는 양으로 시간을 재는 시계" },
+      { cat: "상식·사물 퀴즈", emoji: "🎐", ans: "풍경 (바람종)", hint: "처마 끝에 매달아 바람이 불 때마다 맑은 소리를 내는 종" },
+      { cat: "상식·사물 퀴즈", emoji: "🪂", ans: "낙하산", hint: "공기 저항을 이용해 높은 하늘에서 안전하게 천천히 내려오는 장비" }
     ];
 
     const DEFAULT_PICTURES = [...BRAND_LOGOS_SVG, ...HARD_EMOJI_QUIZ];
 
-    // 제자리에서 눈빛과 몸짓만으로 즉시 수행하는 협동 미션 15종 (대화 금지 규칙 적용)
+    // 대화 금지! 제자리에서 눈빛과 몸짓만으로 수행하는 협동 미션 15종
     const COOP_MISSIONS = [
       "팀원 전원이 동시에 점프해서 착지할 때 발소리 딱 한 번만 내기!",
       "팀원 전원이 한 발로 서서 흔들리지 않고 5초 동안 버티기!",
       "팀원 전원이 가위바위보에서 동시에 똑같은 모양 내기!",
-      "손짓만으로 생일(월/일) 빠른 순서대로 10초 안에 한 줄 서기!",
+      "말없이 손짓만으로 생일(월/일) 빠른 순서대로 7초 안에 한 줄 서기!",
       "팀원 전원이 손잡고 앉았다 일어나기 5회 연속 성공하기!",
-      "손짓만으로 이름 가나다순으로 10초 안에 한 줄 서기!",
+      "말없이 손짓만으로 이름 가나다순으로 7초 안에 자리 바꾸기!",
       "팀원 전원이 머리 위로 큰 하트를 만들고 3초간 정지하기!",
-      "팀원 전원이 눈을 감고 속으로 5초를 센 뒤 신호 없이 동시에 눈뜨기!",
-      "박수 3번 - 발 구르기 2번 박자를 팀원 전원이 동시에 맞추기!",
-      "팀원 전원이 서로 다른 동물 포즈를 취하고 5초간 얼음 유지하기!",
-      "키 순서대로 7초 안에 일렬로 줄 서서 동시에 만세 포즈 취하기!",
-      "팀원 전원이 마주 보고 눈을 맞추며 웃음 참기 7초 동안 성공하기!",
-      "눈치로 팀원 전원의 손가락을 합쳐 정확히 '23개'만 펼쳐 보이기!",
-      "팀원 전원이 동시에 오른쪽·왼쪽·위·아래 고개 방향 맞추기!",
-      "팀원 전원이 서로 손바닥을 마주 대고 동시에 3번 하이파이브하기!"
+      "팀원 전원이 눈을 감고 속으로 5초를 센 뒤 동시에 눈뜨기!",
+      "팀원 전원이 박수 3번 - 발 구르기 2번 박자를 동시에 맞추기!",
+      "팀원 전원이 서로 다른 동물 포즈를 취하고 5초간 얼음 상태 유지하기!",
+      "말없이 키 순서대로 7초 안에 일렬로 줄 서서 동시에 만세하기!",
+      "팀원 전원이 마주 보고 웃음 참기 7초 동안 성공하기!",
+      "말없이 눈빛만으로 팀원 손가락을 합쳐 정확히 '23개'만 펼쳐 보이기!",
+      "팀원 전원이 한 줄 기차를 만들어 소리 없이 제자리 2바퀴 돌기!",
+      "팀원 전원이 선생님(MC)을 향해 동시에 가장 멋진 손하트 날리기!"
     ];
 
-    // 15:40 방과후 기본 타임테이블
+    // 방과후 15:40 시작 기준 기본 타임테이블
     const DEFAULT_SCHEDULE_1540 = [
-      { time: "15:40 ~ 15:50", duration: "10분", name: "개회식 및 랜덤 조 편성", note: "조별 구호 및 팀장 정하기" },
-      { time: "15:50 ~ 16:10", duration: "20분", name: "1교시: 일심동체 몸으로 말해요", note: "1위 50점 / 2위 40점 / 3위 30점" },
-      { time: "16:10 ~ 16:30", duration: "20분", name: "2교시: 릴레이 초성게임", note: "최다 단어 완주 순위 차등 배점" },
-      { time: "16:30 ~ 16:40", duration: "10분", name: "휴식 및 간식 타임", note: "간식 배부 및 작전 회의" },
-      { time: "16:40 ~ 17:00", duration: "20분", name: "3교시: 스피드 퀴즈", note: "로고·속담·상식 최다 정답 조 승리" },
-      { time: "17:00 ~ 17:20", duration: "20분", name: "4교시: 단합 미니게임 2종", note: "협동 미션 · 타이머 10.00초 맞추기" },
-      { time: "17:20 ~ 17:30", duration: "10분", name: "최종 순위 발표 및 시상식", note: "우승 조 시상 및 단체 사진 촬영" }
+      { time: "15:40 ~ 15:48", dur: "8분", name: "개회식 및 남녀 균등 랜덤 팀 발표", note: "조별 구호 정하기", active: true },
+      { time: "15:48 ~ 16:02", dur: "14분", name: "1교시: 일심동체 몸으로 말해요", note: "1위 50점 / 2위 40점 / 3위 30점", active: false },
+      { time: "16:02 ~ 16:16", dur: "14분", name: "2교시: 릴레이 초성게임", note: "전원 완주 기준 차등 배점", active: false },
+      { time: "16:16 ~ 16:22", dur: "6분", name: "잠깐 휴식 & 작전 타임", note: "물 마시기 및 순서 정비", active: false },
+      { time: "16:22 ~ 16:36", dur: "14분", name: "3교시: 스피드 퀴즈 (로고·속담)", note: "제한시간 내 최다 정답 조 승리", active: false },
+      { time: "16:36 ~ 16:52", dur: "16분", name: "4교시: 단합 미니게임 2종", note: "협동 미션 · 타이머 10.00초 맞추기", active: false },
+      { time: "16:52 ~ 17:00", dur: "8분", name: "최종 순위 발표 및 시상식", note: "우승 조 시상 및 단체 사진", active: false }
     ];
 
     // 2. 전역 앱 상태
     let soundEnabled = true;
     let appState = {
       title: "우리 반 화합 한마당 단합대회",
-      activeScheduleIdx: 0,
       schedule: JSON.parse(JSON.stringify(DEFAULT_SCHEDULE_1540)),
       teams: [],
       bodyWords: [...DEFAULT_BODY_WORDS],
       records: {
         body: {},     // teamId -> count
-        chosung: {},  // teamId -> totalWords
+        chosung: {},  // teamId -> totalWords (전원 완주한 초성 개수)
         picture: {},  // teamId -> count
         mission: {},  // teamId -> clearedCount
         nunchi: {}    // teamId -> { memberIdx: { time, diff } }
+      },
+      appliedPoints: {
+        body: {},     // teamId -> 부여된 점수
+        chosung: {},
+        picture: {},
+        mission: {},
+        nunchi: {}
       }
     };
 
@@ -1159,8 +1039,8 @@
     };
 
     let bodyState = { usedIndices: [], currentIdx: 0, history: [] };
-    let chosungState = { currentWord: "ㄱㅈ", runnerIdx: 0, currentSets: 0, history: [] };
-    let pictureState = { pool: [...DEFAULT_PICTURES], shuffledDeck: [], idx: 0, hideAnswer: true, showHint: true, history: [] };
+    let chosungState = { currentWord: "ㄱㅈ", runnerIdx: 0, history: [] };
+    let pictureState = { pool: [...DEFAULT_PICTURES], shuffledDeck: [], idx: 0, hideAnswer: true, hideHint: false, history: [] };
     let missionState = { cleared: 0, target: 4, currentMissionIdx: 0 };
     let nunchiState = { running: false, startTime: 0, elapsed: 0, rafId: null, currentMemberIdx: 0 };
 
@@ -1171,6 +1051,7 @@
         generateSampleRoster();
         createRandomTeams(true);
       } else {
+        document.getElementById("teamCountInput").value = appState.teams.length;
         renderAll();
       }
       initBodyGame();
@@ -1205,10 +1086,33 @@
         const saved = localStorage.getItem("class_festival_mc_v4");
         if (saved) {
           const parsed = JSON.parse(saved);
-          appState = { ...appState, ...parsed };
+          appState = {
+            ...appState,
+            ...parsed,
+            appliedPoints: {
+              body: {}, chosung: {}, picture: {}, mission: {}, nunchi: {},
+              ...(parsed.appliedPoints || {})
+            }
+          };
           document.getElementById("eventTitleInput").value = appState.title;
         }
       } catch (e) {}
+    }
+
+    let toastTimeout = null;
+    function showMcToast(msg, icon = "🏆") {
+      const box = document.getElementById("mcToastBanner");
+      const textEl = document.getElementById("mcToastText");
+      const iconEl = document.getElementById("mcToastIcon");
+      if (!box || !textEl) return;
+      iconEl.textContent = icon;
+      textEl.textContent = msg;
+      box.classList.remove("hidden");
+      box.classList.add("animate-pop-in");
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 3200);
     }
 
     function toggleSound() {
@@ -1290,39 +1194,36 @@
       });
     }
 
-    // 5. 공통 타이머 컨트롤 (1분 / 2분 / 3분 전환 지원)
-    function cycleGameDuration(gameKey) {
-      const t = timers[gameKey];
-      if (t.running) return;
-      const presets = [60, 120, 180];
-      const idx = presets.indexOf(t.duration);
-      const nextSec = presets[(idx + 1) % presets.length];
-      setGameDuration(gameKey, nextSec);
-      playBeep(620, 0.08);
-    }
-
+    // 5. 공통 타이머 컨트롤 (1분 / 2분 / 3분)
     function setGameDuration(gameKey, sec) {
       const t = timers[gameKey];
       if (t.running) clearInterval(t.interval);
       t.running = false;
       t.duration = sec;
       t.remaining = sec;
-      updateTimerUI(gameKey);
-
       const btn = document.getElementById(gameKey + "TimerBtn");
       if (btn) {
         btn.innerHTML = gameKey === "mission" ? "▶️ 미션 시작" : "▶️ 타이머 시작";
         btn.className = "btn-pop px-4 py-2 bg-emerald-600 hover:bg-emerald-500 font-black rounded-xl text-sm";
       }
+      updateTimerUI(gameKey);
 
-      const minLabel = (sec / 60) + "분";
-      document.querySelectorAll(`.dur-btn-${gameKey}`).forEach(btn => {
-        if (btn.textContent.trim() === minLabel) {
-          btn.className = `dur-btn-${gameKey} px-2.5 py-1 rounded text-xs font-bold bg-amber-500 text-slate-950`;
+      const minLabel = Math.floor(sec / 60) + "분";
+      document.querySelectorAll(`.dur-btn-${gameKey}`).forEach(b => {
+        if (b.textContent.trim() === minLabel) {
+          b.className = `dur-btn-${gameKey} px-2.5 py-1 rounded text-xs font-bold bg-amber-500 text-slate-950`;
         } else {
-          btn.className = `dur-btn-${gameKey} px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white`;
+          b.className = `dur-btn-${gameKey} px-2.5 py-1 rounded text-xs font-bold bg-slate-700 text-white`;
         }
       });
+    }
+
+    function cycleGameDuration(gameKey) {
+      const options = [60, 120, 180];
+      const cur = timers[gameKey].duration;
+      const next = options[(options.indexOf(cur) + 1) % options.length];
+      setGameDuration(gameKey, next);
+      playBeep(620, 0.08);
     }
 
     function toggleTimer(gameKey) {
@@ -1348,6 +1249,8 @@
             btn.innerHTML = "🔄 다시 시작";
             btn.classList.replace("bg-amber-600", "bg-emerald-600");
             playBeep(880, 0.6, "square");
+            // 타이머 종료 시 해당 종목 순위 점수 자동 반영!
+            applyRankPoints(gameKey, true);
           }
         }, 1000);
       }
@@ -1383,133 +1286,86 @@
       }
     }
 
-    // 6. 방과후 15:40 타임테이블 관리
+    // 6. 일정 및 규칙 (방과후 15:40 타임테이블)
     function renderSchedule() {
       const tbody = document.getElementById("scheduleTableBody");
-      tbody.innerHTML = appState.schedule.map((row, i) => {
-        const isActive = appState.activeScheduleIdx === i;
-        const rowBg = isActive
-          ? "bg-amber-500/15 border-l-4 border-l-amber-400"
-          : "hover:bg-slate-800/60";
-        const badgeHtml = isActive
-          ? `<span class="px-2 py-0.5 bg-amber-500 text-slate-950 font-black rounded-full text-[11px] whitespace-nowrap">진행 중</span>`
-          : `<span class="text-slate-500 font-bold text-xs">${i + 1}</span>`;
-        const durText = row.duration || "15분";
-
-        return `
-          <tr onclick="setActiveSchedule(${i})" class="cursor-pointer transition ${rowBg}">
-            <td class="p-2.5 text-center">${badgeHtml}</td>
-            <td class="p-2" onclick="event.stopPropagation()">
-              <input value="${row.time}" onchange="updateSchedule(${i}, 'time', this.value)"
-                class="w-full bg-slate-900/90 border border-slate-700/80 px-2 py-1.5 rounded-lg text-amber-300 font-mono-led font-bold text-xs md:text-sm text-center focus:border-amber-400 focus:outline-none"/>
-            </td>
-            <td class="p-2 text-center" onclick="event.stopPropagation()">
-              <input value="${durText}" onchange="updateSchedule(${i}, 'duration', this.value)"
-                class="w-14 bg-sky-950/70 border border-sky-500/30 px-1.5 py-1 rounded-full text-sky-300 font-bold text-xs text-center focus:outline-none"/>
-            </td>
-            <td class="p-2" onclick="event.stopPropagation()">
-              <input value="${row.name}" onchange="updateSchedule(${i}, 'name', this.value)"
-                class="w-full bg-slate-900/70 px-2.5 py-1.5 rounded-lg font-black text-white text-xs md:text-sm focus:border-amber-400 focus:outline-none"/>
-            </td>
-            <td class="p-2" onclick="event.stopPropagation()">
-              <input value="${row.note}" onchange="updateSchedule(${i}, 'note', this.value)"
-                class="w-full bg-slate-900/70 px-2.5 py-1.5 rounded-lg text-slate-300 text-xs focus:border-amber-400 focus:outline-none"/>
-            </td>
-            <td class="p-2 text-center" onclick="event.stopPropagation()">
-              <button onclick="deleteSchedule(${i})" class="text-rose-400 hover:text-rose-300 font-bold px-1.5 py-1">✕</button>
-            </td>
-          </tr>
-        `;
-      }).join("");
+      tbody.innerHTML = appState.schedule.map((row, i) => `
+        <tr onclick="setActiveSchedule(${i})" class="cursor-pointer transition ${row.active ? "bg-amber-500/20 border-l-4 border-amber-400" : "hover:bg-slate-800/60"}">
+          <td class="p-2 text-center">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-black ${row.active ? "bg-amber-400 text-slate-950" : "bg-slate-700 text-slate-400"}">
+              ${row.active ? "진행중" : "대기"}
+            </span>
+          </td>
+          <td class="p-2" onclick="event.stopPropagation()">
+            <input value="${row.time}" onchange="updateSchedule(${i}, 'time', this.value)" class="w-full bg-slate-900/80 px-2 py-1 rounded text-amber-300 font-bold text-xs font-mono-led"/>
+          </td>
+          <td class="p-2 text-center" onclick="event.stopPropagation()">
+            <input value="${row.dur || ''}" onchange="updateSchedule(${i}, 'dur', this.value)" class="w-12 text-center bg-slate-900/80 px-1 py-1 rounded text-sky-300 font-bold text-xs"/>
+          </td>
+          <td class="p-2" onclick="event.stopPropagation()">
+            <input value="${row.name}" onchange="updateSchedule(${i}, 'name', this.value)" class="w-full bg-slate-900/80 px-2 py-1 rounded font-bold text-white text-xs"/>
+          </td>
+          <td class="p-2" onclick="event.stopPropagation()">
+            <input value="${row.note}" onchange="updateSchedule(${i}, 'note', this.value)" class="w-full bg-slate-900/80 px-2 py-1 rounded text-slate-300 text-xs"/>
+          </td>
+          <td class="p-2 text-center" onclick="event.stopPropagation()">
+            <button onclick="deleteSchedule(${i})" class="text-rose-400 hover:text-rose-300 font-bold">✕</button>
+          </td>
+        </tr>
+      `).join("");
     }
-
     function setActiveSchedule(idx) {
-      appState.activeScheduleIdx = idx;
+      appState.schedule.forEach((r, i) => r.active = (i === idx));
       saveState();
       renderSchedule();
     }
-
-    function updateSchedule(idx, key, val) {
-      appState.schedule[idx][key] = val;
-      saveState();
-    }
-
+    function updateSchedule(idx, key, val) { appState.schedule[idx][key] = val; saveState(); }
     function addScheduleRow() {
-      const last = appState.schedule[appState.schedule.length - 1];
-      let nextTime = "17:30 ~ 17:40";
-      if (last && last.time.includes("~")) {
-        const endPart = last.time.split("~")[1].trim();
-        const [hh, mm] = endPart.split(":").map(Number);
-        if (!isNaN(hh) && !isNaN(mm)) {
-          const totalMin = hh * 60 + mm + 10;
-          const nh = String(Math.floor(totalMin / 60)).padStart(2, "0");
-          const nm = String(totalMin % 60).padStart(2, "0");
-          nextTime = `${endPart} ~ ${nh}:${nm}`;
-        }
-      }
-      appState.schedule.push({ time: nextTime, duration: "10분", name: "추가 프로그램", note: "비고 입력" });
+      appState.schedule.push({ time: "17:00 ~ 17:10", dur: "10분", name: "새 프로그램", note: "비고 입력", active: false });
       saveState();
       renderSchedule();
     }
-
-    function deleteSchedule(idx) {
-      appState.schedule.splice(idx, 1);
-      if (appState.activeScheduleIdx >= appState.schedule.length) {
-        appState.activeScheduleIdx = Math.max(0, appState.schedule.length - 1);
-      }
-      saveState();
-      renderSchedule();
-    }
-
+    function deleteSchedule(idx) { appState.schedule.splice(idx, 1); saveState(); renderSchedule(); }
     function restoreDefaultSchedule() {
       appState.schedule = JSON.parse(JSON.stringify(DEFAULT_SCHEDULE_1540));
-      appState.activeScheduleIdx = 0;
       saveState();
       renderSchedule();
-      playBeep(760, 0.15);
+      playBeep(700, 0.12);
     }
 
-    // 7. 랜덤 팀 뽑기 (남녀 성비 균등 배분 지원)
+    // 7. 랜덤 팀 뽑기 (남녀 성비 균등 배분 + 조 개수 직접 지정)
     function syncTeamCountFromPerTeam() {
       const total = parseInt(document.getElementById("totalStudents").value) || 25;
       const perTeam = Math.max(1, parseInt(document.getElementById("perTeamCount").value) || 5);
-      const teamCountEl = document.getElementById("teamCountInput");
-      if (teamCountEl) {
-        teamCountEl.value = Math.max(2, Math.ceil(total / perTeam));
-      }
+      const calcTeams = Math.max(2, Math.ceil(total / perTeam));
+      document.getElementById("teamCountInput").value = calcTeams;
     }
 
     function syncPerTeamFromTeamCount() {
       const total = parseInt(document.getElementById("totalStudents").value) || 25;
       const teamCount = Math.max(2, parseInt(document.getElementById("teamCountInput").value) || 5);
-      const perTeamEl = document.getElementById("perTeamCount");
-      if (perTeamEl) {
-        perTeamEl.value = Math.max(1, Math.ceil(total / teamCount));
-      }
+      const calcPerTeam = Math.max(1, Math.ceil(total / teamCount));
+      document.getElementById("perTeamCount").value = calcPerTeam;
     }
 
     function toggleRosterInputMode() {
       const mode = document.getElementById("rosterInputMode").value;
-      const singleBox = document.getElementById("singleRosterBox");
-      const splitBox = document.getElementById("splitRosterBox");
-      if (mode === "split") {
-        singleBox.classList.add("hidden");
-        splitBox.classList.remove("hidden");
-      } else {
-        singleBox.classList.remove("hidden");
-        splitBox.classList.add("hidden");
-      }
+      document.getElementById("singleRosterBox").classList.toggle("hidden", mode === "split");
+      document.getElementById("splitRosterBox").classList.toggle("hidden", mode !== "split");
     }
 
     function generateSampleRoster() {
       const total = parseInt(document.getElementById("totalStudents").value) || 25;
       const half = Math.ceil(total / 2);
-      const males = Array.from({ length: half }, (_, i) => `${i + 1}번 학생(남)`);
-      const females = Array.from({ length: total - half }, (_, i) => `${half + i + 1}번 학생(여)`);
+      const males = Array.from({ length: half }, (_, i) => `${i + 1}번 남학생`);
+      const females = Array.from({ length: total - half }, (_, i) => `${half + i + 1}번 여학생`);
 
-      document.getElementById("rosterInput").value = [...males, ...females].join("\n");
-      document.getElementById("maleRosterInput").value = males.map(s => s.replace("(남)", "")).join("\n");
-      document.getElementById("femaleRosterInput").value = females.map(s => s.replace("(여)", "")).join("\n");
+      document.getElementById("maleRosterInput").value = males.join("\n");
+      document.getElementById("femaleRosterInput").value = females.join("\n");
+      document.getElementById("rosterInput").value = [
+        ...males.map(n => `${n} 남`),
+        ...females.map(n => `${n} 여`)
+      ].join("\n");
     }
 
     function clearRoster() {
@@ -1519,32 +1375,17 @@
     }
 
     function shuffleArray(arr) {
-      for (let i = arr.length - 1; i > 0; i--) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [arr[i], arr[j]] = [arr[j], arr[i]];
+        [a[i], a[j]] = [a[j], a[i]];
       }
-      return arr;
-    }
-
-    function parseStudentEntry(rawStr) {
-      const cleaned = rawStr.trim();
-      const genderMatch = cleaned.match(/(?:^|[\s\t,(\[/])(남자|여자|남|여|M|F)(?:$|[\s\t,)\]/])/i);
-      let gender = "U";
-      let name = cleaned;
-
-      if (genderMatch) {
-        const token = genderMatch[1].toUpperCase();
-        if (token.startsWith("남") || token === "M") gender = "M";
-        else if (token.startsWith("여") || token === "F") gender = "F";
-        name = cleaned.replace(/[\s\t]*[\(\[\{]?\s*(남자|여자|남|여|M|F)\s*[\)\]\}]?$/i, "").trim();
-        if (!name) name = cleaned;
-      }
-      return { name, gender };
+      return a;
     }
 
     function createRandomTeams(silent = false) {
-      const mode = document.getElementById("rosterInputMode") ? document.getElementById("rosterInputMode").value : "single";
-      const desiredTeamCount = parseInt(document.getElementById("teamCountInput")?.value);
+      const mode = document.getElementById("rosterInputMode").value;
+      const desiredTeamCount = parseInt(document.getElementById("teamCountInput").value);
       const perTeam = parseInt(document.getElementById("perTeamCount").value) || 5;
 
       let males = [];
@@ -1552,18 +1393,27 @@
       let unknowns = [];
 
       if (mode === "split") {
-        const mRaw = document.getElementById("maleRosterInput").value.trim();
-        const fRaw = document.getElementById("femaleRosterInput").value.trim();
-        males = mRaw ? mRaw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean).map(name => ({ name, gender: "M" })) : [];
-        females = fRaw ? fRaw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean).map(name => ({ name, gender: "F" })) : [];
+        males = document.getElementById("maleRosterInput").value.split(/[\n,]+/).map(s => s.trim()).filter(Boolean)
+          .map(name => ({ name, gender: "M" }));
+        females = document.getElementById("femaleRosterInput").value.split(/[\n,]+/).map(s => s.trim()).filter(Boolean)
+          .map(name => ({ name, gender: "F" }));
       } else {
         const raw = document.getElementById("rosterInput").value.trim();
-        const entries = raw ? raw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean) : [];
-        entries.forEach(item => {
-          const parsed = parseStudentEntry(item);
-          if (parsed.gender === "M") males.push(parsed);
-          else if (parsed.gender === "F") females.push(parsed);
-          else unknowns.push(parsed);
+        let lines = raw ? raw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean) : [];
+        if (lines.length < 2) {
+          generateSampleRoster();
+          lines = document.getElementById("rosterInput").value.split("\n");
+        }
+        lines.forEach(entry => {
+          if (/(\s|[\(\[])(남|남자|남학생|M)([\)\]]?)$/i.test(entry)) {
+            const clean = entry.replace(/(\s|[\(\[])(남|남자|남학생|M)([\)\]]?)$/i, "").trim();
+            males.push({ name: clean || entry, gender: "M" });
+          } else if (/(\s|[\(\[])(여|여자|여학생|F)([\)\]]?)$/i.test(entry)) {
+            const clean = entry.replace(/(\s|[\(\[])(여|여자|여학생|F)([\)\]]?)$/i, "").trim();
+            females.push({ name: clean || entry, gender: "F" });
+          } else {
+            unknowns.push({ name: entry, gender: "U" });
+          }
         });
       }
 
@@ -1573,12 +1423,7 @@
         return createRandomTeams(silent);
       }
 
-      shuffleArray(males);
-      shuffleArray(females);
-      shuffleArray(unknowns);
-
-      // 조 개수 입력칸이 있으면 해당 조 개수를 우선 적용하고, 없으면 팀당 인원 기준으로 자동 계산
-      const teamCount = (desiredTeamCount && desiredTeamCount >= 2)
+      const teamCount = (!isNaN(desiredTeamCount) && desiredTeamCount >= 2)
         ? desiredTeamCount
         : Math.max(2, Math.ceil(totalCount / perTeam));
 
@@ -1586,41 +1431,40 @@
         id: `team_${i + 1}`,
         name: `${i + 1}조`,
         members: [],
-        memberGenders: [],
+        memberDetails: [],
         score: 0
       }));
 
+      // 남학생 먼저 셔플 후 1조~N조 순차 배정 -> 여학생 셔플 후 N조~1조 역순 배정 (인원수 & 성비 완벽 균등!)
+      const shuffledM = shuffleArray(males);
+      const shuffledF = shuffleArray(females);
+      const shuffledU = shuffleArray(unknowns);
+
       let cursor = 0;
-      males.forEach(st => {
-        const targetIdx = cursor % teamCount;
-        newTeams[targetIdx].members.push(st.name);
-        newTeams[targetIdx].memberGenders.push("M");
+      shuffledM.forEach(st => {
+        const tIdx = cursor % teamCount;
+        newTeams[tIdx].members.push(st.name);
+        newTeams[tIdx].memberDetails.push(st);
         cursor++;
       });
 
-      females.forEach(st => {
-        const targetIdx = cursor % teamCount;
-        newTeams[targetIdx].members.push(st.name);
-        newTeams[targetIdx].memberGenders.push("F");
+      shuffledF.forEach(st => {
+        const tIdx = (teamCount - 1 - (cursor % teamCount) + teamCount) % teamCount;
+        newTeams[tIdx].members.push(st.name);
+        newTeams[tIdx].memberDetails.push(st);
         cursor++;
       });
 
-      unknowns.forEach(st => {
-        const targetIdx = cursor % teamCount;
-        newTeams[targetIdx].members.push(st.name);
-        newTeams[targetIdx].memberGenders.push("U");
+      shuffledU.forEach(st => {
+        const tIdx = cursor % teamCount;
+        newTeams[tIdx].members.push(st.name);
+        newTeams[tIdx].memberDetails.push(st);
         cursor++;
-      });
-
-      newTeams.forEach(team => {
-        const paired = team.members.map((m, i) => ({ m, g: team.memberGenders[i] }));
-        shuffleArray(paired);
-        team.members = paired.map(p => p.m);
-        team.memberGenders = paired.map(p => p.g);
       });
 
       appState.teams = newTeams;
       appState.records = { body: {}, chosung: {}, picture: {}, mission: {}, nunchi: {} };
+      appState.appliedPoints = { body: {}, chosung: {}, picture: {}, mission: {}, nunchi: {} };
       saveState();
       renderAll();
       selectNunchiTeam();
@@ -1634,26 +1478,28 @@
       const container = document.getElementById("teamsContainer");
       document.getElementById("teamSummaryBadge").textContent = `${appState.teams.length}개 조`;
       container.innerHTML = appState.teams.map((team, idx) => {
-        const genders = team.memberGenders || [];
-        const mCount = genders.filter(g => g === "M").length;
-        const fCount = genders.filter(g => g === "F").length;
-        const hasGenderInfo = mCount > 0 || fCount > 0;
-        const genderBadge = hasGenderInfo
-          ? `<span class="px-2 py-0.5 bg-slate-800 border border-slate-700 text-[11px] font-bold rounded-full"><span class="text-sky-400">남 ${mCount}</span> · <span class="text-pink-400">여 ${fCount}</span></span>`
-          : `<span class="px-2.5 py-0.5 bg-slate-800 text-xs font-bold text-slate-300 rounded-full">${team.members.length}명</span>`;
+        const details = team.memberDetails || team.members.map(m => ({ name: m, gender: "U" }));
+        const mCnt = details.filter(d => d.gender === "M").length;
+        const fCnt = details.filter(d => d.gender === "F").length;
+        const ratioBadge = (mCnt > 0 || fCnt > 0)
+          ? `<span class="text-[11px] font-bold text-sky-300">남${mCnt}</span>·<span class="text-[11px] font-bold text-pink-300">여${fCnt}</span>`
+          : `${team.members.length}명`;
 
         return `
           <div class="bg-slate-900 border border-slate-700 rounded-2xl p-4 shadow">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3 gap-1">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
               <input value="${team.name}" onchange="renameTeam(${idx}, this.value)"
                 class="bg-transparent font-display text-xl text-amber-400 w-24 focus:outline-none focus:border-b focus:border-amber-400" />
-              ${genderBadge}
+              <span class="px-2.5 py-0.5 bg-slate-800 text-xs font-bold text-slate-300 rounded-full">${ratioBadge} (${team.members.length}명)</span>
             </div>
             <div class="flex flex-wrap gap-1.5">
-              ${team.members.map((m, mIdx) => {
-                const g = genders[mIdx];
-                const chipBorder = g === "M" ? "border-sky-500/40 text-sky-100" : (g === "F" ? "border-pink-500/40 text-pink-100" : "border-slate-700 text-slate-200");
-                return `<span class="px-2.5 py-1 bg-slate-800/90 border ${chipBorder} rounded-lg text-xs font-semibold">${m}</span>`;
+              ${details.map(d => {
+                const badgeColor = d.gender === "M"
+                  ? "border-sky-500/40 text-sky-200 bg-sky-950/40"
+                  : d.gender === "F"
+                    ? "border-pink-500/40 text-pink-200 bg-pink-950/40"
+                    : "border-slate-700 text-slate-200 bg-slate-800/90";
+                return `<span class="px-2.5 py-1 border ${badgeColor} rounded-lg text-xs font-semibold">${d.name}</span>`;
               }).join("")}
             </div>
           </div>
@@ -1672,9 +1518,11 @@
     function resetAllScores() {
       appState.teams.forEach(t => t.score = 0);
       appState.records = { body: {}, chosung: {}, picture: {}, mission: {}, nunchi: {} };
+      appState.appliedPoints = { body: {}, chosung: {}, picture: {}, mission: {}, nunchi: {} };
       saveState();
       renderAll();
       selectNunchiTeam();
+      showMcToast("모든 조의 점수와 기록이 초기화되었습니다.", "🧹");
     }
 
     // 8. 게임 1: 일심동체 몸으로 말해요 (힌트 없음)
@@ -1720,7 +1568,7 @@
         appState.records.body[teamId] = prevScore + 1;
         playBeep(880, 0.15);
       } else {
-        playBeep(330, 0.1);
+        playBeep(260, 0.2, "sawtooth");
       }
       document.getElementById("bodyCurrentScore").textContent = appState.records.body[teamId] || 0;
       saveState();
@@ -1752,13 +1600,13 @@
     function addCustomBodyWord() {
       const val = document.getElementById("customBodyWord").value.trim();
       if (!val) return;
-      appState.bodyWords.push({ word: val });
+      appState.bodyWords.push({ word: val, hint: "" });
       document.getElementById("customBodyWord").value = "";
       saveState();
       playBeep(700, 0.12);
     }
 
-    // 9. 게임 2: 릴레이 초성게임 (통과 및 실패 모두 즉시 다음 초성 출제)
+    // 9. 게임 2: 릴레이 초성게임 (팀원 전원 완주 시 1단어 성공 및 다음 초성 출제 / 중간 실패 시 같은 초성 1번부터 재도전)
     function initChosungGame() {
       selectChosungTeam();
       pickNewChosung();
@@ -1770,7 +1618,6 @@
       if (!team) return;
       document.getElementById("chosungTeamBadge").textContent = `${team.name} 릴레이`;
       chosungState.runnerIdx = 0;
-      chosungState.currentSets = appState.records.chosung[teamId] || 0;
       chosungState.history = [];
       updateChosungUI();
       resetTimer("chosung");
@@ -1796,8 +1643,10 @@
       const val = document.getElementById("customChosungInput").value.trim();
       if (!val) return;
       chosungState.currentWord = val;
+      chosungState.runnerIdx = 0;
       document.getElementById("chosungDisplay").textContent = val.split("").join(" ");
       document.getElementById("customChosungInput").value = "";
+      updateChosungUI();
     }
 
     function updateChosungUI() {
@@ -1835,16 +1684,14 @@
       chosungState.history.push({
         teamId,
         runnerIdx: chosungState.runnerIdx,
-        sets: chosungState.currentSets,
         totalWords: appState.records.chosung[teamId] || 0,
         word: chosungState.currentWord
       });
 
       chosungState.runnerIdx++;
 
-      // 팀원 전원이 통과해 1바퀴를 완주했을 때만 1단어 성공(+1) 및 다음 초성으로 전환!
+      // 팀원 전원이 모두 맞혔을 때만 1단어 성공으로 인정하고 다음 초성 출제!
       if (chosungState.runnerIdx >= team.members.length) {
-        chosungState.currentSets++;
         appState.records.chosung[teamId] = (appState.records.chosung[teamId] || 0) + 1;
         chosungState.runnerIdx = 0;
         playBeep(1046, 0.25);
@@ -1859,27 +1706,22 @@
 
     function chosungRunnerFail() {
       const teamId = document.getElementById("chosungTeamSelect").value;
-      const currentTotal = appState.records.chosung[teamId] || 0;
-
       chosungState.history.push({
         teamId,
         runnerIdx: chosungState.runnerIdx,
-        sets: chosungState.currentSets,
-        totalWords: currentTotal,
+        totalWords: appState.records.chosung[teamId] || 0,
         word: chosungState.currentWord
       });
 
-      // 중간 실패/중복 시 아직 완주하지 못한 바퀴이므로 점수는 그대로 두고, 같은 초성 그대로 1번 주자부터 재도전!
+      // 중간 실패 시 초성은 바꾸지 않고 1번 주자부터 같은 초성으로 처음부터 다시 도전!
       chosungState.runnerIdx = 0;
-
-      const disp = document.getElementById("chosungDisplay");
-      if (disp) {
-        disp.classList.remove("animate-pop-in");
-        void disp.offsetWidth;
-        disp.classList.add("animate-pop-in");
-      }
-
       playBeep(260, 0.25, "sawtooth");
+
+      const el = document.getElementById("chosungDisplay");
+      el.classList.remove("animate-pop-in");
+      void el.offsetWidth;
+      el.classList.add("animate-pop-in");
+
       updateChosungUI();
       saveState();
       renderAllRecordsLists();
@@ -1889,7 +1731,6 @@
       const last = chosungState.history.pop();
       if (!last) return;
       chosungState.runnerIdx = last.runnerIdx;
-      chosungState.currentSets = last.sets;
       chosungState.currentWord = last.word;
       appState.records.chosung[last.teamId] = last.totalWords;
       document.getElementById("chosungDisplay").textContent = last.word.split("").join(" ");
@@ -1920,10 +1761,10 @@
         reader.onload = (e) => {
           const cleanName = file.name.replace(/\.[^/.]+$/, "");
           pictureState.pool.push({
-            cat: "선생님 업로드 사진",
+            cat: "업로드 사진·로고",
             imgUrl: e.target.result,
             ans: cleanName,
-            hint: "선생님이 직접 추가한 특별 사진 문제입니다!"
+            hint: "선생님이 직접 추가한 특별 문제!"
           });
           document.getElementById("uploadedPhotoCount").textContent =
             pictureState.pool.filter(p => p.imgUrl).length;
@@ -1952,8 +1793,6 @@
       document.getElementById("pictureTeamBadge").textContent = `${team.name} 도전 중`;
       document.getElementById("pictureScore").textContent = appState.records.picture[teamId] || 0;
       pictureState.history = [];
-      pictureState.hideAnswer = true;
-      document.getElementById("togglePicAnsBtn").textContent = "👁️ MC 정답 확인";
       reshufflePictureDeck();
       resetTimer("picture");
     }
@@ -1966,30 +1805,27 @@
       document.getElementById("pictureIndexDisplay").textContent = `${(pictureState.idx % deck.length) + 1} / ${deck.length}`;
       document.getElementById("pictureCategoryBadge").textContent = `분야: ${item.cat}`;
 
+      const hintBox = document.getElementById("pictureHintBox");
+      if (pictureState.hideHint || !item.hint) {
+        hintBox.classList.add("hidden");
+      } else {
+        hintBox.classList.remove("hidden");
+        document.getElementById("pictureHintText").textContent = `💡 힌트: ${item.hint}`;
+      }
+
       const visualBox = document.getElementById("pictureVisualBox");
       visualBox.classList.remove("animate-pop-in");
       void visualBox.offsetWidth;
       visualBox.classList.add("animate-pop-in");
 
-      if (item.imgUrl) {
-        visualBox.innerHTML = `<img src="${item.imgUrl}" class="sb-img max-h-64 rounded-2xl shadow-lg object-contain border border-slate-700" />`;
-      } else if (item.svg) {
-        visualBox.innerHTML = item.svg;
+      if (item.svg) {
+        visualBox.innerHTML = `<div class="p-3 bg-slate-950/90 rounded-3xl border border-slate-700 shadow-xl">${item.svg}</div>`;
+      } else if (item.imgUrl) {
+        visualBox.innerHTML = `<img src="${item.imgUrl}" class="sb-img max-h-60 rounded-2xl shadow-lg object-contain border border-slate-700" />`;
       } else {
         visualBox.innerHTML = `<span class="sb-emoji text-7xl md:text-9xl drop-shadow-lg tracking-wider">${item.emoji}</span>`;
       }
 
-      // 힌트 표시/숨김 처리
-      const hintBox = document.getElementById("pictureHintBox");
-      const hintTextEl = document.getElementById("pictureHintText");
-      if (pictureState.showHint && item.hint) {
-        hintBox.classList.remove("hidden");
-        hintTextEl.textContent = `💡 힌트: ${item.hint}`;
-      } else {
-        hintBox.classList.add("hidden");
-      }
-
-      // 정답 표시/숨김 처리
       const ansEl = document.getElementById("pictureAnswerText");
       if (pictureState.hideAnswer) {
         ansEl.textContent = "정답: ●●●● (숨김 중)";
@@ -2001,21 +1837,18 @@
     }
 
     function togglePictureHintVisibility() {
-      pictureState.showHint = !pictureState.showHint;
+      pictureState.hideHint = !pictureState.hideHint;
       const btn = document.getElementById("togglePicHintBtn");
-      if (pictureState.showHint) {
-        btn.textContent = "💡 힌트 숨기기";
-        btn.className = "btn-pop text-xs px-3.5 py-2 bg-sky-700/80 hover:bg-sky-600 rounded-lg font-bold text-white border border-sky-500/40";
-      } else {
-        btn.textContent = "💡 힌트 표시하기";
-        btn.className = "btn-pop text-xs px-3.5 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg font-bold text-sky-300 border border-slate-600";
-      }
+      btn.textContent = pictureState.hideHint ? "💡 힌트 보이기" : "💡 힌트 숨기기";
+      btn.className = pictureState.hideHint
+        ? "btn-pop text-xs px-3.5 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg font-bold text-sky-300 border border-slate-600"
+        : "btn-pop text-xs px-3.5 py-2 bg-sky-700/80 hover:bg-sky-600 rounded-lg font-bold text-white border border-sky-500/40";
       renderPictureCard();
     }
 
     function togglePictureAnswerVisibility() {
       pictureState.hideAnswer = !pictureState.hideAnswer;
-      document.getElementById("togglePicAnsBtn").textContent = pictureState.hideAnswer ? "👁️ MC 정답 확인" : "🙈 정답 숨기기";
+      document.getElementById("togglePicAnsBtn").textContent = pictureState.hideAnswer ? "👁️ MC 정답 확인" : "🙈 정답 다시 숨기기";
       renderPictureCard();
     }
 
@@ -2073,7 +1906,7 @@
       if (subKey === "nunchi") selectNunchiTeam();
     }
 
-    // 11-A. 제한시간 협동 미션 (제자리 즉시 수행)
+    // 11-A. 제한시간 협동 미션 (대화 금지! 눈빛·몸짓만 허용)
     function resetMissionRound() {
       const teamId = document.getElementById("missionTeamSelect").value;
       const team = appState.teams.find(t => t.id === teamId);
@@ -2118,6 +1951,8 @@
         launchConfetti();
         document.getElementById("missionPromptText").textContent = `🎉 축하합니다! 목표 ${missionState.target}개 연속 미션 올클리어!`;
         updateMissionUI();
+        // 목표 미션 올클리어 시 자동 순위 반영
+        applyRankPoints("mission", true);
       } else {
         playBeep(880, 0.15);
         missionState.currentMissionIdx++;
@@ -2250,9 +2085,13 @@
         if (!appState.records.nunchi[teamId]) appState.records.nunchi[teamId] = {};
         appState.records.nunchi[teamId][curIdx] = { time: finalSec, diff };
 
+        // 다음 미도전 조원으로 자동 포커스 이동
         const nextIdx = team.members.findIndex((_, i) => appState.records.nunchi[teamId][i] === undefined);
         if (nextIdx !== -1) {
           nunchiState.currentMemberIdx = nextIdx;
+        } else {
+          // 현재 조의 모든 조원이 도전을 마쳤으면 조별 순위 자동 반영!
+          applyNunchiRankPoints(true);
         }
 
         saveState();
@@ -2305,7 +2144,7 @@
       return best;
     }
 
-    // 12. 순위 계산 및 점수 반영
+    // 12. 순위 계산 및 점수 반영 / 리셋
     function renderAllRecordsLists() {
       const configs = [
         { key: "body", elId: "bodyResultsList", unit: "개" },
@@ -2317,45 +2156,97 @@
       configs.forEach(cfg => {
         const el = document.getElementById(cfg.elId);
         if (!el) return;
+        const appliedMap = (appState.appliedPoints && appState.appliedPoints[cfg.key]) || {};
         el.innerHTML = appState.teams.map(t => {
           const val = appState.records[cfg.key][t.id] || 0;
+          const pts = appliedMap[t.id] || 0;
+          const ptsBadge = pts > 0 ? `<span class="ml-1 text-emerald-400">(+${pts}점)</span>` : "";
           return `<span class="px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-xl text-xs font-bold">
-            ${t.name}: <strong class="text-amber-400">${val}${cfg.unit}</strong>
+            ${t.name}: <strong class="text-amber-400">${val}${cfg.unit}</strong>${ptsBadge}
           </span>`;
         }).join("");
       });
 
       const nunchiEl = document.getElementById("nunchiResultsList");
       if (nunchiEl) {
+        const appliedMap = (appState.appliedPoints && appState.appliedPoints.nunchi) || {};
         nunchiEl.innerHTML = appState.teams.map(t => {
           const best = getTeamBestNunchi(t.id);
+          const pts = appliedMap[t.id] || 0;
+          const ptsBadge = pts > 0 ? `<span class="ml-1 text-emerald-400">(+${pts}점)</span>` : "";
           const txt = best ? `${best.memberName} (오차 ${best.diff.toFixed(2)}초)` : "미도전";
           return `<span class="px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-xl text-xs font-bold">
-            ${t.name} 최고: <strong class="text-sky-400">${txt}</strong>
+            ${t.name} 최고: <strong class="text-sky-400">${txt}</strong>${ptsBadge}
           </span>`;
         }).join("");
       }
     }
 
-    function applyRankPoints(gameKey) {
+    function resetAppliedPoints(gameKey) {
+      if (!appState.appliedPoints) {
+        appState.appliedPoints = { body: {}, chosung: {}, picture: {}, mission: {}, nunchi: {} };
+      }
+      const prevMap = appState.appliedPoints[gameKey] || {};
+      appState.teams.forEach(t => {
+        const deducted = prevMap[t.id] || 0;
+        t.score = Math.max(0, t.score - deducted);
+      });
+      appState.appliedPoints[gameKey] = {};
+      saveState();
+      renderAll();
+      playBeep(420, 0.15);
+      showMcToast("해당 종목에서 반영되었던 조별 점수가 리셋되었습니다.", "🔄");
+    }
+
+    function applyRankPoints(gameKey, isAuto = false) {
+      if (!appState.appliedPoints) {
+        appState.appliedPoints = { body: {}, chosung: {}, picture: {}, mission: {}, nunchi: {} };
+      }
+      // 중복 합산 방지를 위해 기존에 이 종목으로 부여된 점수 먼저 회수
+      const prevMap = appState.appliedPoints[gameKey] || {};
+      appState.teams.forEach(t => {
+        t.score = Math.max(0, t.score - (prevMap[t.id] || 0));
+      });
+      appState.appliedPoints[gameKey] = {};
+
       const scores = appState.teams.map(t => ({
         team: t,
         val: appState.records[gameKey][t.id] || 0
       })).sort((a, b) => b.val - a.val);
 
       const pointTable = [50, 40, 30, 20, 15, 10];
+      let hasAnyRecord = false;
       scores.forEach((item, idx) => {
         if (item.val > 0) {
-          item.team.score += (pointTable[idx] || 10);
+          hasAnyRecord = true;
+          const pts = pointTable[idx] || 10;
+          item.team.score += pts;
+          appState.appliedPoints[gameKey][item.team.id] = pts;
         }
       });
+
       saveState();
       renderAll();
-      playBeep(980, 0.3);
-      launchConfetti();
+      if (hasAnyRecord) {
+        if (!isAuto) {
+          playBeep(980, 0.3);
+          launchConfetti();
+        }
+        showMcToast(isAuto ? "⏰ 종료! 현재 기록 기준 순위 점수가 총점에 자동 반영되었습니다!" : "🏆 순위별 점수가 총점에 반영되었습니다!");
+      }
     }
 
-    function applyNunchiRankPoints() {
+    function applyNunchiRankPoints(isAuto = false) {
+      if (!appState.appliedPoints) {
+        appState.appliedPoints = { body: {}, chosung: {}, picture: {}, mission: {}, nunchi: {} };
+      }
+      // 중복 합산 방지를 위해 기존에 이 종목으로 부여된 점수 먼저 회수
+      const prevMap = appState.appliedPoints.nunchi || {};
+      appState.teams.forEach(t => {
+        t.score = Math.max(0, t.score - (prevMap[t.id] || 0));
+      });
+      appState.appliedPoints.nunchi = {};
+
       const valid = appState.teams
         .map(t => ({ team: t, best: getTeamBestNunchi(t.id) }))
         .filter(item => item.best !== null)
@@ -2364,12 +2255,18 @@
       if (valid.length === 0) return;
       const pointTable = [50, 40, 30, 20, 15, 10];
       valid.forEach((item, idx) => {
-        item.team.score += (pointTable[idx] || 10);
+        const pts = pointTable[idx] || 10;
+        item.team.score += pts;
+        appState.appliedPoints.nunchi[item.team.id] = pts;
       });
+
       saveState();
       renderAll();
-      playBeep(980, 0.3);
-      launchConfetti();
+      if (!isAuto) {
+        playBeep(980, 0.3);
+        launchConfetti();
+      }
+      showMcToast(isAuto ? "⏱️ 조원 전원 도전 완료! 최고 근접 기록 순위가 자동 반영되었습니다!" : "🏆 타이머 맞추기 순위 점수가 반영되었습니다!");
     }
 
     // 13. 최종 순위 시상대 & 폭죽
