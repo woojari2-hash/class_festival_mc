@@ -317,7 +317,7 @@
           </div>
           <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-700">
             <h3 class="font-bold text-purple-300">3. 스피드 퀴즈</h3>
-            <p class="text-sm text-slate-300 mt-1 leading-relaxed">글자가 지워진 브랜드·자동차·앱 심볼 로고 32종과 이모지 속담·영화·상식 퀴즈 40종(업로드 사진 포함)이 팀마다 무작위 순서로 출제됩니다. MC가 상황에 맞게 <strong>힌트 표시/숨기기</strong>를 조절할 수 있습니다.</p>
+            <p class="text-sm text-slate-300 mt-1 leading-relaxed">글자가 지워진 브랜드·자동차·앱 심볼 로고 40종과 이모지 속담·영화·음식·나라·상식 퀴즈 70종(업로드 사진 포함)이 팀마다 무작위 순서로 출제됩니다. MC가 상황에 맞게 <strong>힌트 표시/숨기기</strong>를 조절할 수 있습니다.</p>
           </div>
           <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-700">
             <h3 class="font-bold text-rose-300">4. 단합 미니게임 (협동 미션 & 타이머 10.00초 맞추기)</h3>
@@ -352,8 +352,10 @@
           </div>
           <div class="flex gap-2">
             <button onclick="generateSampleRoster()" class="flex-1 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg text-xs font-bold">🔢 1번~N번 (남녀 혼합) 채우기</button>
+            <button onclick="saveRosterData(true)" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-500 rounded-lg text-xs font-bold text-white shadow">💾 명렬표 저장</button>
             <button onclick="clearRoster()" class="px-3 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg text-xs font-bold">지우기</button>
           </div>
+          <div id="rosterSaveStatus" class="text-[11px] text-emerald-400 font-bold text-right -mt-2 hidden">✅ 브라우저에 저장됨</div>
           <div class="flex items-center justify-between bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-2">
             <span class="text-xs font-bold text-sky-300">⚖️ 남녀 성비 균등 배분 모드</span>
             <select id="rosterInputMode" onchange="toggleRosterInputMode()" class="bg-slate-800 border border-slate-600 rounded-lg px-2 py-1 text-xs font-bold text-white">
@@ -363,18 +365,18 @@
           </div>
           <div id="singleRosterBox">
             <label class="block text-xs text-slate-400 mb-1">학생 명렬표 (예: 홍길동 남, 김영희 여 / 엑셀 복사 붙여넣기)</label>
-            <textarea id="rosterInput" rows="8" placeholder="여기에 엑셀이나 한글 명렬표를 복사해서 붙여넣으세요...&#10;예시)&#10;김민준 남&#10;이서연 여"
+            <textarea id="rosterInput" rows="8" oninput="saveRosterData(false)" placeholder="여기에 엑셀이나 한글 명렬표를 복사해서 붙여넣으세요...&#10;예시)&#10;김민준 남&#10;이서연 여"
               class="w-full bg-slate-900 border border-slate-600 rounded-xl p-3 text-sm text-white focus:border-amber-400 focus:outline-none"></textarea>
           </div>
           <div id="splitRosterBox" class="hidden grid grid-cols-2 gap-2">
             <div>
               <label class="block text-xs font-bold text-sky-400 mb-1">👦 남학생 명단</label>
-              <textarea id="maleRosterInput" rows="8" placeholder="남학생 이름 입력&#10;(엔터/쉼표 구분)"
+              <textarea id="maleRosterInput" rows="8" oninput="saveRosterData(false)" placeholder="남학생 이름 입력&#10;(엔터/쉼표 구분)"
                 class="w-full bg-slate-900 border border-sky-500/40 rounded-xl p-2.5 text-sm text-white focus:border-sky-400 focus:outline-none"></textarea>
             </div>
             <div>
               <label class="block text-xs font-bold text-pink-400 mb-1">👧 여학생 명단</label>
-              <textarea id="femaleRosterInput" rows="8" placeholder="여학생 이름 입력&#10;(엔터/쉼표 구분)"
+              <textarea id="femaleRosterInput" rows="8" oninput="saveRosterData(false)" placeholder="여학생 이름 입력&#10;(엔터/쉼표 구분)"
                 class="w-full bg-slate-900 border border-pink-500/40 rounded-xl p-2.5 text-sm text-white focus:border-pink-400 focus:outline-none"></textarea>
             </div>
           </div>
@@ -392,6 +394,21 @@
             <button onclick="resetAllScores()" class="px-3 py-1.5 bg-rose-600/80 hover:bg-rose-600 rounded-lg text-xs font-bold">전체 점수 초기화</button>
           </div>
           <div id="teamsContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+
+          <!-- 종목별 진행 순서표 (균등 교대 / 완전 랜덤) -->
+          <div class="mt-6 pt-5 border-t border-slate-700/80">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-display text-xl text-sky-400">🎲 종목별 진행 순서표 (앞/뒤 순서 유불리 해소)</h3>
+                <p class="text-xs text-slate-400">균등 배정은 모든 조가 앞·중간·뒤 순서를 골고루 맡도록 자동 배치합니다.</p>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="generateFairOrders(false)" class="btn-pop px-3 py-1.5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold rounded-lg text-xs">⚖️ 균등 순서 배정</button>
+                <button onclick="generateRandomOrders(false)" class="btn-pop px-3 py-1.5 bg-purple-500 hover:bg-purple-400 text-white font-bold rounded-lg text-xs">🔀 완전 랜덤 배정</button>
+              </div>
+            </div>
+            <div id="gameOrdersTable" class="space-y-2"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -419,6 +436,8 @@
         </div>
       </div>
 
+      <!-- 진행 순서 안내 바 -->
+      <div id="orderBar-body" class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/70 border border-slate-700/80 rounded-xl px-3.5 py-2 text-xs"></div>
       <!-- 전광판 가능 플레이 영역 -->
       <div id="stage-body" class="bg-slate-800 border-2 border-slate-700 rounded-3xl p-6 shadow-2xl transition-all">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
@@ -433,6 +452,8 @@
               <span id="bodyTimerDisplay" class="sb-timer-text text-2xl font-black text-amber-400 font-mono-led">02:00</span>
             </div>
             <button onclick="toggleTimer('body')" id="bodyTimerBtn" class="btn-pop px-4 py-2 bg-emerald-600 hover:bg-emerald-500 font-black rounded-xl text-sm">▶️ 타이머 시작</button>
+            <button onclick="manualSaveStage('body')" class="btn-pop px-3.5 py-2 bg-sky-600 hover:bg-sky-500 text-white font-black rounded-xl text-sm shadow" title="현재 기록 즉시 저장">💾 저장</button>
+            <button onclick="advanceNextOrderTeam('body')" class="btn-pop px-3.5 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-sm shadow" title="진행 순서상 다음 조로 바로 이동">다음 조 →</button>
             <button onclick="toggleScoreboard('stage-body', this)" class="btn-pop px-4 py-2 bg-indigo-600 hover:bg-indigo-500 font-black rounded-xl text-sm shadow">🖥️ 전광판 모드</button>
           </div>
         </div>
@@ -506,6 +527,8 @@
         </div>
       </div>
 
+      <!-- 진행 순서 안내 바 -->
+      <div id="orderBar-chosung" class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/70 border border-slate-700/80 rounded-xl px-3.5 py-2 text-xs"></div>
       <!-- 전광판 가능 플레이 영역 -->
       <div id="stage-chosung" class="bg-slate-800 border-2 border-slate-700 rounded-3xl p-6 shadow-2xl transition-all">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
@@ -520,6 +543,8 @@
               <span id="chosungTimerDisplay" class="sb-timer-text text-2xl font-black text-emerald-400 font-mono-led">02:00</span>
             </div>
             <button onclick="toggleTimer('chosung')" id="chosungTimerBtn" class="btn-pop px-4 py-2 bg-emerald-600 hover:bg-emerald-500 font-black rounded-xl text-sm">▶️ 타이머 시작</button>
+            <button onclick="manualSaveStage('chosung')" class="btn-pop px-3.5 py-2 bg-sky-600 hover:bg-sky-500 text-white font-black rounded-xl text-sm shadow" title="현재 기록 즉시 저장">💾 저장</button>
+            <button onclick="advanceNextOrderTeam('chosung')" class="btn-pop px-3.5 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-sm shadow" title="진행 순서상 다음 조로 바로 이동">다음 조 →</button>
             <button onclick="toggleScoreboard('stage-chosung', this)" class="btn-pop px-4 py-2 bg-indigo-600 hover:bg-indigo-500 font-black rounded-xl text-sm shadow">🖥️ 전광판 모드</button>
           </div>
         </div>
@@ -594,13 +619,15 @@
         </div>
       </div>
 
+      <!-- 진행 순서 안내 바 -->
+      <div id="orderBar-picture" class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/70 border border-slate-700/80 rounded-xl px-3.5 py-2 text-xs"></div>
       <!-- 전광판 가능 플레이 영역 -->
       <div id="stage-picture" class="bg-slate-800 border-2 border-slate-700 rounded-3xl p-6 shadow-2xl transition-all">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div class="flex items-center gap-3">
             <span id="pictureTeamBadge" class="px-4 py-1.5 bg-purple-500 text-white font-black rounded-full text-lg">1조 도전 중</span>
             <span class="text-lg font-bold text-amber-300">정답: <strong id="pictureScore" class="text-2xl">0</strong>개</span>
-            <span class="text-xs text-slate-400">(<span id="pictureIndexDisplay">1 / 72</span>번 문제)</span>
+            <span class="text-xs text-slate-400">(<span id="pictureIndexDisplay">1 / 110</span>번 문제)</span>
           </div>
 
           <div class="flex items-center gap-3">
@@ -609,6 +636,8 @@
               <span id="pictureTimerDisplay" class="sb-timer-text text-2xl font-black text-purple-400 font-mono-led">02:00</span>
             </div>
             <button onclick="toggleTimer('picture')" id="pictureTimerBtn" class="btn-pop px-4 py-2 bg-emerald-600 hover:bg-emerald-500 font-black rounded-xl text-sm">▶️ 타이머 시작</button>
+            <button onclick="manualSaveStage('picture')" class="btn-pop px-3.5 py-2 bg-sky-600 hover:bg-sky-500 text-white font-black rounded-xl text-sm shadow" title="현재 기록 즉시 저장">💾 저장</button>
+            <button onclick="advanceNextOrderTeam('picture')" class="btn-pop px-3.5 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-sm shadow" title="진행 순서상 다음 조로 바로 이동">다음 조 →</button>
             <button onclick="toggleScoreboard('stage-picture', this)" class="btn-pop px-4 py-2 bg-indigo-600 hover:bg-indigo-500 font-black rounded-xl text-sm shadow">🖥️ 전광판 모드</button>
           </div>
         </div>
@@ -703,6 +732,7 @@
           <span class="text-xs font-bold text-amber-300">🔥 팀원 전원이 호흡을 맞춰 제한시간 내 연속 미션 클리어!</span>
         </div>
 
+        <div id="orderBar-mission" class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/70 border border-slate-700/80 rounded-xl px-3.5 py-2 text-xs"></div>
         <div id="stage-mission" class="bg-slate-800 border-2 border-slate-700 rounded-3xl p-6 shadow-2xl transition-all">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div class="flex items-center gap-3">
@@ -715,7 +745,9 @@
                 <span id="missionTimerDisplay" class="sb-timer-text text-2xl font-black text-amber-400 font-mono-led">01:00</span>
               </div>
               <button onclick="toggleTimer('mission')" id="missionTimerBtn" class="btn-pop px-4 py-2 bg-emerald-600 hover:bg-emerald-500 font-black rounded-xl text-sm">▶️ 미션 시작</button>
-              <button onclick="toggleScoreboard('stage-mission', this)" class="btn-pop px-4 py-2 bg-indigo-600 hover:bg-indigo-500 font-black rounded-xl text-sm shadow">🖥️ 전광판 모드</button>
+              <button onclick="manualSaveStage('mission')" class="btn-pop px-3.5 py-2 bg-sky-600 hover:bg-sky-500 text-white font-black rounded-xl text-sm shadow" title="현재 기록 즉시 저장">💾 저장</button>
+            <button onclick="advanceNextOrderTeam('mission')" class="btn-pop px-3.5 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-sm shadow" title="진행 순서상 다음 조로 바로 이동">다음 조 →</button>
+            <button onclick="toggleScoreboard('stage-mission', this)" class="btn-pop px-4 py-2 bg-indigo-600 hover:bg-indigo-500 font-black rounded-xl text-sm shadow">🖥️ 전광판 모드</button>
             </div>
           </div>
 
@@ -776,6 +808,7 @@
           <button onclick="resetNunchiTeamRecords()" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 rounded-lg text-xs font-bold">현재 조 기록 초기화</button>
         </div>
 
+        <div id="orderBar-nunchi" class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/70 border border-slate-700/80 rounded-xl px-3.5 py-2 text-xs"></div>
         <div id="stage-nunchi" class="bg-slate-800 border-2 border-slate-700 rounded-3xl p-6 shadow-2xl transition-all">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div class="flex items-center gap-3">
@@ -784,7 +817,9 @@
             </div>
             <div class="flex items-center gap-2">
               <button onclick="resetNunchiClock()" class="btn-pop px-3.5 py-2 bg-slate-700 hover:bg-slate-600 text-white font-bold rounded-xl text-sm border border-slate-600">🔄 타이머 리셋</button>
-              <button onclick="toggleScoreboard('stage-nunchi', this)" class="btn-pop px-4 py-2 bg-indigo-600 hover:bg-indigo-500 font-black rounded-xl text-sm shadow">🖥️ 전광판 모드</button>
+              <button onclick="manualSaveStage('nunchi')" class="btn-pop px-3.5 py-2 bg-sky-600 hover:bg-sky-500 text-white font-black rounded-xl text-sm shadow" title="현재 기록 즉시 저장">💾 저장</button>
+            <button onclick="advanceNextOrderTeam('nunchi')" class="btn-pop px-3.5 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-sm shadow" title="진행 순서상 다음 조로 바로 이동">다음 조 →</button>
+            <button onclick="toggleScoreboard('stage-nunchi', this)" class="btn-pop px-4 py-2 bg-indigo-600 hover:bg-indigo-500 font-black rounded-xl text-sm shadow">🖥️ 전광판 모드</button>
             </div>
           </div>
 
@@ -856,7 +891,7 @@
   </main>
 
   <!-- 화면 하단 알림 토스트 -->
-  <div id="mcToastBanner" class="fixed bottom-6 right-6 z-50 hidden px-5 py-3.5 bg-slate-900/95 border-2 border-amber-400 text-white rounded-2xl shadow-2xl font-bold text-sm flex items-center gap-2.5">
+  <div id="mcToastBanner" class="fixed bottom-6 right-6 z-[10000] hidden px-5 py-3.5 bg-slate-900/95 border-2 border-amber-400 text-white rounded-2xl shadow-2xl font-bold text-sm flex items-center gap-2.5">
     <span id="mcToastIcon" class="text-xl">🏆</span>
     <span id="mcToastText">순위가 총점에 자동 반영되었습니다!</span>
   </div>
@@ -897,7 +932,7 @@
       "ㅎㅂㄱ","ㅇㅈㅂ","ㅈㅅㄱ","ㅁㄹㅈ","ㅂㅈㄱ","ㄱㅁㅅ","ㅅㅈㄱ","ㄷㄱㅈ","ㅇㅅㄱ","ㅊㅁㅈ"
     ];
 
-    // 글자가 지워진 심볼 로고 32종 + 이모지 퀴즈 40종 = 총 72종
+    // 글자가 지워진 심볼 로고 40종 + 이모지 퀴즈 70종 = 총 110종
     const BRAND_LOGOS_SVG = [
       { cat: "스포츠 브랜드 로고", ans: "나이키 (NIKE)", hint: "승리의 여신 날개에서 유래한 'Just Do It' 브랜드", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#111"/><path d="M52 74 C44 82 54 94 74 87 L162 49 C165 47 163 45 159 47 L76 74 C63 78 55 72 62 56 C57 62 54 69 52 74 Z" fill="#fff"/></svg>` },
       { cat: "스포츠 브랜드 로고", ans: "아디다스 (adidas)", hint: "산 모양을 형상화한 3선 트레이드마크 브랜드", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#0f172a"/><g fill="#fff"><polygon points="48,96 68,96 58,78 38,78"/><polygon points="78,96 98,96 78,60 58,60"/><polygon points="108,96 128,96 98,42 78,42"/></g></svg>` },
@@ -930,55 +965,93 @@
       { cat: "SNS·영상 로고", ans: "틱톡 (TikTok)", hint: "검은 배경에 민트색·핑크색이 겹친 음표 모양 숏폼 앱", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#09090b"/><path d="M108 26 V74 A16 16 0 1 1 92 58" fill="none" stroke="#22d3ee" stroke-width="8" stroke-linecap="round"/><path d="M112 30 V78 A16 16 0 1 1 96 62" fill="none" stroke="#f43f5e" stroke-width="8" stroke-linecap="round"/><path d="M110 28 V76 A16 16 0 1 1 94 60" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M110 28 Q122 44 136 44" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>` },
       { cat: "편의점·유통 로고", ans: "GS25", hint: "하늘색과 주황색이 어우러진 대한민국 대표 편의점", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#0284c7"/><text x="100" y="76" text-anchor="middle" fill="#fff" font-size="48" font-weight="900" font-family="sans-serif">GS<tspan fill="#fb923c">25</tspan></text></svg>` },
       { cat: "배달·앱 로고", ans: "배달의민족", hint: "민트색 바탕에 웃는 헬멧 얼굴 아이콘의 배달 앱", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#2ac1bc"/><path d="M68 62 A32 32 0 0 1 132 62 Z" fill="#fff"/><path d="M62 62 H138" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/><circle cx="88" cy="74" r="4" fill="#0f172a"/><circle cx="112" cy="74" r="4" fill="#0f172a"/><path d="M90 84 Q100 92 110 84" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/></svg>` },
-      { cat: "스포츠·의류 로고", ans: "노스페이스 (The North Face)", hint: "미국 요세미티 국립공원의 하프돔 암벽을 형상화한 3줄 곡선", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#111827"/><path d="M66 90 A52 52 0 0 1 118 38 V90" fill="none" stroke="#ef4444" stroke-width="7"/><path d="M80 90 A38 38 0 0 1 118 52 V90" fill="none" stroke="#ef4444" stroke-width="7"/><path d="M94 90 A24 24 0 0 1 118 66 V90" fill="none" stroke="#ef4444" stroke-width="7"/></svg>` }
+      { cat: "스포츠·의류 로고", ans: "노스페이스 (The North Face)", hint: "미국 요세미티 국립공원의 하프돔 암벽을 형상화한 3줄 곡선", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#111827"/><path d="M66 90 A52 52 0 0 1 118 38 V90" fill="none" stroke="#ef4444" stroke-width="7"/><path d="M80 90 A38 38 0 0 1 118 52 V90" fill="none" stroke="#ef4444" stroke-width="7"/><path d="M94 90 A24 24 0 0 1 118 66 V90" fill="none" stroke="#ef4444" stroke-width="7"/></svg>` },
+      { cat: "스포츠 브랜드 로고", ans: "푸마 (PUMA)", hint: "뛰어오르는 퓨마(야생 고양이) 실루엣의 독일 스포츠 브랜드", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#111827"/><path d="M52 78 Q72 62 96 58 Q116 42 138 30 Q148 26 144 38 Q128 50 112 64 Q122 72 134 78 Q118 78 104 68 Q84 72 64 84 Z" fill="#fff"/></svg>` },
+      { cat: "외식·패스트푸드", ans: "버거킹 (Burger King)", hint: "위아래 주황색 햄버거 번(빵) 사이에 이름이 들어가는 버거 브랜드", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#fff7ed"/><path d="M62 46 Q100 18 138 46 Z" fill="#f97316"/><rect x="64" y="54" width="72" height="14" rx="7" fill="#dc2626"/><path d="M62 76 Q100 100 138 76 Z" fill="#f97316"/></svg>` },
+      { cat: "쇼핑·유통 로고", ans: "아마존 (Amazon)", hint: "A에서 Z까지 모든 것을 판다는 뜻의 노란 스마일 화살표 로고", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#0f172a"/><path d="M46 58 Q100 96 148 64" fill="none" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/><polygon points="142,56 158,61 148,74" fill="#f59e0b"/></svg>` },
+      { cat: "SNS·메신저 로고", ans: "엑스 (구 트위터)", hint: "파란 새 로고에서 바뀐 검은 배경의 대문자 X 모양 SNS", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#000"/><path d="M64 26 L84 26 L136 94 L116 94 Z" fill="none" stroke="#fff" stroke-width="6"/><line x1="136" y1="26" x2="64" y2="94" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg>` },
+      { cat: "SNS·앱 로고", ans: "스냅챗 (Snapchat)", hint: "노란 바탕에 흰색 유령 실루엣 아이콘의 메신저 앱", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#fffc00"/><path d="M100 24 C78 24 72 42 72 56 C66 56 62 60 66 64 C70 68 62 76 54 80 C62 84 68 86 72 90 C84 86 92 94 100 94 C108 94 116 86 128 90 C132 86 138 84 146 80 C138 76 130 68 134 64 C138 60 134 56 128 56 C128 42 122 24 100 24 Z" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round"/></svg>` },
+      { cat: "가전·전자 로고", ans: "삼성 (SAMSUNG)", hint: "파란색 기울어진 타원형 엠블럼의 대한민국 대표 전자기업", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#0f172a"/><g transform="rotate(-10 100 60)"><ellipse cx="100" cy="60" rx="68" ry="30" fill="#1428a0"/></g></svg>` },
+      { cat: "게임·콘솔 로고", ans: "로블록스 (Roblox)", hint: "기울어진 사각형 도넛 모양의 메타버스 게임 플랫폼", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#0f172a"/><g transform="rotate(14 100 60)"><rect x="64" y="24" width="72" height="72" rx="10" fill="#fff"/><rect x="88" y="48" width="24" height="24" rx="4" fill="#0f172a"/></g></svg>` },
+      { cat: "자동차 로고", ans: "기아 (KIA)", hint: "끊김 없이 하나로 이어진 직선·대각선 모양의 국산차 신로고", svg: `<svg viewBox="0 0 200 120" class="w-56 h-36"><rect width="200" height="120" rx="20" fill="#0f172a"/><path d="M36 82 V38 L78 60 L36 82 M96 38 V82 M122 82 L144 38 L166 82" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/></svg>` }
     ];
 
     const HARD_EMOJI_QUIZ = [
       { cat: "속담·사자성어", emoji: "🙈🙉🙊", ans: "눈 가리고 아웅", hint: "얕은 수로 남을 속이려 한다는 뜻의 속담" },
       { cat: "속담·사자성어", emoji: "🐸🕳️🌊", ans: "우물 안 개구리", hint: "넓은 세상을 알지 못하고 자기만 잘난 줄 아는 사람" },
-      { cat: "속담·사자성어", emoji: "🥚💥🪨", ans: "계란으로 바위 치기", hint: "약한 힘으로 강한 상대에게 덤벼드는 무모한 짓" },
+      { cat: "속담·사자성어", emoji: "🥚💥⛰️", ans: "계란으로 바위 치기", hint: "약한 힘으로 강한 상대에게 덤벼드는 무모한 짓" },
       { cat: "속담·사자성어", emoji: "🐄👂📖", ans: "소 귀에 경 읽기", hint: "아무리 가르치고 일러주어도 알아듣지 못함" },
       { cat: "속담·사자성어", emoji: "🖼️🍰🤤", ans: "그림의 떡", hint: "아무리 마음에 들어도 이용할 수 없거나 차지할 수 없는 것" },
       { cat: "속담·사자성어", emoji: "🐒🌳⬇️", ans: "원숭이도 나무에서 떨어진다", hint: "아무리 익숙하고 잘하는 사람도 실수할 때가 있다" },
       { cat: "속담·사자성어", emoji: "🐋⚔️🦐", ans: "고래 싸움에 새우 등 터진다", hint: "강한 자들끼리 싸우는 통에 약한 자가 피해를 입음" },
-      { cat: "속담·사자성어", emoji: "🤏🪙⛰️", ans: "티끌 모아 태산", hint: "작은 것이라도 모이고 모이면 큰 덩어리가 된다" },
+      { cat: "속담·사자성어", emoji: "✨💰⛰️", ans: "티끌 모아 태산", hint: "작은 것이라도 모이고 모이면 큰 덩어리가 된다" },
       { cat: "속담·사자성어", emoji: "🔥💨💨", ans: "아니 땐 굴뚝에 연기 날까", hint: "원인이 없으면 결과가 있을 수 없다는 속담" },
       { cat: "속담·사자성어", emoji: "🐄🏠🔨", ans: "소 잃고 외양간 고친다", hint: "일이 이미 잘못된 뒤에는 손을 써도 소용없다" },
-      { cat: "속담·사자성어", emoji: "1️⃣🪨2️⃣🐦", ans: "일석이조 (꿩 먹고 알 먹고)", hint: "돌 한 개를 던져 새 두 마리를 잡는다는 사자성어" },
+      { cat: "속담·사자성어", emoji: "1️⃣⛰️2️⃣🐦", ans: "일석이조 (꿩 먹고 알 먹고)", hint: "돌 한 개를 던져 새 두 마리를 잡는다는 사자성어" },
       { cat: "속담·사자성어", emoji: "🦊🐯👑", ans: "호가호위", hint: "남의 권세를 빌려 위세를 부린다는 사자성어" },
       { cat: "속담·사자성어", emoji: "💡⬇️🌑", ans: "등잔 밑이 어둡다", hint: "가까이 있는 것을 오히려 잘 알지 못한다" },
       { cat: "속담·사자성어", emoji: "7️⃣⬇️8️⃣⬆️", ans: "칠전팔기", hint: "일곱 번 넘어져도 여덟 번 일어난다는 불굴의 의지" },
-      { cat: "속담·사자성어", emoji: "💧➡️🪨", ans: "수적천석", hint: "작은 물방울이 모여 바위를 뚫는다는 사자성어" },
+      { cat: "속담·사자성어", emoji: "💧➡️⛰️", ans: "수적천석", hint: "작은 물방울이 모여 바위를 뚫는다는 사자성어" },
       { cat: "영화·애니 제목", emoji: "❄️👸⛄🏰", ans: "겨울왕국", hint: "엘사와 안나 자매, 눈사람 올라프가 등장하는 디즈니 영화" },
       { cat: "영화·애니 제목", emoji: "🕷️🧑🕸️🏙️", ans: "스파이더맨", hint: "거미줄을 쏘며 뉴욕 빌딩 숲을 날아다니는 마블 히어로" },
       { cat: "영화·애니 제목", emoji: "🦖🌴🚁🏝️", ans: "쥬라기 공원", hint: "유전자 복제로 되살아난 공룡들의 테마파크 영화" },
       { cat: "영화·애니 제목", emoji: "🎈🏠👴👦", ans: "업 (UP)", hint: "수천 개의 풍선을 집에 매달아 남아메리카로 떠나는 애니" },
       { cat: "영화·애니 제목", emoji: "🧠😭😡🤢😨", ans: "인사이드 아웃", hint: "머릿속 감정 컨트롤 본부의 기쁨이·슬픔이 이야기" },
-      { cat: "영화·애니 제목", emoji: "🚢 iceberg 🎻💑", ans: "타이타닉", hint: "거대 유람선 침몰 실화를 다룬 잭과 로즈의 로맨스 영화" },
+      { cat: "영화·애니 제목", emoji: "🚢🧊🎻💑", ans: "타이타닉", hint: "거대 유람선 침몰 실화를 다룬 잭과 로즈의 로맨스 영화" },
       { cat: "영화·애니 제목", emoji: "🧙‍♂️⚡🦉🚂", ans: "해리 포터", hint: "호그와트 마법학교에 입학한 이마에 번개 흉터 소년" },
       { cat: "영화·애니 제목", emoji: "🧟‍♂️🚄🇰🇷", ans: "부산행", hint: "좀비 바이러스가 퍼진 대한민국 KTX 열차 안 사투" },
       { cat: "영화·애니 제목", emoji: "🦁👑🐗🐒", ans: "라이온 킹", hint: "아프리카 초원의 어린 사자 심바가 왕이 되는 이야기" },
       { cat: "영화·애니 제목", emoji: "👻🐷♨️👧", ans: "센과 치히로의 행방불명", hint: "돼지로 변한 부모님을 구하기 위해 온천장에서 일하는 소녀" },
       { cat: "상식·사물 퀴즈", emoji: "🧭", ans: "나침반", hint: "자석 바늘로 동서남북 방위를 알려주는 기구" },
-      { cat: "상식·사물 퀴즈", emoji: "🪃", ans: "부메랑", hint: "던지면 곡선을 그리며 다시 돌아오는 사냥 도구" },
+      { cat: "상식·사물 퀴즈", emoji: "↩️💨", ans: "부메랑", hint: "던지면 곡선을 그리며 다시 돌아오는 사냥 도구" },
       { cat: "상식·사물 퀴즈", emoji: "🥌", ans: "컬링", hint: "빙판 위에서 스톤을 미끄러뜨려 하우스 안에 넣는 경기" },
       { cat: "상식·사물 퀴즈", emoji: "🗿", ans: "모아이 석상", hint: "칠레 이스터섬에 줄지어 서 있는 거대한 얼굴 돌조각" },
-      { cat: "상식·사물 퀴즈", emoji: "🪗", ans: "아코디언", hint: "주름상자를 양손으로 늘였다 줄였다 하며 연주하는 악기" },
+      { cat: "상식·사물 퀴즈", emoji: "🎺", ans: "트럼펫", hint: "입으로 불고 3개의 밸브를 눌러 화려한 소리를 내는 금관악기" },
       { cat: "상식·사물 퀴즈", emoji: "🧬", ans: "DNA (이중나선)", hint: "생물의 유전 정보를 담고 있는 이중나선 구조 물질" },
-      { cat: "상식·사물 퀴즈", emoji: "🪐", ans: "토성", hint: "아름다운 얼음과 암석 고리를 가진 태양계 여섯 번째 행성" },
-      { cat: "상식·사물 퀴즈", emoji: "🩺", ans: "청진기", hint: "의사가 환자의 심장 소리와 호흡음을 듣는 기구" },
-      { cat: "상식·사물 퀴즈", emoji: "🦩", ans: "플라밍고 (홍학)", hint: "한 다리로 서서 잠을 자는 분홍빛 긴 다리 새" },
-      { cat: "상식·사물 퀴즈", emoji: "🦦", ans: "수달 (해달)", hint: "물 위에 누워 배 위에 돌을 올리고 조개를 까먹는 동물" },
-      { cat: "상식·사물 퀴즈", emoji: "🦥", ans: "나무늘보", hint: "세상에서 가장 느리게 움직이는 중남미 열대우림 동물" },
+      { cat: "상식·사물 퀴즈", emoji: "⭕🌕", ans: "토성", hint: "아름다운 얼음과 암석 고리를 가진 태양계 여섯 번째 행성" },
+      { cat: "상식·사물 퀴즈", emoji: "🏥💓👂", ans: "청진기", hint: "의사가 환자의 심장 소리와 호흡음을 듣는 기구" },
+      { cat: "상식·사물 퀴즈", emoji: "🐧❄️", ans: "펭귄", hint: "남극에 살며 날지 못하는 대신 수영을 잘하는 흑백의 새" },
+      { cat: "상식·사물 퀴즈", emoji: "🐬🌊", ans: "돌고래", hint: "지능이 매우 높고 초음파로 대화하는 바다 포유류" },
+      { cat: "상식·사물 퀴즈", emoji: "🐌💤", ans: "달팽이", hint: "등에 집을 지고 아주 느리게 기어가는 연체동물" },
       { cat: "상식·사물 퀴즈", emoji: "🗽", ans: "자유의 여신상", hint: "미국 뉴욕 항구에서 오른손에 횃불을 들고 있는 거대 동상" },
       { cat: "상식·사물 퀴즈", emoji: "⏳", ans: "모래시계", hint: "위쪽 유리병의 모래가 아래로 떨어지는 양으로 시간을 재는 시계" },
       { cat: "상식·사물 퀴즈", emoji: "🎐", ans: "풍경 (바람종)", hint: "처마 끝에 매달아 바람이 불 때마다 맑은 소리를 내는 종" },
-      { cat: "상식·사물 퀴즈", emoji: "🪂", ans: "낙하산", hint: "공기 저항을 이용해 높은 하늘에서 안전하게 천천히 내려오는 장비" }
+      { cat: "상식·사물 퀴즈", emoji: "☁️⬇️🎒", ans: "낙하산", hint: "공기 저항을 이용해 높은 하늘에서 안전하게 천천히 내려오는 장비" },
+      { cat: "속담·사자성어", emoji: "🐟➡️💧", ans: "물 만난 고기", hint: "자기가 활약하기 좋은 기회나 환경을 만나 신이 남" },
+      { cat: "속담·사자성어", emoji: "🐕💩💊", ans: "개똥도 약에 쓰려면 없다", hint: "흔하던 것도 막상 필요할 때는 구하기 어렵다는 속담" },
+      { cat: "속담·사자성어", emoji: "🐓➡️🦅", ans: "꿩 대신 닭", hint: "적당한 것이 없을 때 비슷한 것으로 대신함" },
+      { cat: "속담·사자성어", emoji: "🍚🥣➡️1️⃣", ans: "천리 길도 한 걸음부터", hint: "큰일도 작은 것부터 차근차근 시작해야 한다는 속담" },
+      { cat: "속담·사자성어", emoji: "🗣️➡️🐎", ans: "말이 씨가 된다", hint: "자꾸 말하면 정말 그렇게 이루어질 수 있으니 말조심하라는 뜻" },
+      { cat: "속담·사자성어", emoji: "🌧️➡️🕳️", ans: "비 온 뒤에 땅이 굳어진다", hint: "시련을 겪고 나면 더욱 단단해지고 좋아진다" },
+      { cat: "속담·사자성어", emoji: "🐶🐱⚔️", ans: "견원지간", hint: "개와 원숭이처럼 사이가 매우 나쁜 관계" },
+      { cat: "속담·사자성어", emoji: "🤝➕💪", ans: "백지장도 맞들면 낫다", hint: "쉬운 일도 함께 힘을 합치면 훨씬 더 수월하다" },
+      { cat: "속담·사자성어", emoji: "🌙⭐🔄", ans: "주야장천", hint: "밤낮으로 쉬지 않고 끊임없이 계속함" },
+      { cat: "속담·사자성어", emoji: "🔥➡️💧", ans: "하늘이 무너져도 솟아날 구멍이 있다", hint: "아무리 어려운 위기에도 빠져나갈 방법은 반드시 있다" },
+      { cat: "영화·애니 제목", emoji: "🐼🥋🍜", ans: "쿵푸팬더", hint: "국수집 아들 팬더 포가 용의 전사가 되는 드림웍스 애니" },
+      { cat: "영화·애니 제목", emoji: "🐠🔍🌊", ans: "니모를 찾아서", hint: "아빠 흰동가리가 사라진 아들을 찾아 바다를 여행하는 애니" },
+      { cat: "영화·애니 제목", emoji: "🚗⚡🏁", ans: "카 (Cars)", hint: "빨간 경주용 자동차 라이트닝 맥퀸의 레이싱 애니" },
+      { cat: "영화·애니 제목", emoji: "🐀👨‍🍳🍲", ans: "라따뚜이", hint: "프랑스 파리에서 요리를 꿈꾸는 천재 생쥐 레미의 이야기" },
+      { cat: "영화·애니 제목", emoji: "🤖🌱🚀", ans: "월-E", hint: "쓰레기만 남은 지구에서 식물을 발견한 청소 로봇의 사랑" },
+      { cat: "영화·애니 제목", emoji: "🦑🎮💰", ans: "오징어 게임", hint: "456억 원의 상금을 걸고 목숨 건 추억의 놀이를 하는 넷플릭스 시리즈" },
+      { cat: "영화·애니 제목", emoji: "🕵️‍♂️💊👓", ans: "명탐정 코난", hint: "독약을 먹고 어린아이가 된 고등학생 탐정 이야기" },
+      { cat: "영화·애니 제목", emoji: "🏴‍☠️👒⛵", ans: "원피스", hint: "고무고무 열매를 먹은 루피가 해적왕을 향해 떠나는 모험" },
+      { cat: "영화·애니 제목", emoji: "🐉🔥⚔️", ans: "드래곤 길들이기", hint: "바이킹 소년 히컵과 검은 드래곤 투슬리스의 우정" },
+      { cat: "영화·애니 제목", emoji: "👻🚫🔫", ans: "고스트버스터즈", hint: "뉴욕에 나타난 유령을 특수 장비로 잡는 코미디 영화" },
+      { cat: "음식·디저트", emoji: "🔥🌶️🍚", ans: "떡볶이", hint: "매콤달콤한 고추장 양념에 쫄깃한 떡을 볶은 국민 분식" },
+      { cat: "음식·디저트", emoji: "🧊☕🥛", ans: "아이스 카페라떼", hint: "차가운 우유에 얼음과 에스프레소를 넣은 커피" },
+      { cat: "음식·디저트", emoji: "🥔🍟🧂", ans: "감자튀김", hint: "햄버거 세트에 빠지지 않는 바삭하고 짭짤한 사이드 메뉴" },
+      { cat: "음식·디저트", emoji: "🍙🐟", ans: "삼각김밥", hint: "편의점에서 가장 인기 있는 세모 모양 간편식" },
+      { cat: "음식·디저트", emoji: "🍫🍪🥛", ans: "오레오", hint: "검은 초코 과자 사이에 흰 크림이 샌드된 쿠키" },
+      { cat: "나라·도시 퀴즈", emoji: "🗼🥐🎨", ans: "프랑스 (파리)", hint: "에펠탑과 루브르 박물관, 바게트로 유명한 유럽 국가" },
+      { cat: "나라·도시 퀴즈", emoji: "🐨🌊🌏", ans: "호주 (오스트레일리아)", hint: "캥거루와 코알라, 오페라하우스로 유명한 남반구 대륙" },
+      { cat: "나라·도시 퀴즈", emoji: "🍕🍝🏛️", ans: "이탈리아", hint: "피자와 파스타, 콜로세움의 나라" },
+      { cat: "나라·도시 퀴즈", emoji: "🐪🏜️🔺", ans: "이집트", hint: "피라미드와 스핑크스, 나일강으로 유명한 아프리카 나라" },
+      { cat: "나라·도시 퀴즈", emoji: "🍁🏒🐻", ans: "캐나다", hint: "단풍잎 국기와 나이아가라 폭포로 유명한 북미 국가" }
     ];
 
     const DEFAULT_PICTURES = [...BRAND_LOGOS_SVG, ...HARD_EMOJI_QUIZ];
 
-    // 팀원 전체가 호흡을 맞춰 수행하는 협동 미션 15종
+    // 팀원 전체가 호흡을 맞춰 수행하는 협동 미션 40종 (제자리 즉시 수행)
     const COOP_MISSIONS = [
       "팀원 전원이 동시에 점프해서 착지할 때 발소리 딱 한 번만 내기!",
       "팀원 전원이 한 발로 서서 흔들리지 않고 5초 동안 버티기!",
@@ -989,12 +1062,37 @@
       "팀원 전원이 머리 위로 큰 하트를 만들고 3초간 정지하기!",
       "팀원 전원이 눈을 감고 속으로 5초를 센 뒤 동시에 눈뜨기!",
       "팀원 전원이 박수 3번 - 발 구르기 2번 박자를 동시에 맞추기!",
-      "팀원 전원이 한 명도 겹치지 않게 서로 다른 숫자(1~5)를 손가락으로 동시에 펼치기!",
+      "팀원 전원이 한 명도 겹치지 않게 서로 다른 숫자(1~조 인원수, 최대 10)를 손가락으로 동시에 펼치기!",
       "키 순서대로 7초 안에 일렬로 줄 서서 동시에 만세하기!",
       "팀원 전원이 마주 보고 웃음 참기 7초 동안 성공하기!",
       "팀원 손가락을 합쳐 정확히 '23개'만 펼쳐 보이기!",
       "7초 안에 출석번호 순서대로 일렬로 줄 서기!",
-      "팀원 전원이 동시에 뒤돌아서 3초간 정지하기!"
+      "팀원 전원이 동시에 뒤돌아서 3초간 정지하기!",
+      "생일 빠른 순서(1월~12월)대로 7초 안에 한 줄 서기!",
+      "팀원 전원이 눈을 감고 동시에 손바닥 박수 딱 1번 맞추기!",
+      "팀원 전원이 동시에 엄지척 포즈로 3초간 정지하기!",
+      "팀원 손가락을 합쳐 정확히 '17개'만 펼쳐 보이기!",
+      "팀원 전원이 한 명씩 릴레이로 '우리 조 화이팅!' 크게 외치기 (겹치기 금지)!",
+      "팀원 전원이 동시에 오른쪽으로 한 바퀴 빙그르르 돌고 정지하기!",
+      "팀원 전원이 서로 손끝만 닿게 해서 별 모양 만들고 3초 정지!",
+      "팀원 전원이 동시에 쪼그려 앉아 '개구리!' 외치고 점프하기!",
+      "이름의 마지막 글자 가나다순으로 8초 안에 일렬로 줄 서기!",
+      "팀원 전원이 오른손은 코, 왼손은 귀를 동시에 잡기 (3초 유지)!",
+      "팀원 전원이 눈 마주치지 않고 5초 동안 무표정 유지하기!",
+      "팀원 전원이 동시에 V(브이) 포즈 하며 '김치!' 외치기!",
+      "팀원 전원이 1초 간격으로 차례대로 파도타기 만세 1바퀴 성공하기!",
+      "팀원 손가락을 합쳐 정확히 '11개'만 펼쳐 보이기!",
+      "팀원 전원이 두 발을 모으고 동시에 앞으로 한 걸음 점프하기!",
+      "팀원 전원이 서로 다른 동물 포즈를 동시에 취하고 3초 정지하기!",
+      "팀원 전원이 동시에 머리 위에 손 올리고 윙크하기!",
+      "팀원 전원이 동시에 박수 1번 - 무릎 치기 1번 - 만세! 맞추기!",
+      "머리 길이(앞머리/전체) 짧은 순서대로 7초 안에 한 줄 서기!",
+      "팀원 전원이 동시에 팔짱 끼고 근엄한 표정으로 5초 버티기!",
+      "팀원 전원이 동시에 발꿈치 들고 까치발로 5초 버티기!",
+      "팀원 전원이 1번부터 끝번까지 3초 안에 숫자(1,2,3...) 순서대로 외치기!",
+      "팀원 전원이 동시에 옆 사람과 눈 마주치고 3초 동안 활짝 웃기!",
+      "팀원 전원이 동시에 책상 없이 투명 의자(기마자세) 5초 버티기!",
+      "팀원 전원이 동시에 오른발 앞으로 내밀고 손 흔들기!"
     ];
 
     // 방과후 15:40 ~ 17:30 (총 110분) 기준 기본 타임테이블
@@ -1028,7 +1126,22 @@
         picture: {},
         mission: {},
         nunchi: {}
+      },
+      gameOrders: {
+        body: [],
+        chosung: [],
+        picture: [],
+        mission: [],
+        nunchi: []
       }
+    };
+
+    // 타이머 시작 전 제시어/문제 블라인드 상태 (nunchi 타이머 맞추기는 기존 3초 후 가리기 유지)
+    const promptRevealed = {
+      body: false,
+      chosung: false,
+      picture: false,
+      mission: false
     };
 
     const timers = {
@@ -1039,16 +1152,19 @@
     };
 
     let bodyState = { usedIndices: [], currentIdx: 0, history: [] };
-    let chosungState = { currentWord: "ㄱㅈ", runnerIdx: 0, history: [] };
+    let chosungState = { currentWord: "ㄱㅈ", runnerIdx: 0, history: [], usedWords: [] };
     let pictureState = { pool: [...DEFAULT_PICTURES], shuffledDeck: [], idx: 0, hideAnswer: true, hideHint: false, history: [] };
-    let missionState = { cleared: 0, target: 4, currentMissionIdx: 0 };
+    let missionState = { cleared: 0, target: 4, currentMissionIdx: 0, usedIndices: [] };
     let nunchiState = { running: false, startTime: 0, elapsed: 0, rafId: null, currentMemberIdx: 0 };
 
     // 3. 초기화 및 저장
     window.addEventListener("DOMContentLoaded", () => {
       loadState();
+      const hasSavedRoster = loadRosterToUI();
       if (appState.teams.length === 0) {
-        generateSampleRoster();
+        if (!hasSavedRoster) {
+          generateSampleRoster();
+        }
         createRandomTeams(true);
       } else {
         document.getElementById("teamCountInput").value = appState.teams.length;
@@ -1079,6 +1195,89 @@
       } catch (e) {}
       renderMiniScoreboard();
       renderPodium();
+      renderGameOrdersUI();
+    }
+
+    function manualSaveStage(gameKey) {
+      saveState();
+      playBeep(760, 0.1);
+      if (gameKey === "nunchi") {
+        applyNunchiRankPoints(true);
+      }
+      showMcToast("현재 기록이 안전하게 저장되었습니다!", "💾");
+    }
+
+    function saveRosterData(showFeedback = false) {
+      const modeEl = document.getElementById("rosterInputMode");
+      const singleEl = document.getElementById("rosterInput");
+      const maleEl = document.getElementById("maleRosterInput");
+      const femaleEl = document.getElementById("femaleRosterInput");
+      const totalEl = document.getElementById("totalStudents");
+      const perTeamEl = document.getElementById("perTeamCount");
+      const teamCountEl = document.getElementById("teamCountInput");
+
+      appState.rosterData = {
+        mode: modeEl ? modeEl.value : "single",
+        singleText: singleEl ? singleEl.value : "",
+        maleText: maleEl ? maleEl.value : "",
+        femaleText: femaleEl ? femaleEl.value : "",
+        totalStudents: totalEl ? totalEl.value : "",
+        perTeamCount: perTeamEl ? perTeamEl.value : "",
+        teamCount: teamCountEl ? teamCountEl.value : ""
+      };
+
+      saveState();
+
+      const statusEl = document.getElementById("rosterSaveStatus");
+      if (statusEl) {
+        statusEl.textContent = showFeedback ? "✅ 명렬표가 안전하게 저장되었습니다!" : "💾 자동 저장됨";
+        statusEl.classList.remove("hidden");
+      }
+      if (showFeedback) {
+        showMcToast("명렬표가 브라우저에 저장되었습니다!", "💾");
+      }
+    }
+
+    function loadRosterToUI() {
+      const rd = appState.rosterData;
+      if (!rd) return false;
+
+      if (rd.mode && document.getElementById("rosterInputMode")) {
+        document.getElementById("rosterInputMode").value = rd.mode;
+        toggleRosterInputMode(true);
+      }
+      if (typeof rd.singleText === "string" && document.getElementById("rosterInput")) {
+        document.getElementById("rosterInput").value = rd.singleText;
+      }
+      if (typeof rd.maleText === "string" && document.getElementById("maleRosterInput")) {
+        document.getElementById("maleRosterInput").value = rd.maleText;
+      }
+      if (typeof rd.femaleText === "string" && document.getElementById("femaleRosterInput")) {
+        document.getElementById("femaleRosterInput").value = rd.femaleText;
+      }
+      if (rd.totalStudents && document.getElementById("totalStudents")) {
+        document.getElementById("totalStudents").value = rd.totalStudents;
+      }
+      if (rd.perTeamCount && document.getElementById("perTeamCount")) {
+        document.getElementById("perTeamCount").value = rd.perTeamCount;
+      }
+      if (rd.teamCount && document.getElementById("teamCountInput")) {
+        document.getElementById("teamCountInput").value = rd.teamCount;
+      }
+
+      const hasText = Boolean(
+        (rd.singleText && rd.singleText.trim()) ||
+        (rd.maleText && rd.maleText.trim()) ||
+        (rd.femaleText && rd.femaleText.trim())
+      );
+      if (hasText) {
+        const statusEl = document.getElementById("rosterSaveStatus");
+        if (statusEl) {
+          statusEl.textContent = "💾 저장된 명렬표 불러옴";
+          statusEl.classList.remove("hidden");
+        }
+      }
+      return hasText;
     }
 
     function loadState() {
@@ -1092,6 +1291,10 @@
             appliedPoints: {
               body: {}, chosung: {}, picture: {}, mission: {}, nunchi: {},
               ...(parsed.appliedPoints || {})
+            },
+            gameOrders: {
+              body: [], chosung: [], picture: [], mission: [], nunchi: [],
+              ...(parsed.gameOrders || {})
             }
           };
           document.getElementById("eventTitleInput").value = appState.title;
@@ -1159,6 +1362,194 @@
 
       if (tabKey === "podium") renderPodium();
       if (tabKey === "mini") selectNunchiTeam();
+    }
+
+
+    // ==================== 블라인드(시작 전 가리기) 헬퍼 ====================
+    function revealGamePrompt(gameKey) {
+      if (gameKey === "body") {
+        const el = document.getElementById("bodyPromptWord");
+        const item = appState.bodyWords[bodyState.currentIdx];
+        if (el && item) {
+          el.classList.remove("animate-pop-in");
+          void el.offsetWidth;
+          el.classList.add("animate-pop-in");
+          el.textContent = item.word;
+          el.classList.remove("text-slate-400");
+          el.classList.add("text-white");
+        }
+      } else if (gameKey === "chosung") {
+        const el = document.getElementById("chosungDisplay");
+        if (el) {
+          el.classList.remove("animate-pop-in");
+          void el.offsetWidth;
+          el.classList.add("animate-pop-in");
+          el.textContent = chosungState.currentWord.split("").join(" ");
+          el.classList.remove("text-slate-400");
+          el.classList.add("text-white");
+        }
+      } else if (gameKey === "picture") {
+        renderPictureCard();
+      } else if (gameKey === "mission") {
+        updateMissionUI();
+      }
+    }
+
+    function renderBlindPrompt(gameKey) {
+      if (gameKey === "body") {
+        const el = document.getElementById("bodyPromptWord");
+        if (el) {
+          el.textContent = "🙈 시작을 누르면 공개!";
+          el.classList.remove("text-white");
+          el.classList.add("text-slate-400");
+        }
+      } else if (gameKey === "chosung") {
+        const el = document.getElementById("chosungDisplay");
+        if (el) {
+          el.textContent = "🙈 ? ?";
+          el.classList.remove("text-white");
+          el.classList.add("text-slate-400");
+        }
+      } else if (gameKey === "picture") {
+        renderPictureCard();
+      } else if (gameKey === "mission") {
+        updateMissionUI();
+      }
+    }
+
+    function ensurePromptRevealed(gameKey) {
+      if (promptRevealed[gameKey]) return true;
+      showMcToast("먼저 타이머 시작 버튼을 눌러 문제를 공개하세요!", "🙈");
+      playBeep(320, 0.1);
+      return false;
+    }
+
+    // ==================== 종목별 진행 순서 (균등 / 랜덤) ====================
+    const GAME_ORDER_META = [
+      { key: "body", label: "1. 일심동체 몸으로 말해요", selectId: "bodyTeamSelect", onchange: () => updateBodyTeamInfo() },
+      { key: "chosung", label: "2. 릴레이 초성게임", selectId: "chosungTeamSelect", onchange: () => selectChosungTeam() },
+      { key: "picture", label: "3. 스피드 퀴즈", selectId: "pictureTeamSelect", onchange: () => startPictureTeamRound() },
+      { key: "mission", label: "4-1. 협동 미션", selectId: "missionTeamSelect", onchange: () => resetMissionRound() },
+      { key: "nunchi", label: "4-2. 타이머 10.00초 맞추기", selectId: "nunchiTeamSelect", onchange: () => selectNunchiTeam() }
+    ];
+
+    function ensureValidGameOrders() {
+      const ids = appState.teams.map(t => t.id);
+      if (!appState.gameOrders) appState.gameOrders = {};
+      let needInit = false;
+      GAME_ORDER_META.forEach(m => {
+        const cur = appState.gameOrders[m.key] || [];
+        if (cur.length !== ids.length || cur.some(id => !ids.includes(id))) {
+          needInit = true;
+        }
+      });
+      if (needInit && ids.length > 0) {
+        generateFairOrders(true);
+      }
+    }
+
+    function generateFairOrders(silent = false) {
+      const ids = shuffleArray(appState.teams.map(t => t.id));
+      if (!ids.length) return;
+      if (!appState.gameOrders) appState.gameOrders = {};
+      GAME_ORDER_META.forEach((m, gIdx) => {
+        // 순환 시프트 + 짝수/홀수 반전으로 모든 조가 앞/중간/뒤를 골고루 경험하도록 균등 배치
+        let shifted = ids.map((_, i) => ids[(i + gIdx) % ids.length]);
+        if (gIdx % 2 === 1) shifted = [...shifted].reverse();
+        appState.gameOrders[m.key] = shifted;
+      });
+      saveState();
+      renderGameOrdersUI();
+      if (!silent) {
+        playBeep(760, 0.15);
+        showMcToast("모든 종목에 균등 교대 진행 순서가 배정되었습니다!", "⚖️");
+      }
+    }
+
+    function generateRandomOrders(silent = false) {
+      const ids = appState.teams.map(t => t.id);
+      if (!ids.length) return;
+      if (!appState.gameOrders) appState.gameOrders = {};
+      GAME_ORDER_META.forEach(m => {
+        appState.gameOrders[m.key] = shuffleArray(ids);
+      });
+      saveState();
+      renderGameOrdersUI();
+      if (!silent) {
+        playBeep(760, 0.15);
+        showMcToast("모든 종목의 진행 순서가 완전 랜덤으로 섞였습니다!", "🔀");
+      }
+    }
+
+    function selectOrderTeam(gameKey, teamId) {
+      const meta = GAME_ORDER_META.find(m => m.key === gameKey);
+      if (!meta) return;
+      const sel = document.getElementById(meta.selectId);
+      if (sel) {
+        sel.value = teamId;
+        meta.onchange();
+        renderGameOrdersUI();
+      }
+    }
+
+    function advanceNextOrderTeam(gameKey) {
+      const meta = GAME_ORDER_META.find(m => m.key === gameKey);
+      if (!meta) return;
+      const order = (appState.gameOrders && appState.gameOrders[gameKey]) || [];
+      if (!order.length) return;
+      const sel = document.getElementById(meta.selectId);
+      const curIdx = order.indexOf(sel.value);
+      const nextIdx = (curIdx + 1) % order.length;
+      selectOrderTeam(gameKey, order[nextIdx]);
+      playBeep(660, 0.08);
+    }
+
+    function renderGameOrdersUI() {
+      ensureValidGameOrders();
+      // 1. 랜덤 팀 뽑기 탭 하단 전체 순서표
+      const tableEl = document.getElementById("gameOrdersTable");
+      if (tableEl) {
+        tableEl.innerHTML = GAME_ORDER_META.map(m => {
+          const order = appState.gameOrders[m.key] || [];
+          const chips = order.map((tid, idx) => {
+            const t = appState.teams.find(x => x.id === tid);
+            if (!t) return "";
+            return `<span class="px-2 py-0.5 bg-slate-800 border border-slate-600 rounded-md text-xs font-bold text-slate-200">${idx + 1}. ${t.name}</span>`;
+          }).join('<span class="text-slate-500 text-xs">→</span>');
+          return `
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2">
+              <span class="text-xs font-black text-amber-300 w-44 shrink-0">${m.label}</span>
+              <div class="flex flex-wrap items-center gap-1.5 flex-1">${chips}</div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // 2. 각 게임 상단 미니 진행 순서 바
+      GAME_ORDER_META.forEach(m => {
+        const bar = document.getElementById("orderBar-" + m.key);
+        if (!bar) return;
+        const order = appState.gameOrders[m.key] || [];
+        const sel = document.getElementById(m.selectId);
+        const curTeamId = sel ? sel.value : "";
+        const chips = order.map((tid, idx) => {
+          const t = appState.teams.find(x => x.id === tid);
+          if (!t) return "";
+          const isCur = tid === curTeamId;
+          const cls = isCur
+            ? "bg-amber-400 text-slate-950 font-black ring-2 ring-amber-300/60"
+            : "bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold border border-slate-700";
+          return `<button onclick="selectOrderTeam('${m.key}', '${tid}')" class="px-2.5 py-1 rounded-lg text-xs transition ${cls}">${idx + 1}순번 ${t.name}</button>`;
+        }).join('<span class="text-slate-600">→</span>');
+
+        bar.innerHTML = `
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-slate-400 font-bold mr-1">진행 순서:</span>
+            ${chips}
+          </div>
+          <button onclick="advanceNextOrderTeam('${m.key}')" class="btn-pop px-3 py-1 bg-slate-700 hover:bg-slate-600 text-amber-300 font-bold rounded-lg text-xs shrink-0">다음 조 →</button>
+        `;
+      });
     }
 
     function renderAll() {
@@ -1237,6 +1628,11 @@
       } else {
         if (t.remaining <= 0) t.remaining = t.duration;
         t.running = true;
+        // 시작 버튼을 누르는 순간 제시어/문제 블라인드 해제!
+        if (promptRevealed[gameKey] === false) {
+          promptRevealed[gameKey] = true;
+          revealGamePrompt(gameKey);
+        }
         btn.innerHTML = "⏸️ 일시정지";
         btn.classList.replace("bg-emerald-600", "bg-amber-600");
         t.interval = setInterval(() => {
@@ -1267,6 +1663,11 @@
         btn.className = "btn-pop px-4 py-2 bg-emerald-600 hover:bg-emerald-500 font-black rounded-xl text-sm";
       }
       updateTimerUI(gameKey);
+      // 타이머 리셋 / 조 변경 시 다시 블라인드 상태로 되돌림
+      if (gameKey in promptRevealed) {
+        promptRevealed[gameKey] = false;
+        renderBlindPrompt(gameKey);
+      }
     }
 
     function updateTimerUI(gameKey) {
@@ -1348,7 +1749,7 @@
       document.getElementById("perTeamCount").value = calcPerTeam;
     }
 
-    function toggleRosterInputMode() {
+    function toggleRosterInputMode(skipSave = false) {
       const mode = document.getElementById("rosterInputMode").value;
       document.getElementById("singleRosterBox").classList.toggle("hidden", mode === "split");
       document.getElementById("splitRosterBox").classList.toggle("hidden", mode !== "split");
@@ -1366,12 +1767,14 @@
         ...males.map(n => `${n} 남`),
         ...females.map(n => `${n} 여`)
       ].join("\n");
+      saveRosterData(false);
     }
 
     function clearRoster() {
       document.getElementById("rosterInput").value = "";
       document.getElementById("maleRosterInput").value = "";
       document.getElementById("femaleRosterInput").value = "";
+      saveRosterData(false);
     }
 
     function shuffleArray(arr) {
@@ -1465,6 +1868,7 @@
       appState.teams = newTeams;
       appState.records = { body: {}, chosung: {}, picture: {}, mission: {}, nunchi: {} };
       appState.appliedPoints = { body: {}, chosung: {}, picture: {}, mission: {}, nunchi: {} };
+      generateFairOrders(true);
       saveState();
       renderAll();
       selectNunchiTeam();
@@ -1519,6 +1923,7 @@
       appState.teams.forEach(t => t.score = 0);
       appState.records = { body: {}, chosung: {}, picture: {}, mission: {}, nunchi: {} };
       appState.appliedPoints = { body: {}, chosung: {}, picture: {}, mission: {}, nunchi: {} };
+      generateFairOrders(true);
       saveState();
       renderAll();
       selectNunchiTeam();
@@ -1538,6 +1943,7 @@
       document.getElementById("bodyCurrentTeamBadge").textContent = `${team.name} 도전 중`;
       document.getElementById("bodyCurrentScore").textContent = appState.records.body[teamId] || 0;
       resetTimer("body");
+      renderGameOrdersUI();
     }
 
     function nextBodyWord() {
@@ -1556,10 +1962,19 @@
       el.classList.remove("animate-pop-in");
       void el.offsetWidth;
       el.classList.add("animate-pop-in");
-      el.textContent = item.word;
+      if (promptRevealed.body) {
+        el.textContent = item.word;
+        el.classList.remove("text-slate-400");
+        el.classList.add("text-white");
+      } else {
+        el.textContent = "🙈 시작을 누르면 공개!";
+        el.classList.remove("text-white");
+        el.classList.add("text-slate-400");
+      }
     }
 
     function bodyAnswer(isCorrect) {
+      if (!ensurePromptRevealed("body")) return;
       const teamId = document.getElementById("bodyTeamSelect").value;
       const prevScore = appState.records.body[teamId] || 0;
       bodyState.history.push({ teamId, prevScore, wordIdx: bodyState.currentIdx });
@@ -1621,22 +2036,33 @@
       chosungState.history = [];
       updateChosungUI();
       resetTimer("chosung");
+      renderGameOrdersUI();
     }
 
     function pickNewChosung() {
       const useThree = document.getElementById("includeThreeChosung").checked;
       const pool = useThree ? [...CHOSUNG_2, ...CHOSUNG_3] : CHOSUNG_2;
-      let picked;
-      do {
-        picked = pool[Math.floor(Math.random() * pool.length)];
-      } while (picked === chosungState.currentWord && pool.length > 1);
-
+      let available = pool.filter(w => !chosungState.usedWords.includes(w));
+      if (available.length === 0) {
+        chosungState.usedWords = [];
+        available = pool;
+      }
+      const picked = available[Math.floor(Math.random() * available.length)];
+      chosungState.usedWords.push(picked);
       chosungState.currentWord = picked;
       const el = document.getElementById("chosungDisplay");
       el.classList.remove("animate-pop-in");
       void el.offsetWidth;
       el.classList.add("animate-pop-in");
-      el.textContent = picked.split("").join(" ");
+      if (promptRevealed.chosung) {
+        el.textContent = picked.split("").join(" ");
+        el.classList.remove("text-slate-400");
+        el.classList.add("text-white");
+      } else {
+        el.textContent = "🙈 ? ?";
+        el.classList.remove("text-white");
+        el.classList.add("text-slate-400");
+      }
     }
 
     function setCustomChosung() {
@@ -1677,6 +2103,7 @@
     }
 
     function chosungRunnerPass() {
+      if (!ensurePromptRevealed("chosung")) return;
       const teamId = document.getElementById("chosungTeamSelect").value;
       const team = appState.teams.find(t => t.id === teamId);
       if (!team) return;
@@ -1705,6 +2132,7 @@
     }
 
     function chosungRunnerFail() {
+      if (!ensurePromptRevealed("chosung")) return;
       const teamId = document.getElementById("chosungTeamSelect").value;
       chosungState.history.push({
         teamId,
@@ -1793,16 +2221,30 @@
       document.getElementById("pictureTeamBadge").textContent = `${team.name} 도전 중`;
       document.getElementById("pictureScore").textContent = appState.records.picture[teamId] || 0;
       pictureState.history = [];
-      reshufflePictureDeck();
+      // 팀이 바뀌어도 기존 덱을 이어서 출제해 중복을 최소화 (다 떨어지면 자동 섞기)
+      if (!pictureState.shuffledDeck.length || pictureState.idx >= pictureState.shuffledDeck.length) {
+        reshufflePictureDeck();
+      }
       resetTimer("picture");
+      renderGameOrdersUI();
     }
 
     function renderPictureCard() {
       const deck = pictureState.shuffledDeck;
       if (!deck.length) return;
       const item = deck[pictureState.idx % deck.length];
-
       document.getElementById("pictureIndexDisplay").textContent = `${(pictureState.idx % deck.length) + 1} / ${deck.length}`;
+
+      if (!promptRevealed.picture) {
+        document.getElementById("pictureCategoryBadge").textContent = "분야: 블라인드 (시작 전)";
+        document.getElementById("pictureHintBox").classList.add("hidden");
+        document.getElementById("pictureVisualBox").innerHTML = `<div class="py-6 text-center"><span class="text-7xl md:text-8xl">🙈</span><p class="mt-3 text-lg md:text-xl font-black text-slate-400">타이머 시작을 누르면 문제가 공개됩니다!</p></div>`;
+        const ansEl = document.getElementById("pictureAnswerText");
+        ansEl.textContent = "정답: ●●●● (대기 중)";
+        ansEl.className = "text-base md:text-lg font-black text-slate-400 bg-slate-800 px-4 py-1.5 rounded-lg tracking-wider";
+        return;
+      }
+
       document.getElementById("pictureCategoryBadge").textContent = `분야: ${item.cat}`;
 
       const hintBox = document.getElementById("pictureHintBox");
@@ -1853,6 +2295,7 @@
     }
 
     function pictureAnswer(isCorrect) {
+      if (!ensurePromptRevealed("picture")) return;
       const teamId = document.getElementById("pictureTeamSelect").value;
       const prevScore = appState.records.picture[teamId] || 0;
       pictureState.history.push({ teamId, prevScore, idx: pictureState.idx });
@@ -1907,6 +2350,18 @@
     }
 
     // 11-A. 제한시간 협동 미션 (대화 금지! 눈빛·몸짓만 허용)
+    function pickNextMissionIndex() {
+      if (missionState.usedIndices.length >= COOP_MISSIONS.length) {
+        missionState.usedIndices = [];
+      }
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * COOP_MISSIONS.length);
+      } while (missionState.usedIndices.includes(idx) && missionState.usedIndices.length < COOP_MISSIONS.length);
+      missionState.usedIndices.push(idx);
+      return idx;
+    }
+
     function resetMissionRound() {
       const teamId = document.getElementById("missionTeamSelect").value;
       const team = appState.teams.find(t => t.id === teamId);
@@ -1914,7 +2369,7 @@
 
       missionState.target = target;
       missionState.cleared = 0;
-      missionState.currentMissionIdx = Math.floor(Math.random() * COOP_MISSIONS.length);
+      missionState.currentMissionIdx = pickNextMissionIndex();
 
       if (team) document.getElementById("missionTeamBadge").textContent = `${team.name} 협동 미션`;
       resetTimer("mission");
@@ -1927,7 +2382,26 @@
       el.classList.remove("animate-pop-in");
       void el.offsetWidth;
       el.classList.add("animate-pop-in");
-      el.textContent = COOP_MISSIONS[missionState.currentMissionIdx % COOP_MISSIONS.length];
+      if (missionState.cleared >= missionState.target && promptRevealed.mission) {
+        el.textContent = `🎉 축하합니다! 목표 ${missionState.target}개 연속 미션 올클리어!`;
+        el.classList.remove("text-slate-400");
+        el.classList.add("text-white");
+      } else if (!promptRevealed.mission) {
+        el.textContent = "🙈 미션 시작을 누르면 미션이 공개됩니다!";
+        el.classList.remove("text-white");
+        el.classList.add("text-slate-400");
+      } else {
+        let missionText = COOP_MISSIONS[missionState.currentMissionIdx % COOP_MISSIONS.length];
+        const mTeamId = document.getElementById("missionTeamSelect").value;
+        const mTeam = appState.teams.find(t => t.id === mTeamId);
+        if (mTeam && missionText.includes("1~조 인원수, 최대 10")) {
+          const maxNum = Math.min(10, mTeam.members.length);
+          missionText = missionText.replace("1~조 인원수, 최대 10", `1~${maxNum}`);
+        }
+        el.textContent = missionText;
+        el.classList.remove("text-slate-400");
+        el.classList.add("text-white");
+      }
 
       const row = document.getElementById("missionStepsBadgeRow");
       row.innerHTML = Array.from({ length: missionState.target }, (_, i) => {
@@ -1939,6 +2413,7 @@
     }
 
     function clearCurrentMissionStep() {
+      if (!ensurePromptRevealed("mission")) return;
       const teamId = document.getElementById("missionTeamSelect").value;
       missionState.cleared++;
       appState.records.mission[teamId] = Math.max(appState.records.mission[teamId] || 0, missionState.cleared);
@@ -1949,19 +2424,18 @@
         if (timers.mission.running) toggleTimer("mission");
         playBeep(1046, 0.4);
         launchConfetti();
-        document.getElementById("missionPromptText").textContent = `🎉 축하합니다! 목표 ${missionState.target}개 연속 미션 올클리어!`;
         updateMissionUI();
-        // 목표 미션 올클리어 시 자동 순위 반영
         applyRankPoints("mission", true);
       } else {
         playBeep(880, 0.15);
-        missionState.currentMissionIdx++;
+        missionState.currentMissionIdx = pickNextMissionIndex();
         updateMissionUI();
       }
     }
 
     function skipMissionStep() {
-      missionState.currentMissionIdx++;
+      if (!ensurePromptRevealed("mission")) return;
+      missionState.currentMissionIdx = pickNextMissionIndex();
       updateMissionUI();
     }
 
@@ -1983,6 +2457,7 @@
 
       resetNunchiClock();
       renderNunchiMembersGrid();
+      renderGameOrdersUI();
     }
 
     function selectNunchiMember(idx) {
